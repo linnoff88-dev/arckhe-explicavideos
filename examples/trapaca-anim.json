@@ -9,14 +9,14 @@
   "scene_files": {
     "pt": "/home/nmaldaner/projetos/output/trapaca-anim/roteiro/pt.json"
   },
-  "github_repo": "inematds/rea-engenharia-reversa",
+  "github_repo": "linnoff88-dev/rea-engenharia-reversa",
   "release_tag": "video-v1.0.0",
   "template": "TEMPLATE-AVATAR16",
-  "profile": "/home/nmaldaner/.cache/inemaccbot/perfil-heygen",
+  "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "hyperframes": "0.8.77",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, REA, inema ponto club, minimapa, tanque, engenharia reversa, inteligência artificial.",
+  "whisper_prompt": "Nei Maldaner, REA, ARCKHÉ ponto club, minimapa, tanque, engenharia reversa, inteligência artificial.",
   "balanced_blocks": true,
   "min_block_seconds": 15,
   "min_words": 30

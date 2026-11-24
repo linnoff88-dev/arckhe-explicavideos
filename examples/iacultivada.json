@@ -9,13 +9,13 @@
   "scene_files": {
     "pt": "/home/nmaldaner/projetos/output/iacultivada-video/roteiro/pt.json"
   },
-  "github_repo": "inematds/iacultivada",
+  "github_repo": "linnoff88-dev/iacultivada",
   "release_tag": "video-v1.0.0",
   "template": "TEMPLATE-AVATAR16",
-  "profile": "/home/nmaldaner/.cache/inemaccbot/perfil-heygen",
+  "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "hyperframes": "0.8.66",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, IA cultivada, Claude Code, Codex, Gemini, LangGraph, n8n, INEMA.",
+  "whisper_prompt": "Nei Maldaner, IA cultivada, Claude Code, Codex, Gemini, LangGraph, n8n, ARCKHÉ.",
   "balanced_blocks": true
 }

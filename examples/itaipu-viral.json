@@ -5,7 +5,7 @@
   "languages": [
     "pt"
   ],
-  "github_repo": "inematds/eventosextremospub",
+  "github_repo": "linnoff88-dev/eventosextremospub",
   "release_tag": "video-itaipu-viral-v1",
   "hyperframes": "0.8.77",
   "output": "/home/nmaldaner/projetos/output/explica-itaipu-viral/v1",
@@ -13,10 +13,10 @@
     "pt": "/home/nmaldaner/projetos/output/explica-itaipu-viral/roteiro/pt.json"
   },
   "template": "TEMPLATE-AVATAR16",
-  "profile": "/home/nmaldaner/.cache/inemaccbot/perfil-heygen",
+  "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, INEMA, Itaipu, UFPR, vertedouro, Foz do Iguaçu, Ciudad del Este, Presidente Franco, Encarnación, Posadas, Yacyretá, Cataratas, rio Paraná, rio Iguaçu, Defesa Civil, El Niño, NOAA, inema ponto club.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ, Itaipu, UFPR, vertedouro, Foz do Iguaçu, Ciudad del Este, Presidente Franco, Encarnación, Posadas, Yacyretá, Cataratas, rio Paraná, rio Iguaçu, Defesa Civil, El Niño, NOAA, ARCKHÉ ponto club.",
   "balanced_blocks": true,
   "min_block_seconds": 15,
   "min_words": 30

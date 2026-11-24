@@ -1,4 +1,4 @@
-﻿# Explicavideos
+# Explicavideos
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -10,7 +10,7 @@
 
 Processo reproduzÃ­vel para vÃ­deos explicativos com avatar e voz do Nei, ilustraÃ§Ãµes, capÃ­tulos e legendas. Derivado das produÃ§Ãµes concluÃ­das do Astra BÃ¡sico e OSWork Quick.
 
-[Guia de uso](https://inematds.github.io/explicavideos/guia/) Â· [Fonte OSWork](https://inematds.github.io/oswork/)
+[Guia de uso](https://linnoff88-dev.github.io/ Â· [Fonte OSWork](https://linnoff88-dev.github.io/
 
 ## Fluxo real
 
@@ -20,14 +20,14 @@ O adaptador OSWork cobre os 48 tÃ³picos, todos os campos explicativos, oito la
 
 ## O processo, do inÃ­cio ao fim
 
-Pelo bot (2.21.11, 22/10/2026): o Nei manda `/explicavideo <assunto, formato, canal>` no inemaccbot e nÃ£o aprova nada no meio. O comando vale como OK do avatar e da publicaÃ§Ã£o daquele pedido (`| portao` faz parar para aprovar depois da ficha e do visual). Ajuda: [HELP.md](HELP.md).
+Pelo bot (2.21.11, 22/10/2026): o Nei manda `/explicavideo <assunto, formato, canal>` no ARCKHÉccbot e nÃ£o aprova nada no meio. O comando vale como OK do avatar e da publicaÃ§Ã£o daquele pedido (`| portao` faz parar para aprovar depois da ficha e do visual). Ajuda: [HELP.md](HELP.md).
 
 | # | Passo | Comando | Quem |
 |---|---|---|---|
 | B1 | Entende o pedido (formato, canal, estilo), pesquisa, escreve a **chamada** (`chamada.json`: dor/desejo, nÃºcleo, mÃ©todo, gatilho) e o roteiro de 1 bloco, gera as configs e prepara o bloco | fase `ficha`: [prompts/bot-ficha.md](prompts/bot-ficha.md) â†’ `engine/v2/checar_chamada.py` â†’ `bot/configs.py` â†’ `explica.py prepare` | ðŸ¤– `claude -p` |
 | B2 | PortÃ£o da chamada (reprova abertura sem dor/desejo, mÃ©todo sem nome, tÃ­tulo de inventÃ¡rio, CTA "comenta PALAVRA"/"me pede o link") e crÃ­tico da atenÃ§Ã£o `critico_chamada.py` (nota < 7 BARRA, 2.27.11; escape `CRITICO_SEGUE=1`); envia o bloco ao estÃºdio HeyGen, baixa pela API de leitura, roda o v1 (render + transcriÃ§Ã£o) no `explica.slice` | fase `avatar`: `bot/avatar.sh <pasta>` | âš™ï¸ script |
 | B3 | Imagens pelo Codex, visual v2 no tempo da fala, `build_block --strict` | fase `visual`: [prompts/bot-visual.md](prompts/bot-visual.md) + `bot/imagens.py` | ðŸ¤– `claude -p` |
-| B4 | Render de cada formato, som, `qa_viral` (reprova tela vazia, parada e, no 16:9, Ã¡rea lisa em mais de 40% do vÃ­deo e tremida de cÃ¢mera, 2.28.11), publica no(s) canal(is) com o yt-pubx, link no inemaytbot, arquivo no v3, `BOT-FIM.md` no chat | fase `entrega`: `bot/entrega.sh <pasta>` | âš™ï¸ script |
+| B4 | Render de cada formato, som, `qa_viral` (reprova tela vazia, parada e, no 16:9, Ã¡rea lisa em mais de 40% do vÃ­deo e tremida de cÃ¢mera, 2.28.11), publica no(s) canal(is) com o yt-pubx, link no ARCKHÉytbot, arquivo no v3, `BOT-FIM.md` no chat | fase `entrega`: `bot/entrega.sh <pasta>` | âš™ï¸ script |
 
 A pasta do pedido fica em `textos/EV<n>/` (fora do git); a produÃ§Ã£o, em `~/projetos/output/<id>/`. VÃ­deo longo (mais de 1 bloco), EN/ES, portal e tÃ³pico no Telegram continuam pela sessÃ£o, como abaixo.
 
@@ -35,7 +35,7 @@ Pela sessÃ£o: fonte â†’ roteiro (`examples/<id>.json` + cenas) â†’ `
 
 ## OperaÃ§Ã£o
 
-Requer Python 3 com requests e beautifulsoup4, Node, FFmpeg, gh autenticado, systemd de usuÃ¡rio, Xvfb e o perfil HeyGen autenticado. O adaptador de browser usa o Playwright instalado no inemaccbot. Esta versÃ£o Ã© executÃ¡vel no ambiente INEMA; ajuste caminhos para outra mÃ¡quina. NÃ£o Ã© um serviÃ§o pÃºblico.
+Requer Python 3 com requests e beautifulsoup4, Node, FFmpeg, gh autenticado, systemd de usuÃ¡rio, Xvfb e o perfil HeyGen autenticado. O adaptador de browser usa o Playwright instalado no ARCKHÉccbot. Esta versÃ£o Ã© executÃ¡vel no ambiente ARCKHÉ; ajuste caminhos para outra mÃ¡quina. NÃ£o Ã© um serviÃ§o pÃºblico.
 
 ```bash
 python3 explica.py --config examples/oswork.json prepare
@@ -60,7 +60,7 @@ journalctl --user -u explica-oswork-completo-submit -n 20 --no-pager
 
 > 2.27.11: **portÃµes que barram** (Nei 13/11/2026, "aplica"; PADRAO-VIRAL, RetenÃ§Ã£o item 4). `critico_chamada.py` com nota < 7 sai com erro ("chamada fraca: reescreva com outro gatilho"): a fase ficha para depois de 2 rodadas e `bot/avatar.sh` roda o mesmo crÃ­tico antes do envio ao estÃºdio (escape consciente: `CRITICO_SEGUE=1`). `qa_viral` soma o tempo dos quadros com mais de 60% de Ã¡rea lisa, fora de rosto, mapa e vÃ­deo cheio (relatÃ³rio do build, que agora vai pelo `entrega.sh` ou Ã© achado sozinho): mais de 50% do vÃ­deo reprova o 16:9 ("Ã¡rea lisa em X% do vÃ­deo"); no 9:16 sÃ³ avisa. Calibragem: ia-no-bolso 39% passa, swarm-ficha 52% reprova.
 
-> 2.25.11: **chamada antes do roteiro** (D20, Nei 12/11/2026: "nÃ£o adianta estar claro e correto se nÃ£o chama atenÃ§Ã£o, nÃ£o mexe na dor ou desejo"). A ficha grava `chamada.json` e `engine/v2/checar_chamada.py` reprova, antes do avatar, abertura sem dor/desejo em "vocÃª" nos primeiros segundos, mÃ©todo sem nome dito cedo e no fecho, tÃ­tulo com contagem de inventÃ¡rio ("8 frases") e CTA que pede palavra ou link. Regra Ãºnica: `~/projetos/inema-design/regras/chamada.md`.
+> 2.25.11: **chamada antes do roteiro** (D20, Nei 12/11/2026: "nÃ£o adianta estar claro e correto se nÃ£o chama atenÃ§Ã£o, nÃ£o mexe na dor ou desejo"). A ficha grava `chamada.json` e `engine/v2/checar_chamada.py` reprova, antes do avatar, abertura sem dor/desejo em "vocÃª" nos primeiros segundos, mÃ©todo sem nome dito cedo e no fecho, tÃ­tulo com contagem de inventÃ¡rio ("8 frases") e CTA que pede palavra ou link. Regra Ãºnica: `~/projetos/ARCKHÉ-design/regras/chamada.md`.
 
 > 2.24.11: `"av"` no shot do perfil viral 16:9 move e redimensiona o avatar a partir daquele shot (`dir`, `mini`, `alto-dir`, `grande`, `meia` e as versÃµes `-esq`), com a legenda acompanhando. O conteÃºdo viral fica Ã  esquerda e no centro, entÃ£o use as poses da direita (`dir`, `mini`, `alto-dir`) em shot com texto, nÃºmero ou grÃ¡fico; `grande`/`meia`/`-esq` sÃ³ em shot sem texto. Primeiro uso: "2027: o ano da transformaÃ§Ã£o" (27/10/2026).
 > 2.23.11: `"sem_avatar": true` na config v2 (perfil viral) gera a versÃ£o sem avatar com a mesma voz: a imagem do avatar some e a legenda ocupa a largura toda; com `"pip_cena": 1` a cena usa o quadro inteiro desde o inÃ­cio. O build reprova shot `rosto` nessa versÃ£o. `bot/entrega.sh` lÃª `variante` do pedido para a legenda do v3. Primeiro uso: Kimi K3.1 9:16 com e sem avatar (23/10/2026).
@@ -69,7 +69,7 @@ journalctl --user -u explica-oswork-completo-submit -n 20 --no-pager
 
 > 2.10.9: perfil viral ganha a peÃ§a `colunas` (sÃ©rie no tempo com destaques), o carimbo ao lado (`x`) para nÃ£o cobrir grÃ¡ficos e a base de mapa `brasil-uf` (27 estados). Primeiro uso: queimadas e Itaipu refeitos com avatar reaproveitado (15/10/2026).
 
-> 2.9.9: **formatos** â€” 16:9 viral (`"profile_visual": "viral"`), 16:9 aula (padrÃ£o v2), 9:16 simples (`"aspect": "9:16"`) e 9:16 reel (`"reel_profile"`), com quadros de exemplo e quando usar cada um: [guia, seÃ§Ã£o Formatos](https://inematds.github.io/explicavideos/guia/#formatos).
+> 2.9.9: **formatos** â€” 16:9 viral (`"profile_visual": "viral"`), 16:9 aula (padrÃ£o v2), 9:16 simples (`"aspect": "9:16"`) e 9:16 reel (`"reel_profile"`), com quadros de exemplo e quando usar cada um: [guia, seÃ§Ã£o Formatos](https://linnoff88-dev.github.io/
 
 
 > 2.7.7: shot `media` com `calm: true` (troca por dissolve, ilustraÃ§Ã£o inteira na moldura, aproximaÃ§Ã£o lenta) e `cont`+`from` (a cÃ¢mera desliza na mesma imagem em vez de cortar). Opcional; vÃ­deos antigos nÃ£o mudam.
@@ -78,13 +78,13 @@ journalctl --user -u explica-oswork-completo-submit -n 20 --no-pager
 
 > 2.6.6: 16:9 tambÃ©m precisa de gancho â€” `build_block --strict` reprova o bloco 1 que nÃ£o abre com shot `hook` em `"@start"` (o 1Âº shot em 0 s ainda entra animado e o frame 0 sai vazio); `"cold_open": true` na config quando a abertura com thumb + imagem + frase de impacto Ã© montada depois (receita em `engine/v2/AUTHORING.md`), `"allow_cold_start": true` sÃ³ de propÃ³sito.
 
-> 2.5.6: reel â€” topo nunca vazio (1Âº shot â‰¤ 0,5 s da 2Âª cena em diante), palavras interpoladas rastreÃ¡veis no relatÃ³rio (`interpolated`) com equivalÃªncias do ASR (IA â†” inteligÃªncia artificial, inema.club â†” inema ponto clubâ€¦), avatar copiado no pacote, bullets em coluna ~1,6Ã— maiores e margem de 6%, e `publish_finished.py` exigindo `APROVADO_REEL` com o sha do MP4 montado.
+> 2.5.6: reel â€” topo nunca vazio (1Âº shot â‰¤ 0,5 s da 2Âª cena em diante), palavras interpoladas rastreÃ¡veis no relatÃ³rio (`interpolated`) com equivalÃªncias do ASR (IA â†” inteligÃªncia artificial, ARCKHÉ AI â†” ARCKHÉ ponto clubâ€¦), avatar copiado no pacote, bullets em coluna ~1,6Ã— maiores e margem de 6%, e `publish_finished.py` exigindo `APROVADO_REEL` com o sha do MP4 montado.
 >
 > 2.4.6: correÃ§Ãµes da auditoria Astra (01/10): marcador `@start` sÃ³ no `hook` ("start" volta a ser deixa comum nos outros shots); composiÃ§Ãµes sÃ³ trocadas depois de todas as cenas validarem; SRT sem cue de duraÃ§Ã£o zero quando dois grupos comeÃ§am juntos; mÃ­dia gravada como `<hash>-nome` (sem colisÃ£o) e zoom que nunca deixa faixa vazia; `punch_at`/`strike_at` nÃ£o contam como mudanÃ§a de conteÃºdo; `reel_profile` exige `aspect 9:16`; `header: true` chega ao runtime; pisos do v1 inclusivos; fps e perfis lidos do mesmo contrato que o QA. Fora do reel, `--strict` com fallback volta a sÃ³ avisar.
 >
 > 2.4.3: **reel** â€” `"reel_profile"` (divulgacao | tutorial | mini-aula, contrato do makeshorts) liga: shot `hook` visÃ­vel no frame 0, shot `media` (print real com zoom e destaques), legenda de atÃ© 3 palavras em 70 px, sem cabeÃ§alho no topo, aviso de trecho parado > 4 s (e `--strict` reprovando no reel), render 30 fps, âˆ’14 LUFS e QA do makeshorts com folha de quadros. Fora do reel, nada muda. Detalhes em `engine/v2/AUTHORING.md`.
 >
-> 2.3.3: modo vertical 9:16 no v2 â€” `"aspect": "9:16"` na config v2 gera 1080Ã—1920 (Reels/Shorts): as cenas continuam desenhadas em 1920Ã—1080 com todos os primitivos, a Ã¡rea Ãºtil Ã© escalada para o topo, a legenda (46 px, 2 linhas) fica na zona segura e o avatar 16:9 recortado ocupa a faixa de baixo; coluna direita (CENA n/N, PARA LEVAR) nÃ£o aparece. Sem `aspect`, tudo igual (16:9). Para blocos curtos, a config v1 aceita `min_block_seconds` (padrÃ£o 60) e `min_words` (padrÃ£o 100), os pisos do download e da transcriÃ§Ã£o. Primeiro uso: 9 shorts das Ã¡reas do eventos.inema.pro (`examples/eventos-shorts-*.json` e `*-v2.json`).
+> 2.3.3: modo vertical 9:16 no v2 â€” `"aspect": "9:16"` na config v2 gera 1080Ã—1920 (Reels/Shorts): as cenas continuam desenhadas em 1920Ã—1080 com todos os primitivos, a Ã¡rea Ãºtil Ã© escalada para o topo, a legenda (46 px, 2 linhas) fica na zona segura e o avatar 16:9 recortado ocupa a faixa de baixo; coluna direita (CENA n/N, PARA LEVAR) nÃ£o aparece. Sem `aspect`, tudo igual (16:9). Para blocos curtos, a config v1 aceita `min_block_seconds` (padrÃ£o 60) e `min_words` (padrÃ£o 100), os pisos do download e da transcriÃ§Ã£o. Primeiro uso: 9 shorts das Ã¡reas do eventos.ARCKHÉ.pro (`examples/eventos-shorts-*.json` e `*-v2.json`).
 >
 > 2.2.3: Whisper local â€” trechos pulados (buracos > 3 s entre palavras) sÃ£o retranscritos sozinhos, com atÃ© 3 inÃ­cios; a checagem de alinhamento (v1 e v2) conta como acerto nÃºmero falado em dÃ­gitos ("83%") contra o roteiro por extenso. LOOP-R PT: 10 blocos reprovados entre 0,79 e 0,88 passaram para 0,97â€“0,99.
 >
@@ -118,7 +118,7 @@ As mÃ­dias e os estados ficam em `~/projetos/output/<id>/`. O repositÃ³rio c
 
 - Fonte congelada em JSON, cobertura por tÃ³pico e SHA-256 de cada bloco.
 - Nunca repetir automaticamente submissÃ£o com resultado ambÃ­guo.
-- Avatar: template TEMPLATE-AVATAR16, Nei, voz INEMATIME, Avatar III.
+- Avatar: template TEMPLATE-AVATAR16, Nei, voz ARCKHÉTIME, Avatar III.
 - TranscriÃ§Ã£o real; correspondÃªncia de palavras acima de 90% para render/publicaÃ§Ã£o.
 - ComposiÃ§Ã£o 1920Ã—1080, 25 fps; legendas sem sobreposiÃ§Ã£o.
 - ConferÃªncia HyperFrames, duraÃ§Ã£o real, presenÃ§a de Ã¡udio e decodificaÃ§Ã£o FFmpeg.
@@ -137,14 +137,14 @@ GeraÃ§Ã£o do avatar usa a sessÃ£o da assinatura HeyGen no navegador. A API
 
 | etapa | como Ã© feito hoje | custo |
 |---|---|---|
-| gerar o avatar | script Playwright no **estÃºdio** do HeyGen (`engine/heygen-studio.mjs`): clona o `TEMPLATE-AVATAR16`, troca tÃ­tulo e fala, "Gerar" â†’ modal â†’ "Enviar" | assinatura (sessÃ£o do navegador, perfil `~/.cache/inemaccbot/perfil-heygen`, tela `:99`) |
+| gerar o avatar | script Playwright no **estÃºdio** do HeyGen (`engine/heygen-studio.mjs`): clona o `TEMPLATE-AVATAR16`, troca tÃ­tulo e fala, "Gerar" â†’ modal â†’ "Enviar" | assinatura (sessÃ£o do navegador, perfil `~/.cache/ARCKHÉccbot/perfil-heygen`, tela `:99`) |
 | conferir se entrou na fila | `submit.py` lÃª `GET /v3/videos/<id>` na **API** | sÃ³ leitura; nÃ£o gera cobranÃ§a |
 | acompanhar atÃ© ficar pronto | `monitor.py` lÃª a mesma rota da **API** a cada 60 s | sÃ³ leitura |
 | baixar o MP4 | `monitor.py` baixa o `video_url` que a **API** devolve | sÃ³ leitura |
 
 A chave usada na leitura Ã© a `HEYGEN_API_KEY` de `~/projetos/openpcbotv2/.env`. Cada produÃ§Ã£o registra essa permissÃ£o no `APROVADO_HEYGEN` ("API HeyGen sÃ³ status/download").
 
-**OpÃ§Ã£o em estudo â€” estÃºdio de ponta a ponta (ainda NÃƒO implementada).** Mesma rota `| estudio` do [promoavatar3](https://github.com/inematds/promoavatar3), levada atÃ© o fim: conferir o status e baixar tambÃ©m pelo estÃºdio, pelo tÃ­tulo exato, sem nenhuma chamada de API.
+**OpÃ§Ã£o em estudo â€” estÃºdio de ponta a ponta (ainda NÃƒO implementada).** Mesma rota `| estudio` do [promoavatar3](https://github.com/linnoff88-dev/promoavatar3), levada atÃ© o fim: conferir o status e baixar tambÃ©m pelo estÃºdio, pelo tÃ­tulo exato, sem nenhuma chamada de API.
 
 | | modelo atual (API para ler) | estÃºdio de ponta a ponta |
 |---|---|---|
@@ -174,7 +174,7 @@ python3 -m compileall -q engine
 
 ## Entrega OSWork
 
-[Assistir ao vÃ­deo completo](https://inematds.github.io/oswork/videos/). Recibo de publicaÃ§Ã£o em docs/video-publication.json.
+[Assistir ao vÃ­deo completo](https://linnoff88-dev.github.io/ Recibo de publicaÃ§Ã£o em docs/video-publication.json.
 
 ---
 

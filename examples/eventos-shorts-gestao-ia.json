@@ -1,7 +1,7 @@
 {
   "id": "eventos-shorts-gestao-ia",
   "title": "Gestão de IA · 2027: gerenciar agentes",
-  "source_repo": "/home/nmaldaner/projetos/inemaeventos",
+  "source_repo": "/home/nmaldaner/projetos/ARCKHÉeventos",
   "output": "/home/nmaldaner/projetos/output/eventos-shorts-9x16/gestao-ia",
   "languages": [
     "pt"
@@ -9,14 +9,14 @@
   "scene_files": {
     "pt": "/home/nmaldaner/projetos/output/eventos-shorts-9x16/gestao-ia/roteiro/pt.json"
   },
-  "github_repo": "inematds/eventos-shorts",
+  "github_repo": "linnoff88-dev/eventos-shorts",
   "release_tag": "v1.0.0",
   "template": "TEMPLATE-AVATAR16",
-  "profile": "/home/nmaldaner/.cache/inemaccbot/perfil-heygen",
+  "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "hyperframes": "0.8.77",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, INEMA, Gestão de IA, agentes, alçada, inema ponto club.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ, Gestão de IA, agentes, alçada, ARCKHÉ ponto club.",
   "balanced_blocks": true,
   "min_block_seconds": 15,
   "min_words": 30

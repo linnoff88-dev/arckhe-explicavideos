@@ -6,7 +6,7 @@
   "output": "/home/nmaldaner/projetos/output/consultoria-ia-caminhos/v2",
   "v1_output": "/home/nmaldaner/projetos/output/consultoria-ia-caminhos/v1",
   "languages": ["pt"],
-  "github_repo": "inematds/consultoria-ia-caminhos",
+  "github_repo": "linnoff88-dev/consultoria-ia-caminhos",
   "release_tag": "video-v2.0.0",
   "hyperframes": "0.8.77",
   "cold_open": true

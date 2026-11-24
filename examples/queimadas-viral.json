@@ -5,7 +5,7 @@
   "languages": [
     "pt"
   ],
-  "github_repo": "inematds/eventosextremospub",
+  "github_repo": "linnoff88-dev/eventosextremospub",
   "release_tag": "video-queimadas-viral-v1",
   "hyperframes": "0.8.77",
   "output": "/home/nmaldaner/projetos/output/explica-queimadas-viral/v1",
@@ -13,10 +13,10 @@
     "pt": "/home/nmaldaner/projetos/output/explica-queimadas-viral/roteiro/pt.json"
   },
   "template": "TEMPLATE-AVATAR16",
-  "profile": "/home/nmaldaner/.cache/inemaccbot/perfil-heygen",
+  "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, INEMA, INPE, Amazônia, focos, Pará, Amazonas, Mato Grosso, Rondônia, Roraima, Amapá, Acre, Maranhão, Altamira, São Félix do Xingu, Itaituba, Apuí, El Niño, NOAA, PFF2, Manaus, inema ponto club.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ, INPE, Amazônia, focos, Pará, Amazonas, Mato Grosso, Rondônia, Roraima, Amapá, Acre, Maranhão, Altamira, São Félix do Xingu, Itaituba, Apuí, El Niño, NOAA, PFF2, Manaus, ARCKHÉ ponto club.",
   "balanced_blocks": true,
   "min_block_seconds": 15,
   "min_words": 30

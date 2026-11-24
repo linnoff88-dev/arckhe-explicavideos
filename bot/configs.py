@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Configs da produção pedida pelo bot (/explicavideo no inemaccbot, 22/10/2026).
+"""Configs da produção pedida pelo bot (/explicavideo no ARCKHÉccbot, 22/10/2026).
 
 Uso: python3 bot/configs.py <pasta-do-bot>
 Lê <pasta>/pedido.json (escrito pela fase `ficha`) e grava <pasta>/v1.json, v2.json (16:9) e v2-916.json (9:16),
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 OUTPUT = Path.home() / "projetos/output"
-PERFIL_HEYGEN = str(Path.home() / ".cache/inemaccbot/perfil-heygen")
+PERFIL_HEYGEN = str(Path.home() / ".cache/ARCKHÉccbot/perfil-heygen")
 FORMATOS = {"16x9", "9x16"}
 
 
@@ -43,11 +43,11 @@ def main():
 
     out = OUTPUT / p["id"]
     base = {"id": p["id"], "title": p["titulo"], "source_repo": str(out), "languages": ["pt"],
-            "github_repo": "inematds/explicavideos", "release_tag": f"video-{p['id']}", "hyperframes": "0.8.77"}
+            "github_repo": "linnoff88-dev/explicavideos", "release_tag": f"video-{p['id']}", "hyperframes": "0.8.77"}
     v1 = {**base, "output": str(out / "v1"), "scene_files": {"pt": str(roteiro)},
           "template": "TEMPLATE-AVATAR16", "profile": PERFIL_HEYGEN, "max_chars": 4400,
           "transcriber": "whisper-local", "balanced_blocks": True,
-          "whisper_prompt": p.get("whisper_prompt") or "Nei Maldaner, INEMA, inema ponto club."}
+          "whisper_prompt": p.get("whisper_prompt") or "Nei Maldaner, ARCKHÉ, ARCKHÉ ponto club."}
     v2 = {**base, "engine": "v2", "v1_output": str(out / "v1"), **({} if p.get("perfil") == "aula" else {"profile_visual": "viral"}),
           "marca": p["marca"], **({"selo_topo": p["selo_topo"]} if p.get("selo_topo") else {})}
     gravados = [("v1.json", v1)]

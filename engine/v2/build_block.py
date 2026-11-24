@@ -86,10 +86,10 @@ class BuildError(Exception):
 
 
 # O ASR escreve de outro jeito o que o roteiro escreve por extenso: a sigla "IA" vira "inteligência artificial",
-# "pro" vira "para o", "inema ponto club" vira "inema.club". Antes de casar, o lado falado é reescrito na forma
+# "pro" vira "para o", "ARCKHÉ ponto club" vira "ARCKHÉ AI". Antes de casar, o lado falado é reescrito na forma
 # do roteiro (dividindo o tempo da palavra entre as partes) — assim essas palavras não ficam "interpoladas".
 ALIASES = [(('inteligencia', 'artificial'), ('IA',)), (('para', 'o'), ('pro',)), (('para', 'a'), ('pra',)),
-           (('inemaclub',), ('inema', 'ponto', 'club')), (('inema', 'club'), ('inema', 'ponto', 'club'))]
+           (('ARCKHÉclub',), ('ARCKHÉ', 'ponto', 'club')), (('ARCKHÉ', 'club'), ('ARCKHÉ', 'ponto', 'club'))]
 
 
 def expand_aliases(words):
@@ -481,7 +481,7 @@ INDEX = '''<!doctype html>
  <div id="bg" class="full"><div class="bg-grad"></div><div id="bg-grid-wrap" data-layout-allow-overflow><div id="bg-grid" style="transform:rotateX(62deg)"></div></div><svg id="stars" width="__W__" height="__H__" viewBox="0 0 __W__ __H__"></svg><div class="vignette"></div></div>
 __HOSTS__
  <div class="pip" id="pip"><video id="nei-v" class="clip" src="assets/avatar.mp4" muted playsinline data-start="0" data-duration="__DUR__" data-track-index="2"></video></div>
- <div class="pip-tag"><b>NEI MALDANER</b> · INEMA</div>
+ <div class="pip-tag"><b>NEI MALDANER</b> · ARCKHÉ</div>
  <audio id="vo" src="assets/avatar.mp4" data-start="0" data-duration="__DUR__" data-track-index="3"></audio>
  <div id="caps"></div>
 </div>
@@ -618,7 +618,7 @@ def build(part, strict=False, spec_path=None, out=None):
         if av.is_symlink() or av.exists():
             av.unlink()
         av.symlink_to(src_av)
-    CRIT = {'ia', 'nei', 'nao', 'sem', 'so', 'zero', 'gratis', 'club', 'inema'}
+    CRIT = {'ia', 'nei', 'nao', 'sem', 'so', 'zero', 'gratis', 'club', 'ARCKHÉ'}
     warnings, report, hosts = [], {'key': key, 'ratio': round(timing.ratio, 4), 'scenes': [],
                                    'interpolated': [{'scene': k + 1, 'word': w} for k, w in timing.unmatched]}, []
     if reel:
@@ -791,7 +791,7 @@ def build(part, strict=False, spec_path=None, out=None):
         head = '<script src="assets/v2.js"></script>'
         idx = idx.replace(head, head + '<link rel="stylesheet" href="assets/interface.css"><script src="assets/interface.js"></script>')
     if viral:
-        idx = viral_index(idx, rostos, fontes, CFG.get('marca', 'INEMA'), CFG.get('selo_topo', ''), capa_cheia, pip_t, pip_moves, poses)
+        idx = viral_index(idx, rostos, fontes, CFG.get('marca', 'ARCKHÉ'), CFG.get('selo_topo', ''), capa_cheia, pip_t, pip_moves, poses)
     if CFG.get('sem_avatar'):
         # 2.23.11 (Nei, 23/10/2026: "uma versão sem avatar e outra com"): a voz do avatar fica, a imagem some;
         # legenda na largura toda. Não use shot "rosto" nesta versão (o build reprova).

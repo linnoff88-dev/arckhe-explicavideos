@@ -91,8 +91,8 @@ class Reel(unittest.TestCase):
         self.assertEqual([w for _, w in t.unmatched], ['IA'])
 
     def test_asr_aliases_match_script(self):
-        asr = [{'word': w, 'start': i * .4, 'end': i * .4 + .3} for i, w in enumerate('A inteligência artificial parou. Vai pro inema.club'.split())]
-        t = B.Timing([{'speech': 'A IA parou. Vai pro inema ponto club'}], asr)
+        asr = [{'word': w, 'start': i * .4, 'end': i * .4 + .3} for i, w in enumerate('A inteligência artificial parou. Vai pro ARCKHÉ AI'.split())]
+        t = B.Timing([{'speech': 'A IA parou. Vai pro ARCKHÉ ponto club'}], asr)
         self.assertEqual(t.unmatched, [])
 
     def test_publish_gate_needs_sha_in_aprovado_reel(self):

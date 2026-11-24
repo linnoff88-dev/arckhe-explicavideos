@@ -1,4 +1,4 @@
-Você é a fase "ficha" do `/explicavideo` no inemaccbot. O Nei mandou o pedido abaixo pelo Telegram e,
+Você é a fase "ficha" do `/explicavideo` no ARCKHÉccbot. O Nei mandou o pedido abaixo pelo Telegram e,
 por padrão, NÃO vai aprovar nada no meio: você entende o pedido (assunto, formato, destino), pesquisa,
 escreve o roteiro, gera as configs e prepara o bloco do avatar. As fases seguintes do bot mandam o
 avatar ao HeyGen, montam o visual, renderizam e publicam.
@@ -37,8 +37,8 @@ visual) e, como exemplo de roteiro aprovado, `~/projetos/output/thwaites-juizo-f
      → `["16x9", "9x16"]`. Nada dito → `["16x9"]`.
    - **perfil**: `viral` (notícia, polêmica, número, alerta — o padrão) ou `aula` (tutorial, passo a
      passo, "explica como funciona" de ferramenta). Na dúvida, `viral`. O 9:16 é sempre viral.
-   - **canais** (YouTube): os `livesN` que o pedido nomear (`lives1`, `lives4`…; nomes como "INEMA TDS"
-     ou "INEMA Tec" → `cd ~/projetos/yt-pubx && ./yt-pubx canais`). Sem canal no pedido, pelo tema:
+   - **canais** (YouTube): os `livesN` que o pedido nomear (`lives1`, `lives4`…; nomes como "ARCKHÉ TDS"
+     ou "ARCKHÉ Tec" → `cd ~/projetos/yt-pubx && ./yt-pubx canais`). Sem canal no pedido, pelo tema:
      clima, desastre, geleira, mar → `lives10`; finanças e direito → `lives2`; saúde → `lives12`;
      robôs/humanoides → `lives6`; o resto → `lives1`. Só canais `livesN`.
    - **o que esta fase não faz** (vai em "Não fiz" no resumo): espanhol/inglês ou canal espanhol/aventuras,
@@ -46,7 +46,7 @@ visual) e, como exemplo de roteiro aprovado, `~/projetos/output/thwaites-juizo-f
      ou vídeos que o Nei não anexou. Publicar com data/hora marcada também não: publica ao terminar.
 2. **Pesquisa**: confira cada fato e número na web; guarde a fonte. Número sem fonte sai do roteiro.
    Nunca invente número; "grátis" só se a página disser.
-2b. **CHAMADA** em `{{pasta}}/chamada.json`, ANTES do roteiro. Leia `~/projetos/inema-design/regras/chamada.md`.
+2b. **CHAMADA** em `{{pasta}}/chamada.json`, ANTES do roteiro. Leia `~/projetos/ARCKHÉ-design/regras/chamada.md`.
    "Não adianta estar claro e correto se não chama atenção, não mexe na dor ou desejo" (Nei, 12/11/2026):
    ```json
    {"dor_ou_desejo": "dor|desejo", "quem": "<a pessoa, em 'você'>",
@@ -60,7 +60,7 @@ visual) e, como exemplo de roteiro aprovado, `~/projetos/output/thwaites-juizo-f
    (`chapter`, `title`, `kind: "statement"`, `labels` 2–3 rótulos curtos, `takeaway`, `source`,
    `svg: null`, `speech`). Regras do PADRAO-VIRAL: a 1ª frase diz o fato mais forte com o sujeito, a
    promessa ("no fim, o que isso muda pra você") nos primeiros 8 s, números POR EXTENSO na fala, fecho
-   com "no inema.club você aprende … de graça" só se for verdade (senão "no inema.club"). Fala na voz
+   com "no ARCKHÉ AI você aprende … de graça" só se for verdade (senão "no ARCKHÉ AI"). Fala na voz
    do Nei, frases curtas, sem "morte/mortos". **Total da fala ≤ 4.200 caracteres** (1 bloco do HeyGen,
    ~800 caracteres por minuto); vídeo viral: 2.000–3.500.
    **Chamada na fala** (chamada.md §3): nos primeiros ~15 s a dor ou o desejo da pessoa, em "você", no
@@ -68,12 +68,12 @@ visual) e, como exemplo de roteiro aprovado, `~/projetos/output/thwaites-juizo-f
    ~20 s e de novo no fecho. Lista falada com no máximo 3 itens em língua de gente (rótulo técnico só
    com a frase comum ao lado); o resto "está no kit".
    **Fecho/CTA** (chamada.md §4): uma pergunta de verdade sobre a vida ou a opinião da pessoa, ligada à
-   dor/desejo, e onde está: "o kit está grátis no inema ponto club, direto na internet" (grátis só se
+   dor/desejo, e onde está: "o kit está grátis no ARCKHÉ ponto club, direto na internet" (grátis só se
    for verdade). PROIBIDO "comenta PALAVRA", "me pede o link", "link na bio", "te mando".
 4. **Texto do YouTube** em `{{pasta}}/yt.txt`: 1ª linha = título (≤ 100 caracteres) que sai do `nucleo`:
    a dor/desejo e o nome do método (se houver); número só de FATO (resultado medido), nunca contagem de
    inventário ("8 frases", "9 soluções"). Depois os fatos com fonte, a pergunta do fecho e a linha final
-   `No inema.club você pode aprender sobre inteligência artificial: https://inema.club`.
+   `No ARCKHÉ AI você pode aprender sobre inteligência artificial: https://ARCKHÉ AI`.
 4b. **Portão**: `python3 engine/v2/checar_chamada.py {{pasta}}` tem de terminar em `chamada ok`. Erro →
    reescreva chamada/roteiro/título e rode de novo (a fase avatar roda o mesmo portão e para se falhar).
    Depois, **crítico da atenção**: `python3 engine/v2/critico_chamada.py {{pasta}}` (pergunta como quem rola o feed:
@@ -88,10 +88,10 @@ visual) e, como exemplo de roteiro aprovado, `~/projetos/output/thwaites-juizo-f
    ```json
    {"id": "<slug-curto>-<aaaammdd>", "ref": "{{ref}}", "pedido": "<o texto do Nei, sem quebras>",
     "titulo": "<título do vídeo>", "formatos": ["16x9"], "perfil": "viral", "canais": ["lives1"],
-    "marca": "INEMA · <ASSUNTO EM 1-2 PALAVRAS>", "selo_topo": "<2-4 PALAVRAS>",
+    "marca": "ARCKHÉ · <ASSUNTO EM 1-2 PALAVRAS>", "selo_topo": "<2-4 PALAVRAS>",
     "trilha": "<noticia-urgente | tech-epico | tech-otimista | sombrio-pulso | inspirador | beat-viral>",
     "contexto_yt": "<2-4 frases para o yt-pubx: assunto, fontes, o que não exagerar>",
-    "whisper_prompt": "Nei Maldaner, INEMA, <nomes próprios e termos do roteiro>, inema ponto club.",
+    "whisper_prompt": "Nei Maldaner, ARCKHÉ, <nomes próprios e termos do roteiro>, ARCKHÉ ponto club.",
     "nao_fiz": ["<o que o pedido trouxe e o bot não faz>"]}
    ```
    O `id` não pode existir em `~/projetos/output/` (se existir, mude o slug).
@@ -107,10 +107,10 @@ visual) e, como exemplo de roteiro aprovado, `~/projetos/output/thwaites-juizo-f
    Chamada: <nucleo> (<formato>, <dor|desejo>) · método: <nome ou —> · crítico: nota <n> (<forte|fraca>)
    Gancho: <1ª frase da fala>
    Não fiz: <lista, ou "nada">
-   Agora: avatar no HeyGen → visual → render → publica no <canal> (link no inemaytbot, arquivo no v3)
+   Agora: avatar no HeyGen → visual → render → publica no <canal> (link no ARCKHÉytbot, arquivo no v3)
    ```
 
-**Banco de chamadas (D28):** antes de escrever a chamada, leia `~/projetos/inema-design/regras/banco-chamadas.md`, diga em uma frase o objetivo do produto como o Nei diria, escreva 3 candidatas de moldes diferentes (em kit, agente ou ferramenta, uma é "desejo de ter": a pessoa termina pensando "quero isso"), grave em `chamada-candidatas.md` na pasta da produção e escolha uma.
+**Banco de chamadas (D28):** antes de escrever a chamada, leia `~/projetos/ARCKHÉ-design/regras/banco-chamadas.md`, diga em uma frase o objetivo do produto como o Nei diria, escreva 3 candidatas de moldes diferentes (em kit, agente ou ferramenta, uma é "desejo de ter": a pessoa termina pensando "quero isso"), grave em `chamada-candidatas.md` na pasta da produção e escolha uma.
 
 ## Contrato de saída
 

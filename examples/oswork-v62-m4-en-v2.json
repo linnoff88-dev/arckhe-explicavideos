@@ -6,7 +6,7 @@
   "output": "/home/nmaldaner/projetos/output/oswork-v62/m4-en-v2",
   "v1_output": "/home/nmaldaner/projetos/output/oswork-v62/m4-en",
   "languages": ["en"],
-  "github_repo": "inematds/oswork-v62",
+  "github_repo": "linnoff88-dev/oswork-v62",
   "release_tag": "video-v2.0.0",
   "hyperframes": "0.8.77"
 }

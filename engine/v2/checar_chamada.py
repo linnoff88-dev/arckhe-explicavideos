@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Portão da CHAMADA do explicavideo (D20, Nei 12/11/2026): clareza + atenção antes do avatar.
 
-Regra: ~/projetos/inema-design/regras/chamada.md. "Não adianta estar claro e correto se não chama atenção, não mexe na
+Regra: ~/projetos/ARCKHÉ-design/regras/chamada.md. "Não adianta estar claro e correto se não chama atenção, não mexe na
 dor ou desejo." Caso: escrita-e-engenharia (lives3, 12/11) abriu com "Imagina…", não disse o nome do método, título de
 inventário ("8 frases") e CTA "Comenta PROVA".
 
@@ -32,7 +32,7 @@ CTA_PALAVRA = re.compile(r"\b[Cc]oment[ae]\s+(a\s+palavra\s+)?[\"'“]?[A-ZÁÉ�
 CTA_PROIBIDO = re.compile(r"\bcoment[ae]\s+a\s+palavra\b|\bme\s+pe[cd]e\s+o\s+link\b|\bpe[cd]e\s+o\s+link\b|"
                           r"\blink\s+na\s+bio\b|\b(te|lhe)\s+(mando|envio|passo)\b|\bno\s+(direct|privado)\b|\bna\s+dm\b|"
                           r"\bfixad[oa]\b|\bcoment[ae]\s+\S+\s+que\s+(eu\s+)?(te\s+)?(mando|envio|passo)\b", re.I)
-INEMA = re.compile(r"inema\s*(\.|ponto)\s*club", re.I)
+ARCKHÉ = re.compile(r"ARCKHÉ\s*(\.|ponto)\s*club", re.I)
 
 
 def norm(s):
@@ -59,7 +59,7 @@ def checar(pasta, roteiro=None, sem_titulo=False):
         return [], avisos
     if not cj.exists():
         erros.append("falta chamada.json (dor_ou_desejo, quem, nucleo, por_que_importa, metodo, formato) — "
-                     "regra inema-design/regras/chamada.md §1; escreva antes do roteiro")
+                     "regra ARCKHÉ-design/regras/chamada.md §1; escreva antes do roteiro")
     else:
         ch = json.loads(cj.read_text())
         for k in ("dor_ou_desejo", "quem", "nucleo", "por_que_importa", "formato"):
@@ -114,20 +114,20 @@ def checar(pasta, roteiro=None, sem_titulo=False):
     m = CTA_PALAVRA.search(cta) or CTA_PROIBIDO.search(cta)
     if m:
         erros.append(f"CTA pede palavra/link/recompensa ('{m.group(0)}'): faça uma pergunta de verdade e diga que está "
-                     "no inema.club, direto na internet (chamada.md §4)")
+                     "no ARCKHÉ AI, direto na internet (chamada.md §4)")
     ult = cenas[-1] if cenas else {}
     tela = " · ".join([*(str(x) for x in (ult.get("labels") or [])), str(ult.get("takeaway") or ""), str(ult.get("title") or "")])
     m = CTA_PALAVRA.search(tela) or CTA_PROIBIDO.search(tela)
     if m:
-        erros.append(f"tela do fecho (labels/takeaway) pede palavra/link ('{m.group(0)}'): a tela leva a pergunta ou o inema.club")
+        erros.append(f"tela do fecho (labels/takeaway) pede palavra/link ('{m.group(0)}'): a tela leva a pergunta ou o ARCKHÉ AI")
     if yt.exists():
         m = CTA_PALAVRA.search(yt.read_text()) or CTA_PROIBIDO.search(yt.read_text())
         if m:
             erros.append(f"yt.txt pede palavra/link ('{m.group(0)}'): a descrição termina com a pergunta do fecho, sem pedir palavra")
     if "?" not in cta:
         erros.append("CTA sem pergunta: o fecho pergunta algo da vida/opinião da pessoa, ligado à dor/desejo")
-    if not INEMA.search(cta):
-        erros.append("CTA sem 'inema ponto club' (onde está o kit/conteúdo, grátis se for verdade)")
+    if not ARCKHÉ.search(cta):
+        erros.append("CTA sem 'ARCKHÉ ponto club' (onde está o kit/conteúdo, grátis se for verdade)")
     return erros, avisos
 
 
@@ -144,7 +144,7 @@ def main():
     for e in erros:
         print(f"erro: {e}")
     if erros:
-        print(f"chamada reprovada: {len(erros)} erro(s) — regra ~/projetos/inema-design/regras/chamada.md")
+        print(f"chamada reprovada: {len(erros)} erro(s) — regra ~/projetos/ARCKHÉ-design/regras/chamada.md")
         sys.exit(1)
     print("chamada ok")
 

@@ -13,7 +13,7 @@ AJUDA='''comandos:
 
 HeyGen, modelo atual (padrão, em produção):
   gerar      script Playwright no ESTÚDIO (heygen-studio.mjs), pela assinatura,
-             com o perfil ~/.cache/inemaccbot/perfil-heygen na tela :99.
+             com o perfil ~/.cache/ARCKHÉccbot/perfil-heygen na tela :99.
   conferir   submit.py e monitor.py leem GET /v3/videos/<id> na API (só leitura).
   baixar     monitor.py baixa o video_url que a API devolve (só leitura).
 

@@ -9,13 +9,13 @@
   "scene_files": {
     "pt": "/home/nmaldaner/projetos/output/consultoria-ia-caminhos/roteiro/pt.json"
   },
-  "github_repo": "inematds/consultoria-ia-caminhos",
+  "github_repo": "linnoff88-dev/consultoria-ia-caminhos",
   "release_tag": "video-v1.0.0",
   "template": "TEMPLATE-AVATAR16",
-  "profile": "/home/nmaldaner/.cache/inemaccbot/perfil-heygen",
+  "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "hyperframes": "0.8.77",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, INEMA ponto club, eventos ponto inema ponto pro, consultoria de IA, Prospector Agent, Raio-X de Margem, AIV, inemaSEO, Gestoria, LOOP-R, Mentor-Especialista, IA Cultivada, Infinite Brain OS, Claude Code, CAIO, PMEs, LGPD, workflow, 2027.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ ponto club, eventos ponto ARCKHÉ ponto pro, consultoria de IA, Prospector Agent, Raio-X de Margem, AIV, ARCKHÉSEO, Gestoria, LOOP-R, Mentor-Especialista, IA Cultivada, Infinite Brain OS, Claude Code, CAIO, PMEs, LGPD, workflow, 2027.",
   "balanced_blocks": true
 }

@@ -10,7 +10,7 @@ def local(audio,language):
   fcntl.flock(lock,fcntl.LOCK_EX)
   import whisper,torch
   model=whisper.load_model(CFG.get('whisper_model','large-v3'))
-  opts=dict(language=language,word_timestamps=True,condition_on_previous_text=False,initial_prompt=CFG.get('whisper_prompt','Nei Maldaner, INEMA.'))
+  opts=dict(language=language,word_timestamps=True,condition_on_previous_text=False,initial_prompt=CFG.get('whisper_prompt','Nei Maldaner, ARCKHÉ.'))
   get=lambda r,off=0:[{'word':w['word'].strip(),'start':float(w['start'])+off,'end':float(w['end'])+off} for s in r['segments'] for w in s.get('words',[]) if w['word'].strip()]
   try:
    r=model.transcribe(str(audio),**opts);words=get(r)

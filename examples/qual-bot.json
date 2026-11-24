@@ -9,13 +9,13 @@
   "scene_files": {
     "pt": "/home/nmaldaner/projetos/output/explica-D-pz8L1orVI/roteiro/pt.json"
   },
-  "github_repo": "inematds/refazvideo",
+  "github_repo": "linnoff88-dev/refazvideo",
   "release_tag": "video-qual-bot",
   "template": "TEMPLATE-AVATAR16",
-  "profile": "/home/nmaldaner/.cache/inemaccbot/perfil-heygen",
+  "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "hyperframes": "0.8.77",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, INEMA, Claude Duet, Anthropic, Grok Bot, Muse, Meta, ChatGPT Dots, OpenAI, X, check-in, skills, briefing, Slack, YouTube, Uber, DoorDash, captcha, Pro, Max, inema ponto club.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ, Claude Duet, Anthropic, Grok Bot, Muse, Meta, ChatGPT Dots, OpenAI, X, check-in, skills, briefing, Slack, YouTube, Uber, DoorDash, captcha, Pro, Max, ARCKHÉ ponto club.",
   "balanced_blocks": true
 }

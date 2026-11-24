@@ -5,7 +5,7 @@
   "languages": [
     "pt"
   ],
-  "github_repo": "inematds/explicavideos",
+  "github_repo": "linnoff88-dev/explicavideos",
   "release_tag": "video-singularidade-chegou-v1",
   "hyperframes": "0.8.77",
   "engine": "v2",
@@ -13,6 +13,6 @@
   "v1_output": "/home/nmaldaner/projetos/output/explica-wS3lJpOs9Uw/v1",
   "aspect": "16:9",
   "profile_visual": "viral",
-  "marca": "INEMA · SINGULARIDADE",
+  "marca": "ARCKHÉ · SINGULARIDADE",
   "selo_topo": "ANTHROPIC · FMI"
 }

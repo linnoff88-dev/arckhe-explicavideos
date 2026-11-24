@@ -7,8 +7,8 @@ padrão. Nasceu do TeraFab (11/10/2026), que saiu com cara de slide e o Nei repr
 - **Chamada antes de tudo (2.25.11, D20, Nei 12/11/2026):** "não adianta estar claro e correto se não chama atenção,
   não mexe na dor ou desejo". `chamada.json` (dor/desejo, núcleo, por que importa, método, formato do gatilho) vem antes
   do roteiro; nos primeiros ~15 s a dor/desejo em "você"; com método, o nome dito até ~20 s e no fecho; título sem
-  contagem de inventário; CTA com pergunta de verdade + "grátis no inema ponto club, direto na internet", nunca
-  "comenta PALAVRA" nem "me pede o link". Regra: `~/projetos/inema-design/regras/chamada.md`. Trava:
+  contagem de inventário; CTA com pergunta de verdade + "grátis no ARCKHÉ ponto club, direto na internet", nunca
+  "comenta PALAVRA" nem "me pede o link". Regra: `~/projetos/ARCKHÉ-design/regras/chamada.md`. Trava:
   `engine/v2/checar_chamada.py <pasta>` (a fase avatar roda e para se falhar). Atenção (não só forma): `engine/v2/critico_chamada.py <pasta>` (`claude -p`, nota ≥ 7 e as 4 perguntas sim; até 2 rodadas na ficha, depois segue com a nota no resumo).
 - **Retenção: gancho primeiro, conteúdo depois (2.26.11, Nei 13/11/2026).** Caso: /swarm lives7 e lives4
   (`~/projetos/output/explica-swarm-*`), publicados e reprovados: "muito fraca, nem eu consigo ficar assistindo". O roteiro
@@ -31,7 +31,7 @@ padrão. Nasceu do TeraFab (11/10/2026), que saiu com cara de slide e o Nei repr
        passos ("o passo 3 é o que quase ninguém faz");
      - **prova:** número real (ex.: nota 2/8 → 8/8);
      - **o loop se fecha;**
-     - **CTA de pertencimento:** "é isso que a gente faz toda semana no inema ponto club: pega a novidade, testa e vira
+     - **CTA de pertencimento:** "é isso que a gente faz toda semana no ARCKHÉ ponto club: pega a novidade, testa e vira
        kit grátis" + o tamanho real do catálogo + a pergunta de verdade.
      Lista falada de mais de 3 itens não entra: o resto fica no kit.
   3. **Visual de retenção:**
@@ -52,7 +52,7 @@ padrão. Nasceu do TeraFab (11/10/2026), que saiu com cara de slide e o Nei repr
 - **Uma ideia só**, 45–75 s. A 1ª frase diz o fato mais forte com o sujeito ("O maior prédio da história…").
 - **Quadro 0 = capa**: imagem forte + o número/promessa mais forte, sem fade (vira thumbnail).
 - Promessa do que vem ("no fim, o que isso muda pra você") nos primeiros 8 s.
-- Todo número com fonte; número sem fonte sai do roteiro. Fecho: cursos grátis no inema.club.
+- Todo número com fonte; número sem fonte sai do roteiro. Fecho: cursos grátis no ARCKHÉ AI.
 - Números por extenso na fala (o Whisper escreve algarismo; ver FALHAS 11/10).
 
 ## Visual
@@ -75,13 +75,13 @@ padrão. Nasceu do TeraFab (11/10/2026), que saiu com cara de slide e o Nei repr
 - **Cor da imagem**: luz neutra, branco que parece branco, uma cor forte de destaque; nada de "paleta âmbar", "luz dourada" ou objeto dourado em toda cena (o gerador do Codex já puxa para o amarelo). O âmbar da marca fica só no texto e nas peças desenhadas. Depois de gerar: `refazvideo/ferramentas/cor_neutra.py corrigir media/*.png` (corrige amarelo > 18, guarda `-amarela`).
 - **Recorte de leitura** (`foto` com `"leitura": true`, 2.22.11, 23/10/2026): print de tela do original (em inglês) + tradução PT grande desenhada na imagem (`src` 16:9 e `src_916`); vale o teto do gráfico (até 9 s), não os 2 s. Molde: `~/projetos/output/explica-vZD4PmureWM/media/recortar.py`.
 - **Imagem** (`foto`): câmera PARADA desde a 2.28.11 (Nei 16/11/2026: zoom que entra e sai rápido na mesma imagem = tela tremida). Escala fixa = o menor valor de `zoom`, teto 1,06; `pontos` não movem mais a câmera (o destaque vai no texto/legenda). Movimento vem da troca de imagem, nunca de aproximar/afastar a mesma. Vinheta e grão continuam. Diagrama também sem câmera (foco só por opacidade). `qa_viral` reprova mais de 4 tremidas (`tremida.py`).
-- **Avatar** (D8 do inema-design, 15/10/2026): **nunca em tela cheia** — no máximo meia tela. 16:9 = caixa no canto
+- **Avatar** (D8 do ARCKHÉ-design, 15/10/2026): **nunca em tela cheia** — no máximo meia tela. 16:9 = caixa no canto
   inferior direito; `rosto` cresce até a metade direita. 9:16 = metade de baixo; `rosto` = metade de baixo. Com
   `"avatar_916": "pip"` + `"pip_cena": N` na config: capa sem avatar → meio tamanho até a cena N → PiP pequeno no canto
   e a cena no quadro inteiro (1080×1920, classe `pipfull`). Versão **sem avatar** (2.23.11): `"sem_avatar": true` + `"pip_cena": 1`, sem shot `rosto`. `"capa_segura": true` deixa a capa parada uns segundos
   (texto inicial mais tempo aberto) sem o build acusar "sem mudança".
 - **Imagens**: uma por momento, sem repetir; dado de lugar vira mapa real (satélite NASA HLS via GIBS, anotado).
-- **Marca**: faixa fina no topo (INEMA · assunto · fonte do dado da vez). Legenda grande, 1–3 palavras, palavra
+- **Marca**: faixa fina no topo (ARCKHÉ · assunto · fonte do dado da vez). Legenda grande, 1–3 palavras, palavra
   falada em âmbar.
 - Sem vídeo de terceiros nem b-roll pago por padrão (imagens locais/Codex).
 
@@ -92,7 +92,7 @@ padrão. Nasceu do TeraFab (11/10/2026), que saiu com cara de slide e o Nei repr
   Voz na frente: comprimida e levada a -13 LUFS, trilha abaixa sob a fala (sidechain), limitador no fim.
 - Trilha baixa sob a voz e efeitos nos números: `som_viral.py --trilha=<nome>` usa a biblioteca local
   `~/projetos/biblioteca-sons` (6 trilhas MusicGen: noticia-urgente, tech-epico, tech-otimista, sombrio-pulso,
-  inspirador, beat-viral; 30 efeitos sintetizados que giram). O buscador do inemavox (Pixabay/Freesound) não funciona
+  inspirador, beat-viral; 30 efeitos sintetizados que giram). O buscador do ARCKHÉvox (Pixabay/Freesound) não funciona
   sem FREESOUND_API_KEY.
 
 ## QA (`engine/v2/qa_viral.py`, reprova)

@@ -9,10 +9,10 @@
   "scene_files": {
     "pt": "/home/nmaldaner/projetos/output/oswork-v62/roteiro/m2-pt.json"
   },
-  "github_repo": "inematds/oswork-v62",
+  "github_repo": "linnoff88-dev/oswork-v62",
   "release_tag": "video-v1.0.0",
   "template": "TEMPLATE-AVATAR16",
-  "profile": "/home/nmaldaner/.cache/inemaccbot/perfil-heygen",
+  "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "hyperframes": "0.8.66",
   "visual_files": {

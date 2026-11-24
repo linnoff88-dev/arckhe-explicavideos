@@ -115,7 +115,7 @@ Protótipo comparado (antes × depois): `~/projetos/output/explica-KjKlBvX9G7w/p
 
 `"profile_visual": "interface"` na config v2 liga o estilo dos explicativos de "UI motion" (referência: hhHkaZRwBBU,
 "o que acontece quando você aperta enviar"): fundo escuro chapado (sem estrelas nem grade), **um acento só**
-(amarelo INEMA `#FACC15`, V7 do kit), peças grafite que se montam no tempo da fala, texto "de máquina" em fonte mono.
+(amarelo ARCKHÉ `#FACC15`, V7 do kit), peças grafite que se montam no tempo da fala, texto "de máquina" em fonte mono.
 É opcional: sem a chave nada muda. O `diagrama` fica grafite com núcleo e setas amarelos.
 
 As 4 peças novas (`tokens`, `probs`, `arcos`, `etapas`) também funcionam fora do perfil: o build carrega
@@ -155,7 +155,7 @@ Protótipo (cenas 5, 6, 8 e 9 do ia-crescendo, mesma fala e avatar): `~/projetos
 `"aspect": "9:16"` na config v2 (`examples/eventos-shorts-gestao-ia-v2.json`) renderiza 1080×1920. O roteiro visual é o mesmo
 (as cenas continuam em 1920×1080 e são escaladas para o topo do quadro); só a coluna direita some (CENA n/N e PARA LEVAR —
 use `"takeaway": false`). Para um short de ~30 s: 3 cenas (gancho → tese com fatos → CTA), títulos curtos (≤ 40 caracteres, o
-título quebra linha no vertical), 1 a 3 shots por cena, e o CTA como `keyword` "inema.club".
+título quebra linha no vertical), 1 a 3 shots por cena, e o CTA como `keyword` "ARCKHÉ AI".
 
 ### Reel (2.4.3) — `"reel_profile"` na config (v1 e v2)
 
@@ -204,9 +204,9 @@ Com `reel_profile`:
 - **v1:** com `reel_profile`, os pisos `min_block_seconds`/`min_words` caem sozinhos para 15 s/30 palavras.
 - **Topo nunca vazio:** da 2ª cena em diante o 1º shot tem de entrar até 0,5 s (use uma deixa do começo da fala) — aviso no build.
 - **Alinhamento rastreável:** o relatório `build-v2-<bloco>.json` lista `interpolated` (palavras do roteiro que o ASR não
-  casou; o tempo delas é estimado). No reel, palavra crítica interpolada (IA, Nei, não, sem, só, zero, grátis, club, inema)
+  casou; o tempo delas é estimado). No reel, palavra crítica interpolada (IA, Nei, não, sem, só, zero, grátis, club, ARCKHÉ)
   ou mais de 10% interpoladas viram aviso. Equivalências já tratadas: IA ↔ "inteligência artificial", pro ↔ "para o",
-  pra ↔ "para a", "inema ponto club" ↔ "inema.club" (`ALIASES` em `build_block.py`).
+  pra ↔ "para a", "ARCKHÉ ponto club" ↔ "ARCKHÉ AI" (`ALIASES` em `build_block.py`).
 - **Pacote autossuficiente:** no reel o avatar é copiado para `assets/avatar.mp4` (fora do reel continua symlink).
 - **Bullets no reel:** sempre em coluna e ~1,6× maiores (legíveis a 360×640); palco com margem de 6% (zona segura).
 - **Publicar exige aprovação:** `publish_finished.py` recusa reel sem `<output>/APROVADO_REEL` contendo os 12 primeiros
@@ -219,7 +219,7 @@ de enviar ao HeyGen. `statement` e `keyword` ficam ~25–30% maiores no reel (o 
 {"scenes": {"1": {"shots": [
   {"type": "hook", "at": "@start", "kicker": "AGI-ready", "text": "A IA parou de **esperar ordens**", "src": "agi-ready.png"},
   {"type": "media", "at": "Você diz o destino", "src": "agi-ready.png", "focus": [0.5, 0.3], "zoom": [1, 1.15],
-   "highlights": [{"x": 0.08, "y": 0.35, "w": 0.6, "h": 0.12, "at": "responsabilidade"}], "label": "**eventos.inema.pro**/agi-ready"}
+   "highlights": [{"x": 0.08, "y": 0.35, "w": 0.6, "h": 0.12, "at": "responsabilidade"}], "label": "**eventos.ARCKHÉ.pro**/agi-ready"}
 ]}}}
 ```
 

@@ -1,10 +1,10 @@
 # Explicavideos
-Leia README.md e context/current-state.md. Autor: inematds <inematds@gmail.com>. Credenciais apenas em runtime. Não repita submissão ambígua ao HeyGen. Não altere o manifesto depois de IDs gerados. Artefatos em output; nunca commitar MP4s ou segredos.
+Leia README.md e context/current-state.md. Autor: linnoff88-dev <linnoff88-dev@gmail.com>. Credenciais apenas em runtime. Não repita submissão ambígua ao HeyGen. Não altere o manifesto depois de IDs gerados. Artefatos em output; nunca commitar MP4s ou segredos.
 
 ## Perfil do HeyGen: um só, com fila (2.7.8, 10/10/2026)
 
 Muitos projetos usam o estúdio (finviral, saudeviral, traduções, reelcomenta, docflow, istoreal, refazvideo…) e todos passam por `engine/heygen-studio.mjs` ou `engine/heygen-estudio-baixar.mjs`. **Desde 17/10/2026 o `heygen-estudio-baixar.mjs` confere e baixa pela API de leitura** (`GET /v3/videos/<id>` + `video_url`, autorizado pelo Nei; mesma linha de comando, `--perfil` ignorado): não abre navegador nem entra na fila do perfil, e quem chama não precisa segurar `heygen-estudio.lock` durante a espera. Limite: a API mostra rascunho (Draft) como `pending` — quem pega Draft é o `heygen-studio.mjs` no envio. Só o envio abre o perfil por `engine/heygen-perfil.mjs`: espera o dono atual sair (PID do `SingletonLock` vivo), volta para a fila se perder a corrida ("ProcessSingleton") e desiste depois de `HEYGEN_ESPERA_MIN` minutos (padrão 180).
-- Ver quem está usando e quem está na fila: `engine/heygen-fila.sh`. Histórico em `~/.cache/inemaccbot/heygen-uso.log`.
+- Ver quem está usando e quem está na fila: `engine/heygen-fila.sh`. Histórico em `~/.cache/ARCKHÉccbot/heygen-uso.log`.
 - Não abra o perfil por outro caminho (`launchPersistentContext` direto): use os dois scripts ou importe `abrirPerfil`.
 - Quem chama os scripts com `timeout` precisa contar a espera na fila.
 

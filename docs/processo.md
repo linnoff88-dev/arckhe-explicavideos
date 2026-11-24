@@ -6,7 +6,7 @@ O adaptador OSWork cobre os 48 tópicos, todos os campos explicativos, oito labo
 
 ## Operação
 
-Requer Python 3 com requests e beautifulsoup4, Node, FFmpeg, gh autenticado, systemd de usuário, Xvfb e o perfil HeyGen autenticado. O adaptador de browser usa o Playwright instalado no inemaccbot. Esta versão é executável no ambiente INEMA; ajuste caminhos para outra máquina. Não é um serviço público.
+Requer Python 3 com requests e beautifulsoup4, Node, FFmpeg, gh autenticado, systemd de usuário, Xvfb e o perfil HeyGen autenticado. O adaptador de browser usa o Playwright instalado no ARCKHÉccbot. Esta versão é executável no ambiente ARCKHÉ; ajuste caminhos para outra máquina. Não é um serviço público.
 
 ```bash
 python3 explica.py --config examples/oswork.json prepare
@@ -29,7 +29,7 @@ As mídias e os estados ficam em `~/projetos/output/<id>/`. O repositório cont�
 
 - Fonte congelada em JSON, cobertura por tópico e SHA-256 de cada bloco.
 - Nunca repetir automaticamente submissão com resultado ambíguo.
-- Avatar: template TEMPLATE-AVATAR16, Nei, voz INEMATIME, Avatar III.
+- Avatar: template TEMPLATE-AVATAR16, Nei, voz ARCKHÉTIME, Avatar III.
 - Transcrição real; correspondência de palavras acima de 90% para render/publicação.
 - Composição 1920×1080, 25 fps; legendas sem sobreposição.
 - Conferência HyperFrames, duração real, presença de áudio e decodificação FFmpeg.

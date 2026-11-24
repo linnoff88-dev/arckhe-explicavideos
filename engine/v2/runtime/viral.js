@@ -428,8 +428,8 @@
     const sh = h(box, 'div', 'vr-shot', `left:${sx}px;top:${sy}px;width:${pw}px;height:${pw * 0.5625}px;background-image:url("${s.src}")`);
     c.tl.fromTo(sh, { opacity: 0, rotationY: -28, rotationX: 12, y: 80 }, { opacity: 1, rotationY: -10, rotationX: 6, y: 0, duration: 0.7, ease: 'expo.out' }, t);
     c.tl.to(sh, { rotationY: 6, rotationX: 2, duration: Math.max(1, c.T1 - t - 0.7), ease: 'none' }, t + 0.7);
-    const url = wide ? h(box, 'div', 'vr-url side', `left:1120px;top:230px`, rich(s.url || '**inema.club**'))
-      : h(box, 'div', 'vr-url', `top:${sy + pw * 0.5625 + 50}px`, rich(s.url || '**inema.club**'));
+    const url = wide ? h(box, 'div', 'vr-url side', `left:1120px;top:230px`, rich(s.url || '**ARCKHÉ AI**'))
+      : h(box, 'div', 'vr-url', `top:${sy + pw * 0.5625 + 50}px`, rich(s.url || '**ARCKHÉ AI**'));
     c.tl.fromTo(url, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, def(s.url_at, t + 0.4));
     // 2.28.11: sem pulsar (cresce/encolhe 5×) — efeito "respirando" reprovado pelo Nei
     if (s.sub) { const sb = wide ? h(box, 'div', 'vr-usub side', `left:1120px;top:370px`, rich(s.sub)) : h(box, 'div', 'vr-usub', `top:${sy + pw * 0.5625 + 170}px`, rich(s.sub)); c.tl.fromTo(sb, { opacity: 0 }, { opacity: 1, duration: 0.4 }, def(s.sub_at, t + 0.7)); }

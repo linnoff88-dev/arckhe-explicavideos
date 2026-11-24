@@ -5,7 +5,7 @@
   "languages": [
     "pt"
   ],
-  "github_repo": "inematds/explicavideos",
+  "github_repo": "linnoff88-dev/explicavideos",
   "release_tag": "video-singularidade-chegou-v1",
   "hyperframes": "0.8.77",
   "output": "/home/nmaldaner/projetos/output/explica-wS3lJpOs9Uw/v1",
@@ -13,10 +13,10 @@
     "pt": "/home/nmaldaner/projetos/output/explica-wS3lJpOs9Uw/roteiro/pt.json"
   },
   "template": "TEMPLATE-AVATAR16",
-  "profile": "/home/nmaldaner/.cache/inemaccbot/perfil-heygen",
+  "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, INEMA, Anthropic, Jack Clark, Fundo Monetário Internacional, singularidade, Claude Opus, FrontierMath, Último Exame da Humanidade, PIB, inema ponto club.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ, Anthropic, Jack Clark, Fundo Monetário Internacional, singularidade, Claude Opus, FrontierMath, Último Exame da Humanidade, PIB, ARCKHÉ ponto club.",
   "balanced_blocks": true,
   "min_block_seconds": 15,
   "min_words": 30

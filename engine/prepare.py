@@ -82,6 +82,6 @@ def prepare():
   assert ' '.join((ROOT/f'blocos/{lang}-b{b["part"]:02d}.txt').read_text() for b in jobs if b['language']==lang)==' '.join(s['speech'] for s in scenes)
  for f in (PROJECT/'assets').iterdir():shutil.copy2(f,ROOT/('assets/'+f.name if f.suffix not in ['.json'] else f.name))
  manifest.write_text(json.dumps(jobs,ensure_ascii=False,indent=2))
- (ROOT/'BRIEF.md').write_text('---\nworkflow: general-video\nflow: automation\nstoryboard: no\n---\n# OSWork completo\nReutilizar estilo aprovado Astra e OSWork Quick. Avatar Nei, voz INEMATIME, HeyGen Avatar III via assinatura, 1080p, legendas reais. Narração sem música para clareza. Fontes e cobertura em docs/. Publicar após verificação e avisar bot v3.\n')
+ (ROOT/'BRIEF.md').write_text('---\nworkflow: general-video\nflow: automation\nstoryboard: no\n---\n# OSWork completo\nReutilizar estilo aprovado Astra e OSWork Quick. Avatar Nei, voz ARCKHÉTIME, HeyGen Avatar III via assinatura, 1080p, legendas reais. Narração sem música para clareza. Fontes e cobertura em docs/. Publicar após verificação e avisar bot v3.\n')
  print(json.dumps({'blocks':len(jobs),'scenes':len(scenes),'topics':len(coverage),'chars':sum(b['chars'] for b in jobs)}))
 if __name__=='__main__':prepare()

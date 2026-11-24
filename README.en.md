@@ -4,7 +4,7 @@
 
 Reproducible process for explainer videos with Nei’s avatar and voice, illustrations, chapters, and captions. Derived from the completed Astra Básico and OSWork Quick productions.
 
-[User Guide](https://inematds.github.io/explicavideos/guia/en/) · [OSWork Source](https://inematds.github.io/oswork/)
+[User Guide](https://linnoff88-dev.github.io/ · [OSWork Source](https://linnoff88-dev.github.io/
 
 ## Actual Workflow
 
@@ -14,14 +14,14 @@ The OSWork adapter covers all 48 topics, every explanatory field, eight labs, an
 
 ## The process, start to finish
 
-Through the bot (2.21.11, 2026-10-22): Nei sends `/explicavideo <subject, format, channel>` to inemaccbot and approves nothing along the way. The command counts as the go-ahead for that request's avatar and publishing (`| portao` makes it stop for approval after the script and after the visuals). Help: [HELP.md](HELP.md).
+Through the bot (2.21.11, 2026-10-22): Nei sends `/explicavideo <subject, format, channel>` to ARCKHÉccbot and approves nothing along the way. The command counts as the go-ahead for that request's avatar and publishing (`| portao` makes it stop for approval after the script and after the visuals). Help: [HELP.md](HELP.md).
 
 | # | Step | Command | Who |
 |---|---|---|---|
 | B1 | Reads the request (format, channel, style), researches, writes a 1-block script, writes the configs and prepares the block | `ficha` phase: [prompts/bot-ficha.md](prompts/bot-ficha.md) → `bot/configs.py` → `explica.py prepare` | 🤖 `claude -p` |
 | B2 | Sends the block to the HeyGen studio, downloads through the read-only API, runs v1 (render + transcription) in `explica.slice` | `avatar` phase: `bot/avatar.sh <folder>` | ⚙️ script |
 | B3 | Images from Codex, v2 visuals timed to the speech, `build_block --strict` | `visual` phase: [prompts/bot-visual.md](prompts/bot-visual.md) + `bot/imagens.py` | 🤖 `claude -p` |
-| B4 | Renders each format, sound, `qa_viral`, publishes to the channel(s) with yt-pubx, link to inemaytbot, file to bot v3, `BOT-FIM.md` in the chat | `entrega` phase: `bot/entrega.sh <folder>` | ⚙️ script |
+| B4 | Renders each format, sound, `qa_viral`, publishes to the channel(s) with yt-pubx, link to ARCKHÉytbot, file to bot v3, `BOT-FIM.md` in the chat | `entrega` phase: `bot/entrega.sh <folder>` | ⚙️ script |
 
 The request folder is `textos/EV<n>/` (not in git); the production is in `~/projetos/output/<id>/`. Long videos (more than 1 block), EN/ES, the portal and Telegram topics still go through a session, as below.
 
@@ -29,7 +29,7 @@ Through a session: source → script (`examples/<id>.json` + scenes) → `explic
 
 ## Operation
 
-Requires Python 3 with requests and beautifulsoup4, Node, FFmpeg, authenticated gh, user systemd, Xvfb, and the authenticated HeyGen profile. The browser adapter uses the Playwright installed in inemaccbot. This version is executable in the INEMA environment; adjust paths for another machine. This is not a public service.
+Requires Python 3 with requests and beautifulsoup4, Node, FFmpeg, authenticated gh, user systemd, Xvfb, and the authenticated HeyGen profile. The browser adapter uses the Playwright installed in ARCKHÉccbot. This version is executable in the ARCKHÉ environment; adjust paths for another machine. This is not a public service.
 
 ```bash
 python3 explica.py --config examples/oswork.json prepare
@@ -48,7 +48,7 @@ journalctl --user -u explica-oswork-completo-submit -n 20 --no-pager
 
 > 2.10.9: the viral profile gains the `colunas` piece (time series with highlights), the side stamp (`x`) so charts stay uncovered, and the `brasil-uf` map base (27 Brazilian states).
 
-> 2.9.9: **formats** — 16:9 viral (`"profile_visual": "viral"`), 16:9 lesson (v2 default), simple 9:16 (`"aspect": "9:16"`) and 9:16 reel (`"reel_profile"`), with sample frames and when to use each: [guide, Formats section](https://inematds.github.io/explicavideos/guia/en/#formatos).
+> 2.9.9: **formats** — 16:9 viral (`"profile_visual": "viral"`), 16:9 lesson (v2 default), simple 9:16 (`"aspect": "9:16"`) and 9:16 reel (`"reel_profile"`), with sample frames and when to use each: [guide, Formats section](https://linnoff88-dev.github.io/
 
 
 > 2.2.3: Local Whisper — skipped segments (gaps > 3 s between words) are retranscribed automatically, with up to 3 attempts; the alignment check (v1 and v2) counts a spoken number in digits ("83%") as a match against the spelled-out script. LOOP-R PT: 10 failed blocks scoring between 0,79 and 0,88 passed with scores of 0,97–0,99.
@@ -83,7 +83,7 @@ Media and state are stored in `~/projetos/output/<id>/`. The repository contains
 
 - Source frozen as JSON, coverage by topic, and SHA-256 for each block.
 - Never automatically repeat a submission with an ambiguous result.
-- Avatar: TEMPLATE-AVATAR16 template, Nei, INEMATIME voice, Avatar III.
+- Avatar: TEMPLATE-AVATAR16 template, Nei, ARCKHÉTIME voice, Avatar III.
 - Actual transcription; word match above 90% for rendering/publication.
 - Composition 1920×1080, 25 fps; captions without overlap.
 - HyperFrames check, actual duration, audio presence, and FFmpeg decoding.
@@ -100,7 +100,7 @@ Avatar generation uses the HeyGen subscription session in the browser. The HeyGe
 
 **Current model — the default, in production. Unchanged.** Generation runs through a Playwright script in the HeyGen **studio** (`engine/heygen-studio.mjs`: clone `TEMPLATE-AVATAR16`, set title and speech, "Generate" → modal → "Submit"), billed to the subscription through the logged-in browser profile on display `:99`. Checking the queue (`submit.py`), following progress (`monitor.py`, every 60 s) and downloading the MP4 use **read-only** calls to `GET /v3/videos/<id>` on the HeyGen **API**.
 
-**Option under study — studio end to end (NOT implemented yet).** The same `| estudio` route used by [promoavatar3](https://github.com/inematds/promoavatar3), carried all the way: check status and download through the studio too, matching the exact title, with no API key. Gains: no API at all; it sees the real state (Draft, queued, processing, done, failed). Costs: depends on the profile session and on HeyGen's layout; each check opens a browser (seconds, every 5–10 min); submit and checks share display `:99`, one at a time.
+**Option under study — studio end to end (NOT implemented yet).** The same `| estudio` route used by [promoavatar3](https://github.com/linnoff88-dev/promoavatar3), carried all the way: check status and download through the studio too, matching the exact title, with no API key. Gains: no API at all; it sees the real state (Draft, queued, processing, done, failed). Costs: depends on the profile session and on HeyGen's layout; each check opens a browser (seconds, every 5–10 min); submit and checks share display `:99`, one at a time.
 
 **Why — the 2026-09-29 case.** Three OSWork v6.2 blocks sat as `pending` in the API for 4 days. In the studio all three were **Draft**: the modal's final click did not register, the script saved the ID anyway, and the API reports a draft as `pending`. Nothing was generated or billed.
 
@@ -120,4 +120,4 @@ python3 -m compileall -q engine
 
 ## OSWork Delivery
 
-[Watch the complete video](https://inematds.github.io/oswork/videos/). Publication receipt in docs/video-publication.json.
+[Watch the complete video](https://linnoff88-dev.github.io/ Publication receipt in docs/video-publication.json.

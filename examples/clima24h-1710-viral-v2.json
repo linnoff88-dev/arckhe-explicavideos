@@ -5,7 +5,7 @@
   "languages": [
     "pt"
   ],
-  "github_repo": "inematds/eventosextremospub",
+  "github_repo": "linnoff88-dev/eventosextremospub",
   "release_tag": "video-clima24h-1710-viral-v1",
   "hyperframes": "0.8.77",
   "engine": "v2",
@@ -13,6 +13,6 @@
   "v1_output": "/home/nmaldaner/projetos/output/explica-clima24h-1710-viral/v1",
   "aspect": "16:9",
   "profile_visual": "viral",
-  "marca": "INEMA · EVENTOS EXTREMOS",
+  "marca": "ARCKHÉ · EVENTOS EXTREMOS",
   "selo_topo": "CEMADEN · INMET · 17/10"
 }

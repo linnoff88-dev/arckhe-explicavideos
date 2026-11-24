@@ -12,10 +12,10 @@
   "languages": [
     "pt"
   ],
-  "github_repo": "inematds/explicavideos",
+  "github_repo": "linnoff88-dev/explicavideos",
   "release_tag": "video-guerra-maquinas",
   "hyperframes": "0.8.77",
-  "marca": "INEMA · ROBÓTICA",
+  "marca": "ARCKHÉ · ROBÓTICA",
   "selo_topo": "AGORA",
   "capa_segura": true,
   "pip_move": true

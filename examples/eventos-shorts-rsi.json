@@ -1,7 +1,7 @@
 {
   "id": "eventos-shorts-rsi",
   "title": "RSI · a IA que ajuda a melhorar a IA",
-  "source_repo": "/home/nmaldaner/projetos/inemaeventos",
+  "source_repo": "/home/nmaldaner/projetos/ARCKHÉeventos",
   "output": "/home/nmaldaner/projetos/output/eventos-shorts-9x16/rsi",
   "languages": [
     "pt"
@@ -9,14 +9,14 @@
   "scene_files": {
     "pt": "/home/nmaldaner/projetos/output/eventos-shorts-9x16/rsi/roteiro/pt.json"
   },
-  "github_repo": "inematds/eventos-shorts",
+  "github_repo": "linnoff88-dev/eventos-shorts",
   "release_tag": "v1.0.0",
   "template": "TEMPLATE-AVATAR16",
-  "profile": "/home/nmaldaner/.cache/inemaccbot/perfil-heygen",
+  "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "hyperframes": "0.8.77",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, INEMA, RSI, LOOP-R, recursão, Guia RSI, inema ponto club.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ, RSI, LOOP-R, recursão, Guia RSI, ARCKHÉ ponto club.",
   "balanced_blocks": true,
   "min_block_seconds": 15,
   "min_words": 30

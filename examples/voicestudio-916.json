@@ -9,14 +9,14 @@
   "scene_files": {
     "pt": "/home/nmaldaner/projetos/output/voicestudio-916/roteiro/pt.json"
   },
-  "github_repo": "inematds/VoiceStudio",
+  "github_repo": "linnoff88-dev/VoiceStudio",
   "release_tag": "video-v1.0.0",
   "template": "TEMPLATE-AVATAR16",
-  "profile": "/home/nmaldaner/.cache/inemaccbot/perfil-heygen",
+  "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "hyperframes": "0.8.77",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, INEMA ponto club, VoiceStudio, ElevenLabs, OmniVoice, CosyVoice, IndexTTS, MCP, Claude Code, Codex, NVIDIA, dublagem, seiscentos e quarenta e seis idiomas, VOZ.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ ponto club, VoiceStudio, ElevenLabs, OmniVoice, CosyVoice, IndexTTS, MCP, Claude Code, Codex, NVIDIA, dublagem, seiscentos e quarenta e seis idiomas, VOZ.",
   "balanced_blocks": true,
   "min_block_seconds": 15,
   "min_words": 30

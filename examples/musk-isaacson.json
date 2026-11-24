@@ -5,13 +5,13 @@
   "output": "/home/nmaldaner/projetos/output/musk-isaacson-2026-10-21/v1",
   "languages": ["pt"],
   "scene_files": {"pt": "/home/nmaldaner/projetos/output/musk-isaacson-2026-10-21/roteiro/pt.json"},
-  "github_repo": "inematds/explicavideos",
+  "github_repo": "linnoff88-dev/explicavideos",
   "release_tag": "video-musk-isaacson",
   "template": "TEMPLATE-AVATAR16",
-  "profile": "/home/nmaldaner/.cache/inemaccbot/perfil-heygen",
+  "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "hyperframes": "0.8.77",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, INEMA, Elon Musk, Musk, Walter Isaacson, inteligência artificial, superinteligência, Real to Sim, prompt, agentes, robótica, inema ponto club.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ, Elon Musk, Musk, Walter Isaacson, inteligência artificial, superinteligência, Real to Sim, prompt, agentes, robótica, ARCKHÉ ponto club.",
   "balanced_blocks": true
 }
