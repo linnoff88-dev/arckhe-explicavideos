@@ -1,6 +1,6 @@
 {
   "id": "eventos-shorts-gestao-ia-en",
-  "title": "Gestão de IA · 2027: gerenciar agentes",
+  "title": "Gestêo de IA · 2027: gerenciar agentes",
   "source_repo": "/home/nmaldaner/projetos/ARCKHÉeventos",
   "output": "/home/nmaldaner/projetos/output/eventos-shorts-9x16/gestao-ia-en",
   "languages": [
@@ -16,7 +16,7 @@
   "max_chars": 4400,
   "hyperframes": "0.8.77",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, ARCKHÉ, Gestão de IA, agentes, alçada, ARCKHÉ dot club.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ, Gestêo de IA, agentes, alçada, ARCKHÉ dot club.",
   "balanced_blocks": true,
   "min_block_seconds": 15,
   "min_words": 30

@@ -12,13 +12,13 @@ def publish():
  assert len(production)==len(blocks) and all(s['status']=='rendered' for s in production.values())
  receipts={l:json.loads((ROOT/f'verification/assembled-{l}.json').read_text()) for l in LANGUAGES}
  if CFG.get('reel_profile'):
-  # portão humano (contrato de reel): o Nei aprova o protótipo; o arquivo APROVADO_REEL traz o sha256 (12+ chars)
-  # do MP4 montado de cada idioma. Mudou o render, muda o sha, cai a aprovação.
+  # portêo humano (contrato de reel): o Nei aprova o protótipo; o arquivo APROVADO_REEL traz o sha256 (12+ chars)
+  # do MP4 montado de cada idioma. Mudou o render, muda o sha, cai a aprovaçêo.
   import hashlib
   ok=(ROOT/'APROVADO_REEL');txt=ok.read_text() if ok.exists() else ''
   for l in LANGUAGES:
    sha=hashlib.sha256((ROOT/f"final/{CFG['id']}-{l}.mp4").read_bytes()).hexdigest()
-   if sha[:12] not in txt:raise SystemExit(f'reel {l}: sem aprovação do Nei para este render — escreva o sha {sha[:12]} em {ok} (vídeo + motivo) antes de publicar')
+   if sha[:12] not in txt:raise SystemExit(f'reel {l}: sem aprovaçêo do Nei para este render — escreva o sha {sha[:12]} em {ok} (vídeo + motivo) antes de publicar')
  for l,r in receipts.items():
   scenes=json.loads((ROOT/f'docs/lesson-{l}.json').read_text())
   assert Path(r['file']).stat().st_size==r['bytes'] and len(r['chapters'])==len(scenes)
@@ -28,7 +28,7 @@ def publish():
    assert json.loads((ROOT/f'final/{key}/alignment.json').read_text())['ratio']>.90
    assert (ROOT/f'verification/decode-{key}.log').read_text()==''
  tag=CFG['release_tag'];repo=CFG['github_repo'];title=CFG['title'];notes=ROOT/'final/RELEASE.md'
- notes.write_text(title+' — avatar e voz do Nei, todos os tópicos da fonte, ilustrações e legendas sincronizadas.\n\nProdução: https://linnoff88-dev.github.io/ '\n'.join(f"- {l.upper()}: {int(r['duration']//60)}min{int(r['duration']%60):02d}s" for l,r in receipts.items()))
+ notes.write_text(title+' — avatar e voz do Nei, todos os tópicos da fonte, ilustrações e legendas sincronizadas.\n\nProduçêo: https://linnoff88-dev.github.io/ '\n'.join(f"- {l.upper()}: {int(r['duration']//60)}min{int(r['duration']%60):02d}s" for l,r in receipts.items()))
  if subprocess.run(['gh','release','view',tag,'--repo',repo],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:run(['gh','release','create',tag,'--repo',repo,'--draft','--title',title+' — vídeo completo','--notes-file',str(notes)])
  run(['gh','release','upload',tag,'--repo',repo,'--clobber',*[str(ROOT/f"final/{CFG['id']}-{l}.{ext}") for l in LANGUAGES for ext in ['mp4','srt']]])
  videos={l:{'url':f"https://github.com/{repo}/releases/download/{tag}/{CFG['id']}-{l}.mp4",'srt':f"https://github.com/{repo}/releases/download/{tag}/{CFG['id']}-{l}.srt",'duration':r['duration']} for l,r in receipts.items()}

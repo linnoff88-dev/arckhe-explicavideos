@@ -16,6 +16,6 @@
   "max_chars": 4400,
   "hyperframes": "0.8.77",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, ARCKHÉ ponto club, 2027, API, prompt, briefing, commodity, consultor, mentor, auditor, gestão de agentes, sete princípios.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ ponto club, 2027, API, prompt, briefing, commodity, consultor, mentor, auditor, gestêo de agentes, sete princípios.",
   "balanced_blocks": true
 }

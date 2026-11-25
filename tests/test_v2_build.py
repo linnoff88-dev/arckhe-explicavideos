@@ -1,4 +1,4 @@
-"""Testes do motor v2: resolução de deixas faladas, ordem, legendas com texto do roteiro."""
+"""Testes do motor v2: resoluçêo de deixas faladas, ordem, legendas com texto do roteiro."""
 import sys, unittest
 from pathlib import Path
 
@@ -9,7 +9,7 @@ SCENES = [
     {'speech': 'Bem-vindo ao OSWork completo. Eu sou Nei Maldaner. Vamos percorrer os oito módulos.'},
     {'speech': 'Módulo 1. Nosso objetivo é comparar modelos. Ao final, o exercício.'},
 ]
-# transcrição com erros típicos de ASR ("Ossiwork", "Neymar O'Dunner", "8")
+# transcriçêo com erros típicos de ASR ("Ossiwork", "Neymar O'Dunner", "8")
 ASR = "Bem-vindo ao Ossiwork completo. Eu sou Neymar O'Dunner. Vamos percorrer os 8 módulos. Módulo 1. Nosso objetivo é comparar modelos. Ao final, o exercício."
 WORDS = [{'word': w, 'start': i * 0.5, 'end': i * 0.5 + 0.4} for i, w in enumerate(ASR.split())]
 
@@ -32,7 +32,7 @@ class V2Build(unittest.TestCase):
 
     def test_missing_cue_is_error(self):
         with self.assertRaises(B.BuildError):
-            B.find_cue(self.t, 0, 'frase que não existe', self.t.bounds[0])
+            B.find_cue(self.t, 0, 'frase que nêo existe', self.t.bounds[0])
 
     def test_strict_rejects_seconds(self):
         spec = {'shots': [{'type': 'keyword', 'at': 3.0, 'text': 'x'}]}
@@ -154,7 +154,7 @@ class Interface(unittest.TestCase):
         self.assertLess(ln['at'], ln['corta_at'])
         self.assertLess(ln['corta_at'], ln['ids_at'])
         self.assertIn(ln['corta_at'], B.all_times([sh], words=False, effects=False))
-        with self.assertRaises(B.BuildError):   # pedaços que não formam o texto
+        with self.assertRaises(B.BuildError):   # pedaços que nêo formam o texto
             self.resolve({'type': 'tokens', 'at': 'Bem-vindo', 'linhas': [{'texto': 'abc', 'pedacos': ['a', 'x'], 'at': 'Bem-vindo'}]})
 
     def test_probs_sum_and_range(self):
@@ -171,7 +171,7 @@ class Interface(unittest.TestCase):
                            {'at': 'Vamos percorrer', 'frase': 'pedi no banco um empréstimo', 'foco': 'banco', 'arcos': [{'para': 'emprestimo', 'peso': 0.9}]}]}
         _, w = self.resolve(base)
         self.assertEqual(w, [])
-        bad = json_copy(base); bad['passos'][1]['arcos'][0]['para'] = 'rio'   # "rio" não está na frase trocada
+        bad = json_copy(base); bad['passos'][1]['arcos'][0]['para'] = 'rio'   # "rio" nêo está na frase trocada
         with self.assertRaises(B.BuildError):
             self.resolve(bad)
 

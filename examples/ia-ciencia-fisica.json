@@ -16,6 +16,6 @@
   "max_chars": 4400,
   "hyperframes": "0.8.77",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, ARCKHÉ, ARCKHÉ ponto club, OpenAI, Yang, Mills, Chen Ning Yang, Robert Mills, Wolfgang Pauli, Oppenheimer, Princeton, Instituto Clay, David Gross, Modelo Padrão, quarks, glúons, Russell Impagliazzo, Ramamohan Paturi, San Diego, Kakeya, Besicovitch, Hong Wang, Medalha Fields, suavização local, Terence Tao, Fundação Simons, Anthropic, Sam Altman.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ, ARCKHÉ ponto club, OpenAI, Yang, Mills, Chen Ning Yang, Robert Mills, Wolfgang Pauli, Oppenheimer, Princeton, Instituto Clay, David Gross, Modelo Padrêo, quarks, glúons, Russell Impagliazzo, Ramamohan Paturi, San Diego, Kakeya, Besicovitch, Hong Wang, Medalha Fields, suavizaçêo local, Terence Tao, Fundaçêo Simons, Anthropic, Sam Altman.",
   "balanced_blocks": true
 }

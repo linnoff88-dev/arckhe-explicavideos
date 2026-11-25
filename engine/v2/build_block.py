@@ -4,8 +4,8 @@ Uso:
   EXPLICAVIDEOS_CONFIG=examples/oswork-v2.json python3 engine/v2/build_block.py 1 [--strict]
 
 Cada cena do roteiro visual é uma lista de shots; todo tempo é uma DEIXA FALADA (trecho da fala da cena)
-que é resolvida para segundos pela transcrição real (Whisper/Groq), nunca um número digitado.
-Legenda = texto do roteiro (grafia correta) com os tempos da transcrição.
+que é resolvida para segundos pela transcriçêo real (Whisper/Groq), nunca um número digitado.
+Legenda = texto do roteiro (grafia correta) com os tempos da transcriçêo.
 """
 from pathlib import Path
 import json, re, sys, shutil, difflib, unicodedata, html, os, bisect
@@ -18,13 +18,13 @@ ROOT = Path(CFG['output'])
 RUNTIME = HERE / 'runtime'
 E = html.escape
 
-# Proporção do quadro (2.3): "16:9" (padrão, 1920×1080) ou "9:16" (1080×1920, Reels/Shorts).
+# Proporçêo do quadro (2.3): "16:9" (padrêo, 1920×1080) ou "9:16" (1080×1920, Reels/Shorts).
 # No 9:16 as cenas continuam desenhadas em 1920×1080 (todos os primitivos intactos); a área útil
 # x 90–1420 é escalada para a largura de 1080 no topo, o avatar ocupa a faixa de baixo e a legenda
-# fica entre os dois (zona segura das redes). Coluna direita (CENA n/N, PARA LEVAR) não aparece.
+# fica entre os dois (zona segura das redes). Coluna direita (CENA n/N, PARA LEVAR) nêo aparece.
 ASPECTS = {'16:9': (1920, 1080), '9:16': (1080, 1920)}
 
-# Perfil de reel (2.4): contrato único do makeshorts (reel-profiles.json). Proporção NÃO define reel:
+# Perfil de reel (2.4): contrato único do makeshorts (reel-profiles.json). Proporçêo NêO define reel:
 # só vale quando a config traz "reel_profile" (divulgacao | tutorial | mini-aula). A chave "profile"
 # já é o perfil do navegador do HeyGen — por isso o nome é outro.
 REEL_PROFILES = '~/projetos/makeshorts/.claude/skills/makeshorts/references/reel-profiles.json'
@@ -64,7 +64,7 @@ SHOT_TYPES |= VIRAL_TYPES
 GRAFICOS = {'linha', 'colunas', 'ranking', 'barra', 'escala', 'mapa'}
 GRAFICO_MAX_S = 9.0
 # perfil interface (2.15, AUTHORING.md "Perfil interface"): peças do runtime/interface.js. Valem em qualquer perfil;
-# o build só carrega interface.css/js quando o perfil é "interface" ou alguma delas aparece (roteiro antigo não muda).
+# o build só carrega interface.css/js quando o perfil é "interface" ou alguma delas aparece (roteiro antigo nêo muda).
 IFACE_TYPES = {'tokens', 'probs', 'arcos', 'etapas'}
 SHOT_TYPES |= IFACE_TYPES
 OPENERS = ('hook', 'capa')   # nascem visíveis no frame 0 ("@start")
@@ -87,7 +87,7 @@ class BuildError(Exception):
 
 # O ASR escreve de outro jeito o que o roteiro escreve por extenso: a sigla "IA" vira "inteligência artificial",
 # "pro" vira "para o", "ARCKHÉ ponto club" vira "ARCKHÉ AI". Antes de casar, o lado falado é reescrito na forma
-# do roteiro (dividindo o tempo da palavra entre as partes) — assim essas palavras não ficam "interpoladas".
+# do roteiro (dividindo o tempo da palavra entre as partes) — assim essas palavras nêo ficam "interpoladas".
 ALIASES = [(('inteligencia', 'artificial'), ('IA',)), (('para', 'o'), ('pro',)), (('para', 'a'), ('pra',)),
            (('ARCKHÉclub',), ('ARCKHÉ', 'ponto', 'club')), (('ARCKHÉ', 'club'), ('ARCKHÉ', 'ponto', 'club'))]
 
@@ -110,7 +110,7 @@ def expand_aliases(words):
 
 
 class Timing:
-    """Mapeia cada palavra do roteiro (texto correto) para o tempo medido na transcrição."""
+    """Mapeia cada palavra do roteiro (texto correto) para o tempo medido na transcriçêo."""
 
     def __init__(self, scenes, words):
         self.tokens = []          # (texto original, norm, índice da cena)
@@ -134,7 +134,7 @@ class Timing:
             for i in range(b.size):
                 mp[b.a + i] = b.b + i
         keys = sorted(mp)
-        # palavras do roteiro que o ASR não casou: o tempo delas é interpolado — fica no relatório, não some
+        # palavras do roteiro que o ASR nêo casou: o tempo delas é interpolado — fica no relatório, nêo some
         self.unmatched = [(self.tokens[i][2], self.tokens[i][0]) for i in range(len(self.tokens)) if i not in mp]
         self.t = []
         for i in range(len(self.tokens)):
@@ -175,7 +175,7 @@ def find_cue(timing, k, cue, cursor):
                 found += 1
                 if found == occ:
                     return j, start != max(cursor, lo)
-    raise BuildError(f'deixa não encontrada na cena: {cue!r}')
+    raise BuildError(f'deixa nêo encontrada na cena: {cue!r}')
 
 
 def words_of(text):
@@ -263,7 +263,7 @@ def check_diagrama(sh, n, i, warnings):
     pares = set()
     for ed in sh.get('ligacoes') or []:
         if ed.get('de') not in ids or ed.get('para') not in ids:
-            raise BuildError(f'{where}: ligação {ed.get("de")!r}→{ed.get("para")!r} cita nó inexistente')
+            raise BuildError(f'{where}: ligaçêo {ed.get("de")!r}→{ed.get("para")!r} cita nó inexistente')
         pares.add((ed['de'], ed['para']))
     for k, ps in enumerate(sh.get('passos') or []):
         if 'at' not in ps:
@@ -273,7 +273,7 @@ def check_diagrama(sh, n, i, warnings):
             raise BuildError(f'{where}: passo {k} foco em nó inexistente {foco!r}')
         pk = ps.get('pacote')
         if pk and (pk.get('de'), pk.get('para')) not in pares and (pk.get('para'), pk.get('de')) not in pares:
-            raise BuildError(f'{where}: passo {k} pacote {pk.get("de")!r}→{pk.get("para")!r} sem ligação entre os dois')
+            raise BuildError(f'{where}: passo {k} pacote {pk.get("de")!r}→{pk.get("para")!r} sem ligaçêo entre os dois')
         for key in ('estado',):
             for nid in (ps.get(key) or {}):
                 if nid not in ids:
@@ -282,7 +282,7 @@ def check_diagrama(sh, n, i, warnings):
             if ps.get(key) and ps[key].get(campo) not in ids:
                 raise BuildError(f'{where}: passo {k} {key} em nó inexistente {ps[key].get(campo)!r}')
         if ps.get('nota') and len(str(ps['nota'].get('texto', ''))) > 70:
-            warnings.append(f'{where}: passo {k} nota com {len(ps["nota"]["texto"])} caracteres (máx. 70: a tela não repete a fala)')
+            warnings.append(f'{where}: passo {k} nota com {len(ps["nota"]["texto"])} caracteres (máx. 70: a tela nêo repete a fala)')
 
 
 def check_iface(sh, n, i, warnings):
@@ -302,13 +302,13 @@ def check_iface(sh, n, i, warnings):
             if ln.get('ids') and len(ln['ids']) != len(P):
                 raise BuildError(f'{where}: linha {j} tem {len(ln["ids"])} ids para {len(P)} pedaços')
             if ln.get('texto') and ln.get('pedacos') and ''.join(ln['pedacos']) != ln['texto']:
-                raise BuildError(f'{where}: linha {j}: os pedaços juntos não formam o texto ({"".join(ln["pedacos"])!r} ≠ {ln["texto"]!r})')
+                raise BuildError(f'{where}: linha {j}: os pedaços juntos nêo formam o texto ({"".join(ln["pedacos"])!r} ≠ {ln["texto"]!r})')
     elif t == 'probs':
         O = sh.get('opcoes') or []
         if not 2 <= len(O) <= 5:
             raise BuildError(f'{where}: "opcoes" de 2 a 5')
         if any(not isinstance(o.get('p'), (int, float)) or not 0 <= o['p'] <= 1 for o in O):
-            raise BuildError(f'{where}: toda opção precisa de "p" entre 0 e 1')
+            raise BuildError(f'{where}: toda opçêo precisa de "p" entre 0 e 1')
         if sum(o['p'] for o in O) > 1.001:
             raise BuildError(f'{where}: as probabilidades somam {sum(o["p"] for o in O):.2f} (> 1)')
         if len(str(sh.get('contexto', ''))) > 38:
@@ -326,10 +326,10 @@ def check_iface(sh, n, i, warnings):
             def tem(ref):
                 return (isinstance(ref, int) and 0 <= ref < len(ws)) or (isinstance(ref, str) and any(w == norm(ref) or w.startswith(norm(ref)) for w in ws))
             if ps.get('foco') is not None and not tem(ps['foco']):
-                raise BuildError(f'{where}: passo {k} foco {ps["foco"]!r} não está na frase {frase!r}')
+                raise BuildError(f'{where}: passo {k} foco {ps["foco"]!r} nêo está na frase {frase!r}')
             for a in ps.get('arcos') or []:
                 if not tem(a.get('para')):
-                    raise BuildError(f'{where}: passo {k} arco para {a.get("para")!r} não está na frase {frase!r}')
+                    raise BuildError(f'{where}: passo {k} arco para {a.get("para")!r} nêo está na frase {frase!r}')
             if ps.get('nota') and len(str(ps['nota'])) > 70:
                 warnings.append(f'{where}: passo {k} nota com {len(ps["nota"])} caracteres (máx. 70)')
         for f in frases:
@@ -366,7 +366,7 @@ def word_times(timing, k, text, gi, scene_start):
     return out
 
 
-EFFECT_KEYS = {'punch_at', 'strike_at'}   # pulso/risco: efeito, não informação nova (não conta no ritmo do reel)
+EFFECT_KEYS = {'punch_at', 'strike_at'}   # pulso/risco: efeito, nêo informaçêo nova (nêo conta no ritmo do reel)
 
 
 def all_times(shots, words=True, effects=True):
@@ -391,7 +391,7 @@ def all_times(shots, words=True, effects=True):
 
 
 def srt(caps, min_cue):
-    """SRT sem sobreposição: o cue dura ao menos min_cue, mas nunca passa do início do próximo."""
+    """SRT sem sobreposiçêo: o cue dura ao menos min_cue, mas nunca passa do início do próximo."""
     cues = []   # [início, fim, texto] — grupos com início coincidente viram um cue só (nunca fim ≤ início)
     for g in caps:
         s0, text = g['s'], ' '.join(w['w'] for w in g['w'])
@@ -413,7 +413,7 @@ def copy_media(src, dest, n, i, allow_video=False):
     if not p.is_absolute():
         p = ROOT / 'media' / p
     if not p.exists():
-        raise BuildError(f'cena {n}: mídia não encontrada {p}')
+        raise BuildError(f'cena {n}: mídia nêo encontrada {p}')
     if p.suffix.lower() in VIDEO_EXT and allow_video:
         import hashlib, subprocess
         (dest / 'assets/media').mkdir(parents=True, exist_ok=True)
@@ -423,7 +423,7 @@ def copy_media(src, dest, n, i, allow_video=False):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(p), '-frames:v', '1', str(dest / 'assets/media' / poster)], check=True)
         return f'assets/media/{poster}', f'assets/media/{name}'
     if p.suffix.lower() not in MEDIA_EXT:
-        raise BuildError(f'cena {n}: mídia {p.name} — use imagem ({", ".join(sorted(MEDIA_EXT))}); vídeo ainda não é suportado')
+        raise BuildError(f'cena {n}: mídia {p.name} — use imagem ({", ".join(sorted(MEDIA_EXT))}); vídeo ainda nêo é suportado')
     (dest / 'assets/media').mkdir(parents=True, exist_ok=True)
     import hashlib
     name = hashlib.sha256(p.read_bytes()).hexdigest()[:10] + '-' + p.name   # /a/print.png ≠ /b/print.png
@@ -576,14 +576,14 @@ def build(part, strict=False, spec_path=None, out=None):
     usa_iface = iface
     VW, VH = (1080, 1150) if (viral and aspect_of(CFG) == '9:16') else (1920, 1080)
     rostos, fontes, capa_cheia, mapas = [], [], None, []
-    poses = []   # "av" no shot (16:9, 2.24.11, 27/10/2026): o avatar troca de posição/tamanho e fica até o próximo "av"
+    poses = []   # "av" no shot (16:9, 2.24.11, 27/10/2026): o avatar troca de posiçêo/tamanho e fica até o próximo "av"
     # 9:16 "avatar_916": "pip" (Nei 15/10/2026): até a cena "pip_cena" o avatar fica em meio tamanho (palco 1080×1150);
     # dela em diante vira PiP no canto e o palco ocupa o quadro inteiro (1080×1920).
     pip916 = viral and aspect_of(CFG) == '9:16' and CFG.get('avatar_916') == 'pip'
     pip_cena, pip_t = int(CFG.get('pip_cena', 2)), None
     pip_moves = []   # "pip_move": true (16/10/2026): a cada cena seguinte o PiP troca de canto (direita ↔ esquerda)
     key = f'{lang}-b{part:02d}'
-    # Relatório velho não pode sobreviver a um build que falhou no meio: o produtor o leria como aprovado.
+    # Relatório velho nêo pode sobreviver a um build que falhou no meio: o produtor o leria como aprovado.
     (ROOT / 'verification' / f'build-v2-{key}.json').unlink(missing_ok=True)
     manifest = json.loads((ROOT / 'blocos/manifest.json').read_text())
     block = next(b for b in manifest if b['language'] == lang and b['part'] == part)
@@ -599,8 +599,8 @@ def build(part, strict=False, spec_path=None, out=None):
     spec_file = Path(spec_path) if spec_path else ROOT / 'visual-v2' / f'{key}.json'
     spec = json.loads(spec_file.read_text()) if spec_file.exists() else {'scenes': {}}
     dest = Path(out) if out else ROOT / 'final' / key
-    # As composições antigas só são trocadas depois de TODAS as cenas validarem (build que falha no meio
-    # não deixa o bloco pela metade): as novas ficam em `pending` até o fim.
+    # As composições antigas só sêo trocadas depois de TODAS as cenas validarem (build que falha no meio
+    # nêo deixa o bloco pela metade): as novas ficam em `pending` até o fim.
     pending = []
     (dest / 'compositions').mkdir(parents=True, exist_ok=True)
     (dest / 'assets').mkdir(exist_ok=True)
@@ -624,7 +624,7 @@ def build(part, strict=False, spec_path=None, out=None):
     if reel:
         crit = [w for k, w in timing.unmatched if norm(w) in CRIT]
         if crit:
-            warnings.append(f'palavras críticas não ouvidas na transcrição (tempo interpolado): {", ".join(crit[:8])}')
+            warnings.append(f'palavras críticas nêo ouvidas na transcriçêo (tempo interpolado): {", ".join(crit[:8])}')
         if len(timing.unmatched) > 0.10 * max(1, len(timing.tokens)):
             warnings.append(f'{len(timing.unmatched)} de {len(timing.tokens)} palavras com tempo interpolado (> 10%)')
     total = len(lesson)
@@ -642,7 +642,7 @@ def build(part, strict=False, spec_path=None, out=None):
         fb = entry is None or not entry.get('shots')
         if fb:
             if strict and reel:
-                raise BuildError(f'cena {n}: sem roteiro visual (--strict não aceita fallback no reel)')
+                raise BuildError(f'cena {n}: sem roteiro visual (--strict nêo aceita fallback no reel)')
             warnings.append(f'cena {n}: sem roteiro visual (fallback)')
             shots = fallback_shots(sc)
         else:
@@ -724,8 +724,8 @@ def build(part, strict=False, spec_path=None, out=None):
             warnings.append(msg)
         if (not reel and part == 1 and k == 0 and not CFG.get('cold_open') and not CFG.get('allow_cold_start')
                 and not (shots and shots[0]['type'] in OPENERS and shots[0]['at'] <= 0.05)):
-            # 2.6.6: no 16:9 o frame 0 também não pode nascer vazio — shot com "at" 0 ainda entra animado e o 1º frame
-            # sai só com o fundo (trilogia gestão de agentes, 08/10/2026). Só o "hook" nasce visível em t = 0.
+            # 2.6.6: no 16:9 o frame 0 também nêo pode nascer vazio — shot com "at" 0 ainda entra animado e o 1º frame
+            # sai só com o fundo (trilogia gestêo de agentes, 08/10/2026). Só o "hook" nasce visível em t = 0.
             msg = (f'cena {n}: o vídeo abre sem gancho — 1º shot "hook" em "@start", ou "cold_open" na config (abertura com '
                    'thumb + frase de impacto montada depois); "allow_cold_start": true só se for de propósito')
             if strict:
@@ -744,7 +744,7 @@ def build(part, strict=False, spec_path=None, out=None):
                     ts += [x / 10 for x in range(int(sh['at'] * 10), int(fim * 10), 10)]
             ts = sorted(ts)
         elif reel:
-            # no reel conta só troca de conteúdo (at/*_at), não palavra aparecendo (wt); e a cauda inteira
+            # no reel conta só troca de conteúdo (at/*_at), nêo palavra aparecendo (wt); e a cauda inteira
             limit = reel['rhythm']['static_review_s']
             ts = [0.0] + all_times(shots, words=False, effects=False) + [sdur]
         else:
@@ -753,13 +753,13 @@ def build(part, strict=False, spec_path=None, out=None):
         gaps = [(round(a, 1), round(b - a, 1)) for a, b in zip(ts, ts[1:]) if b - a > limit]
         if viral and k == 0 and CFG.get('capa_segura') and len(shots) > 1 and shots[0]['type'] == 'capa':
             # "capa_segura" (Nei 15/10/2026: "o texto inicial tem que ficar mais segundos aberto"): a capa parada
-            # de propósito não conta como trecho sem troca
+            # de propósito nêo conta como trecho sem troca
             gaps = [(a, g) for a, g in gaps if a >= shots[1]['at'] - 0.05]
         if viral:
-            # gráfico (linha/colunas/ranking/barra/escala/mapa) no ar: vale o teto do gráfico, não os 2 s da imagem
+            # gráfico (linha/colunas/ranking/barra/escala/mapa) no ar: vale o teto do gráfico, nêo os 2 s da imagem
             def no_grafico(a):
                 ativo = [sh for sh in shots if sh['at'] <= a + 0.05]
-                # 2.22.11: foto com "leitura": true (recorte de tela com tradução, refazvideo 23/10/2026) = tempo de ler
+                # 2.22.11: foto com "leitura": true (recorte de tela com traduçêo, refazvideo 23/10/2026) = tempo de ler
                 return bool(ativo) and (ativo[-1]['type'] in GRAFICOS or bool(ativo[-1].get('leitura')))
             gaps = [(a, g) for a, g in gaps if not (no_grafico(a) and g <= GRAFICO_MAX_S)]
         for a, g in gaps:
@@ -793,8 +793,8 @@ def build(part, strict=False, spec_path=None, out=None):
     if viral:
         idx = viral_index(idx, rostos, fontes, CFG.get('marca', 'ARCKHÉ'), CFG.get('selo_topo', ''), capa_cheia, pip_t, pip_moves, poses)
     if CFG.get('sem_avatar'):
-        # 2.23.11 (Nei, 23/10/2026: "uma versão sem avatar e outra com"): a voz do avatar fica, a imagem some;
-        # legenda na largura toda. Não use shot "rosto" nesta versão (o build reprova).
+        # 2.23.11 (Nei, 23/10/2026: "uma versêo sem avatar e outra com"): a voz do avatar fica, a imagem some;
+        # legenda na largura toda. Nêo use shot "rosto" nesta versêo (o build reprova).
         if rostos:
             raise BuildError('sem_avatar: o visual tem shot "rosto" (avatar em meia tela); troque por outra peça')
         idx = idx.replace('</head>', '<style>#pip,.pip,.pip-tag{display:none!important}'
@@ -802,7 +802,7 @@ def build(part, strict=False, spec_path=None, out=None):
         report['sem_avatar'] = True
     report['aspect'] = aspect_of(CFG)
     report['rostos'] = [r[:2] for r in rostos]
-    report['mapas'] = mapas   # o qa_viral não mede 'área lisa' em mapa (oceano/terra sólidos são informação)
+    report['mapas'] = mapas   # o qa_viral nêo mede 'área lisa' em mapa (oceano/terra sólidos sêo informaçêo)
     report['reel_profile'] = reel and {'name': reel['name'], 'contract_version': reel['version']}
     (dest / 'index.html').write_text(idx)
     (dest / 'captions.srt').write_text(srt(caps, reel['captions']['min_cue_s'] if reel else 0.5))
@@ -829,7 +829,7 @@ if __name__ == '__main__':
         sys.exit(2)
     print(json.dumps({'key': r['key'], 'ratio': r['ratio'], 'scenes': len(r['scenes']), 'warnings': r['warnings']}, indent=1, ensure_ascii=False))
     # --strict no reel reprova de verdade: qualquer aviso bloqueia. Fora do reel mantém o comportamento
-    # antigo (avisos não mudam o código de saída) para não quebrar as filas em produção.
+    # antigo (avisos nêo mudam o código de saída) para nêo quebrar as filas em produçêo.
     if strict and r['warnings'] and (r.get('reel_profile') or CFG.get('profile_visual') == 'viral'):
         print('REPROVADO (--strict): corrija os avisos acima')
         sys.exit(3)

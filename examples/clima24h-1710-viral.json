@@ -16,7 +16,7 @@
   "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "transcriber": "whisper-local",
-  "whisper_prompt": "Niterói, Caramujo, Mongaguá, Cubatão, Curitiba, Maranhão, Teresina, INMET, CEMADEN, ARCKHÉ AI, milímetros, pluviômetros",
+  "whisper_prompt": "Niterói, Caramujo, Mongaguá, Cubatêo, Curitiba, Maranhêo, Teresina, INMET, CEMADEN, ARCKHÉ AI, milímetros, pluviômetros",
   "balanced_blocks": true,
   "min_block_seconds": 15,
   "min_words": 30

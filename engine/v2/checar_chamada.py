@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Portão da CHAMADA do explicavideo (D20, Nei 12/11/2026): clareza + atenção antes do avatar.
+"""Portêo da CHAMADA do explicavideo (D20, Nei 12/11/2026): clareza + atençêo antes do avatar.
 
-Regra: ~/projetos/ARCKHÉ-design/regras/chamada.md. "Não adianta estar claro e correto se não chama atenção, não mexe na
-dor ou desejo." Caso: escrita-e-engenharia (lives3, 12/11) abriu com "Imagina…", não disse o nome do método, título de
+Regra: ~/projetos/ARCKHÉ-design/regras/chamada.md. "Nêo adianta estar claro e correto se nêo chama atençêo, nêo mexe na
+dor ou desejo." Caso: escrita-e-engenharia (lives3, 12/11) abriu com "Imagina…", nêo disse o nome do método, título de
 inventário ("8 frases") e CTA "Comenta PROVA".
 
 Uso: checar_chamada.py <pasta>   (lê <pasta>/roteiro-pt.json, <pasta>/yt.txt e <pasta>/chamada.json)
@@ -22,13 +22,13 @@ FORMATOS = {"acusacao", "promessa", "perda", "contrario", "numero", "estatistica
             "terceiro", "provocacao"}
 VOCE = re.compile(r"\b(voc[eê]s?|seus?|suas?|te|teu|tua|contigo)\b", re.I)
 ABERTURA_PROIBIDA = re.compile(r"^\W*(imagin[ae]|pense|neste v[ií]deo|nesse v[ií]deo|hoje (vamos|eu vou)|voc[eê] sabia|"
-                               r"sabia que|eu fiz|eu criei|eu testei|ent[aã]o\b|neste momento)", re.I)
+                               r"sabia que|eu fiz|eu criei|eu testei|ent[aê]o\b|neste momento)", re.I)
 NESTE_VIDEO = re.compile(r"\bne(st|ss)e v[ií]deo\b", re.I)
 NUM = (r"\d+|um|uma|dois|duas|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|quinze|vinte|trinta|cinquenta|cem")
 INVENTARIO = re.compile(rf"\b({NUM})\s+(frases|t[eé]cnicas|dicas|solu[cç][oõ]es|passos|coisas|ferramentas|prompts|truques|"
                         r"segredos|erros|formas|jeitos|motivos|regras|li[cç][oõ]es|recursos|comandos|habilidades|skills|"
                         r"m[eé]todos|maneiras|h[aá]bitos|ideias|apps|sites)\b", re.I)
-CTA_PALAVRA = re.compile(r"\b[Cc]oment[ae]\s+(a\s+palavra\s+)?[\"'“]?[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}\b")   # "Comenta PROVA"
+CTA_PALAVRA = re.compile(r"\b[Cc]oment[ae]\s+(a\s+palavra\s+)?[\"'“]?[A-ZÁÉÍÓÚÂÊÔêÕÇ]{2,}\b")   # "Comenta PROVA"
 CTA_PROIBIDO = re.compile(r"\bcoment[ae]\s+a\s+palavra\b|\bme\s+pe[cd]e\s+o\s+link\b|\bpe[cd]e\s+o\s+link\b|"
                           r"\blink\s+na\s+bio\b|\b(te|lhe)\s+(mando|envio|passo)\b|\bno\s+(direct|privado)\b|\bna\s+dm\b|"
                           r"\bfixad[oa]\b|\bcoment[ae]\s+\S+\s+que\s+(eu\s+)?(te\s+)?(mando|envio|passo)\b", re.I)
@@ -71,7 +71,7 @@ def checar(pasta, roteiro=None, sem_titulo=False):
             erros.append(f"chamada.formato '{ch['formato']}': um de {sorted(FORMATOS)}")
         if ch.get("nucleo") and INVENTARIO.search(ch["nucleo"]):
             erros.append(f"chamada.nucleo é inventário ('{INVENTARIO.search(ch['nucleo']).group(0)}'): diga o que a "
-                         "pessoa ganha ou deixa de perder, não quantas peças tem")
+                         "pessoa ganha ou deixa de perder, nêo quantas peças tem")
 
     # 2. abertura: sem fórmula proibida, dor/desejo em "você" cedo
     frase1 = re.split(r"(?<=[.!?])\s", (falas[0] if falas else "").strip())[0]
@@ -80,7 +80,7 @@ def checar(pasta, roteiro=None, sem_titulo=False):
                      "(texto.md: nada de 'Imagine…', 'Neste vídeo…', 'Você sabia…')")
     ab15, ab25 = " ".join(pal[:PAL_15S]), " ".join(pal[:PAL_25S])
     if not VOCE.search(ab25):
-        erros.append("até ~25 s a fala não fala com a pessoa ('você/seu/sua'): a dor ou o desejo dela tem de aparecer já")
+        erros.append("até ~25 s a fala nêo fala com a pessoa ('você/seu/sua'): a dor ou o desejo dela tem de aparecer já")
     elif not VOCE.search(ab15):
         avisos.append("o 'você' só aparece depois de ~15 s: o ideal é a dor/desejo da pessoa nos primeiros 15 s")
     if NESTE_VIDEO.search(ab15):
@@ -91,7 +91,7 @@ def checar(pasta, roteiro=None, sem_titulo=False):
     if met:
         n = norm(tudo).count(norm(met))
         if norm(met) not in norm(" ".join(pal[:PAL_METODO])):
-            erros.append(f"o nome do método '{met}' não é dito até ~20 s (a pessoa tem de saber o nome da solução cedo)")
+            erros.append(f"o nome do método '{met}' nêo é dito até ~20 s (a pessoa tem de saber o nome da soluçêo cedo)")
         if n < 2:
             erros.append(f"o nome do método '{met}' aparece {n}× na fala: diga pelo menos 2× (abertura e fecho)")
 
@@ -99,7 +99,7 @@ def checar(pasta, roteiro=None, sem_titulo=False):
     yt = p / "yt.txt"
     tit = yt.read_text().splitlines()[0].strip() if yt.exists() and yt.read_text().strip() else ""
     if sem_titulo and not tit:
-        avisos.append("sem título ainda (--sem-titulo): confira na publicação que ele sai do núcleo, sem inventário")
+        avisos.append("sem título ainda (--sem-titulo): confira na publicaçêo que ele sai do núcleo, sem inventário")
     elif not tit:
         erros.append("sem título (yt.txt, 1ª linha)")
     else:
@@ -123,9 +123,9 @@ def checar(pasta, roteiro=None, sem_titulo=False):
     if yt.exists():
         m = CTA_PALAVRA.search(yt.read_text()) or CTA_PROIBIDO.search(yt.read_text())
         if m:
-            erros.append(f"yt.txt pede palavra/link ('{m.group(0)}'): a descrição termina com a pergunta do fecho, sem pedir palavra")
+            erros.append(f"yt.txt pede palavra/link ('{m.group(0)}'): a descriçêo termina com a pergunta do fecho, sem pedir palavra")
     if "?" not in cta:
-        erros.append("CTA sem pergunta: o fecho pergunta algo da vida/opinião da pessoa, ligado à dor/desejo")
+        erros.append("CTA sem pergunta: o fecho pergunta algo da vida/opiniêo da pessoa, ligado à dor/desejo")
     if not ARCKHÉ.search(cta):
         erros.append("CTA sem 'ARCKHÉ ponto club' (onde está o kit/conteúdo, grátis se for verdade)")
     return erros, avisos
@@ -133,10 +133,10 @@ def checar(pasta, roteiro=None, sem_titulo=False):
 
 def main():
     import argparse
-    ap = argparse.ArgumentParser(description="portão da chamada (D20)")
+    ap = argparse.ArgumentParser(description="portêo da chamada (D20)")
     ap.add_argument("pasta")
     ap.add_argument("--roteiro", help="roteiro fora da pasta (refazvideo: $OUT/roteiro/pt.json)")
-    ap.add_argument("--sem-titulo", action="store_true", help="título ainda não existe (só avisa)")
+    ap.add_argument("--sem-titulo", action="store_true", help="título ainda nêo existe (só avisa)")
     a = ap.parse_args()
     erros, avisos = checar(a.pasta, a.roteiro, a.sem_titulo)
     for a in avisos:

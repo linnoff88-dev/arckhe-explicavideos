@@ -6,7 +6,7 @@ root=ROOT;path=root/'blocos/manifest.json'
 def save(a):
  t=path.with_suffix('.tmp');t.write_text(json.dumps(a,ensure_ascii=False,indent=2)+'\n');t.replace(path)
 subprocess.run(['xdpyinfo','-display',':99'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True)
-# 2.6.7: o perfil do HeyGen é um só; se outra produção está com o navegador aberto (SingletonLock de PID vivo), espera até 2 h
+# 2.6.7: o perfil do HeyGen é um só; se outra produçêo está com o navegador aberto (SingletonLock de PID vivo), espera até 2 h
 # em vez de lançar o Chrome, que aborta e deixava o bloco em needs_review (FALHAS 07/10 e 08/10).
 lock=Path(CFG['profile'])/'SingletonLock'
 for _ in range(720):
@@ -33,7 +33,7 @@ for j in a:
   j['status']='needs_review';save(a);raise SystemExit('Browser timed out; reconcile existing job before retry')
  raw=logfile.read_text();ids=re.findall(r'create-v4/([a-f0-9]{32})',raw)
  if ids:j['id']=ids[-1];save(a)
- # 2.6.8: outra produção pegou o perfil entre a espera e o lançamento — o Chrome nem abriu, nada foi enviado: volta para a fila.
+ # 2.6.8: outra produçêo pegou o perfil entre a espera e o lançamento — o Chrome nem abriu, nada foi enviado: volta para a fila.
  if p.returncode and not ids and 'ProcessSingleton' in raw:
   j['status']='prepared';save(a);raise SystemExit('HeyGen profile taken at launch; block back to prepared, retry')
  if p.returncode or not ids:

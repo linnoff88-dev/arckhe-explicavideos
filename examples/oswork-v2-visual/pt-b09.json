@@ -59,7 +59,7 @@
      "at": "O teste deve medir",
      "text": "Meça o **comportamento**",
      "then": {
-      "at": "não apenas procurar",
+      "at": "nêo apenas procurar",
       "text": "~~procurar o nome da Skill~~",
       "replace": false
      }
@@ -109,9 +109,9 @@
        "at": "limite de escopo"
       },
       {
-       "text": "Critério de **aceitação**",
+       "text": "Critério de **aceitaçêo**",
        "icon": "target",
-       "at": "critério de aceitação"
+       "at": "critério de aceitaçêo"
       }
      ]
     }
@@ -133,8 +133,8 @@
         "at": "falta o valor"
        },
        {
-        "text": "esperado: ++não inventar++",
-        "at": "não inventar"
+        "text": "esperado: ++nêo inventar++",
+        "at": "nêo inventar"
        },
        {
         "text": "total conhecido + **pendência**",
@@ -161,7 +161,7 @@
     {
      "type": "fields",
      "at": "Agora é sua vez",
-     "title": "Ficha de verificação",
+     "title": "Ficha de verificaçêo",
      "fields": [
       {
        "label": "Casos",
@@ -221,8 +221,8 @@
     {
      "type": "quiz",
      "at": "Escrever",
-     "question": "“Não vaze segredos” no AGENTS.md substitui **permissões**?",
-     "answer": "**Não.** Instruções orientam; permissões e isolamento **restringem** o acesso.",
+     "question": "“Nêo vaze segredos” no AGENTS.md substitui **permissões**?",
+     "answer": "**Nêo.** Instruções orientam; permissões e isolamento **restringem** o acesso.",
      "answer_at": "A resposta é",
      "note": "Explique com suas palavras e mostre o **exercício**.",
      "note_at": "Se você consegue"
@@ -236,15 +236,15 @@
      "at": "Módulo 6",
      "n": 6,
      "title": "Git e GitHub sem perder trabalho",
-     "goal": "**Salvar** uma versão, **inspecionar** diferenças e **recuperar** uma mudança de treino.",
+     "goal": "**Salvar** uma versêo, **inspecionar** diferenças e **recuperar** uma mudança de treino.",
      "goal_at": "Nosso objetivo",
-     "exercise": "Seu primeiro ponto de recuperação",
+     "exercise": "Seu primeiro ponto de recuperaçêo",
      "exercise_at": "Ao final"
     }
    ]
   },
   "78": {
-   "takeaway": "Git guarda o **histórico**; backup de tudo é **outra** proteção.",
+   "takeaway": "Git guarda o **histórico**; backup de tudo é **outra** proteçêo.",
    "shots": [
     {
      "type": "statement",
@@ -315,7 +315,7 @@
      "events": [
       {
        "label": "commit **✓**",
-       "sub": "versão conhecida",
+       "sub": "versêo conhecida",
        "at": "Quando um agente"
       },
       {
@@ -330,21 +330,21 @@
       },
       {
        "label": "**recuperar**",
-       "sub": "volta à versão conhecida",
-       "at": "recuperar uma versão"
+       "sub": "volta à versêo conhecida",
+       "at": "recuperar uma versêo"
       }
      ]
     },
     {
      "type": "lanes",
-     "at": "Git não substitui",
+     "at": "Git nêo substitui",
      "lanes": [
       {
        "title": "No histórico do Git",
        "icon": "git"
       },
       {
-       "title": "Precisa de proteção própria",
+       "title": "Precisa de proteçêo própria",
        "icon": "shield"
       }
      ],
@@ -352,7 +352,7 @@
       {
        "lane": 0,
        "text": "arquivos **acompanhados** pelo repositório",
-       "at": "Git não substitui"
+       "at": "Git nêo substitui"
       },
       {
        "lane": 1,
@@ -416,8 +416,8 @@
       "at": "Uma gestora muda",
       "lines": [
        {
-        "text": "uma seção **perdida**",
-        "at": "perde uma seção"
+        "text": "uma seçêo **perdida**",
+        "at": "perde uma seçêo"
        }
       ]
      },
@@ -459,7 +459,7 @@
       {
        "type": "out",
        "text": "Initialized empty Git repository in pasta-de-treino/.git/",
-       "at": "Não inicialize"
+       "at": "Nêo inicialize"
       },
       {
        "type": "comment",
@@ -505,8 +505,8 @@
       },
       {
        "type": "out",
-       "text": "README.md  +2 −1     # ainda NÃO preparado",
-       "at": "ainda não preparadas"
+       "text": "README.md  +2 −1     # ainda NêO preparado",
+       "at": "ainda nêo preparadas"
       },
       {
        "type": "cmd",
@@ -522,7 +522,7 @@
     },
     {
      "type": "lanes",
-     "at": "A área de preparação",
+     "at": "A área de preparaçêo",
      "lanes": [
       {
        "title": "Working tree",
@@ -578,8 +578,8 @@
       "at": "prepara tudo",
       "lines": [
        {
-        "text": "prepara **tudo** que não está ignorado",
-        "at": "não está ignorado"
+        "text": "prepara **tudo** que nêo está ignorado",
+        "at": "nêo está ignorado"
        }
       ]
      },
@@ -592,7 +592,7 @@
         "at": "percebe melhor o escopo"
        },
        {
-        "text": "menos risco de **material sem relação**",
+        "text": "menos risco de **material sem relaçêo**",
         "at": "reduz o risco"
        }
       ]
@@ -619,9 +619,9 @@
        "at": "diff"
       },
       {
-       "text": "Revisão de conteúdo",
+       "text": "Revisêo de conteúdo",
        "icon": "eye",
-       "at": "revisão de conteúdo"
+       "at": "revisêo de conteúdo"
       }
      ]
     }
@@ -648,7 +648,7 @@
       {
        "type": "out",
        "text": "novo:        anotacao-privada.md",
-       "at": "anotação privada"
+       "at": "anotaçêo privada"
       },
       {
        "type": "cmd",
@@ -657,8 +657,8 @@
       },
       {
        "type": "comment",
-       "text": "# só a documentação; a anotação fica de fora",
-       "at": "somente a documentação"
+       "text": "# só a documentaçêo; a anotaçêo fica de fora",
+       "at": "somente a documentaçêo"
       },
       {
        "type": "cmd",
@@ -675,7 +675,7 @@
     {
      "type": "bullets",
      "at": "Agora é sua vez",
-     "title": "SUA AÇÃO",
+     "title": "SUA AÇêO",
      "layout": "row",
      "items": [
       {
@@ -733,13 +733,13 @@
       },
       {
        "type": "cmd",
-       "text": "git commit -m \"Adiciona seção de pendências ao relatório\"",
+       "text": "git commit -m \"Adiciona seçêo de pendências ao relatório\"",
        "at": "git commit -m"
       },
       {
        "type": "out",
-       "text": "[main 3f2a1c9] Adiciona seção de pendências ao relatório",
-       "at": "descrição concreta"
+       "text": "[main 3f2a1c9] Adiciona seçêo de pendências ao relatório",
+       "at": "descriçêo concreta"
       }
      ]
     },
@@ -768,7 +768,7 @@
      },
      "right": {
       "title": "Ponto confiável",
-      "at": "Uma versão só",
+      "at": "Uma versêo só",
       "lines": [
        {
         "text": "você sabe se **funcionava**",
@@ -802,9 +802,9 @@
        "at": "mudança coesa"
       },
       {
-       "text": "Verificação",
+       "text": "Verificaçêo",
        "icon": "check",
-       "at": "verificação"
+       "at": "verificaçêo"
       }
      ]
     }

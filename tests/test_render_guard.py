@@ -16,18 +16,18 @@ def qa_report(tmp, checks):
 class QA(unittest.TestCase):
     def test_duration_only_failure_is_tolerated_per_block(self):
         with tempfile.TemporaryDirectory() as t:
-            p = qa_report(t, [('OK', 'fps'), ('FALHA', 'duração')])
+            p = qa_report(t, [('OK', 'fps'), ('FALHA', 'duraçêo')])
             self.assertEqual(G.qa_blocking(p, ignore_duration=True), [])
 
     def test_other_failure_blocks_even_with_many_blocks(self):
         with tempfile.TemporaryDirectory() as t:
-            p = qa_report(t, [('FALHA', 'fps'), ('FALHA', 'duração')])
+            p = qa_report(t, [('FALHA', 'fps'), ('FALHA', 'duraçêo')])
             self.assertEqual(G.qa_blocking(p, ignore_duration=True), ['fps'])
 
     def test_duration_blocks_whole_video(self):
         with tempfile.TemporaryDirectory() as t:
-            p = qa_report(t, [('FALHA', 'duração')])
-            self.assertEqual(G.qa_blocking(p, ignore_duration=False), ['duração'])
+            p = qa_report(t, [('FALHA', 'duraçêo')])
+            self.assertEqual(G.qa_blocking(p, ignore_duration=False), ['duraçêo'])
 
     def test_missing_or_broken_report_blocks(self):
         with tempfile.TemporaryDirectory() as t:
@@ -77,7 +77,7 @@ class Fingerprint(unittest.TestCase):
         out.write_bytes(b'mp4')
         fp = G.fingerprint(self.proj, self.params)
         self.assertTrue(G.can_reuse({'status': 'rendered', 'fingerprint': fp}, out, fp))
-        self.assertFalse(G.can_reuse({'status': 'rendered'}, out, fp))            # recibo antigo, sem impressão
+        self.assertFalse(G.can_reuse({'status': 'rendered'}, out, fp))            # recibo antigo, sem impressêo
         self.assertFalse(G.can_reuse({'status': 'rendered', 'fingerprint': 'outro'}, out, fp))
         self.assertFalse(G.can_reuse({'status': 'qa_failed', 'fingerprint': fp}, out, fp))
         out.unlink()

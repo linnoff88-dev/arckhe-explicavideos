@@ -18,7 +18,7 @@ def assemble(lang):
  if not all(states.get(k,{}).get('status')=='rendered' for k in keys):return None
  dest=ROOT/'final'/f"{CFG['id']}-{lang}.mp4";receipt=ROOT/'verification'/f'assembled-{lang}.json'
  prints={k:states[k].get('fingerprint') for k in keys}
- # v1 (produce_blocks.py) não grava impressão: None==None reaproveita, como antes; recibo sem a chave monta uma vez
+ # v1 (produce_blocks.py) nêo grava impressêo: None==None reaproveita, como antes; recibo sem a chave monta uma vez
  if receipt.exists() and dest.exists() and json.loads(receipt.read_text()).get('fingerprints')==prints:return dest
  receipt.unlink(missing_ok=True)
  listing=ROOT/'final'/f'concat-{lang}.txt';listing.write_text(''.join(f"file '{k}.mp4'\n" for k in keys))

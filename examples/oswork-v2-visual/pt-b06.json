@@ -2,7 +2,7 @@
  "block": "pt-b06",
  "scenes": {
   "44": {
-   "takeaway": "Cada permissão é **uma decisão separada**; entrega vem com verificação.",
+   "takeaway": "Cada permissêo é **uma decisêo separada**; entrega vem com verificaçêo.",
    "shots": [
     {
      "type": "chat",
@@ -11,7 +11,7 @@
      "messages": [
       {
        "role": "ai",
-       "text": "Posso acessar a internet para consultar a **documentação**?",
+       "text": "Posso acessar a internet para consultar a **documentaçêo**?",
        "at": "O agente pede"
       },
       {
@@ -25,7 +25,7 @@
      "type": "compare",
      "at": "separadamente de permissões",
      "left": {
-      "title": "Consultar documentação",
+      "title": "Consultar documentaçêo",
       "tone": "neutral",
       "at": "separadamente de permissões",
       "lines": [
@@ -51,7 +51,7 @@
       ]
      },
      "verdict": {
-      "text": "Cada permissão, **uma decisão**",
+      "text": "Cada permissêo, **uma decisêo**",
       "at": "enviar mensagens"
      }
     },
@@ -62,13 +62,13 @@
      "fields": [
       {
        "label": "Entrega",
-       "value": "com **verificação observada**",
-       "at": "verificação observada"
+       "value": "com **verificaçêo observada**",
+       "at": "verificaçêo observada"
       },
       {
        "label": "Limite",
-       "value": "esta tarefa **não autoriza publicar**",
-       "at": "não autoriza publicar"
+       "value": "esta tarefa **nêo autoriza publicar**",
+       "at": "nêo autoriza publicar"
       },
       {
        "label": "Git ativo",
@@ -96,7 +96,7 @@
        "at": "Passo 1"
       },
       {
-       "title": "Confira **instalação** e **autenticação**",
+       "title": "Confira **instalaçêo** e **autenticaçêo**",
        "at": "Passo 2"
       },
       {
@@ -117,10 +117,10 @@
     {
      "type": "quiz",
      "at": "Antes de avançar",
-     "question": "Codex não achou o README.md. Primeiro passo: **aumentar o raciocínio**?",
-     "answer": "Não",
+     "question": "Codex nêo achou o README.md. Primeiro passo: **aumentar o raciocínio**?",
+     "answer": "Nêo",
      "answer_at": "A resposta é",
-     "note": "Confira **diretório**, **nome do arquivo** e **permissão**",
+     "note": "Confira **diretório**, **nome do arquivo** e **permissêo**",
      "note_at": "Confira o diretório"
     },
     {
@@ -187,7 +187,7 @@
        "path": "~/projetos/cliente-b/",
        "kind": "dir",
        "at": "clientes diferentes",
-       "note": "clientes **não se misturam**"
+       "note": "clientes **nêo se misturam**"
       },
       {
        "path": "~/projetos/config/",
@@ -231,7 +231,7 @@
         "at": "aumenta ruído"
        },
        {
-        "text": "conclusão **sem origem clara**",
+        "text": "conclusêo **sem origem clara**",
         "at": "de onde veio"
        }
       ]
@@ -301,7 +301,7 @@
     {
      "type": "bullets",
      "at": "Agora é sua vez",
-     "title": "SUA AÇÃO",
+     "title": "SUA AÇêO",
      "layout": "row",
      "items": [
       {
@@ -364,7 +364,7 @@
     },
     {
      "type": "keyword",
-     "at": "Você não precisa",
+     "at": "Você nêo precisa",
      "text": "++Sem código++",
      "sub": "instruções claras bastam",
      "sub_at": "instruções claras"
@@ -466,7 +466,7 @@
       },
       {
        "label": "Como verificar",
-       "value": "cada decisão **está na ata**",
+       "value": "cada decisêo **está na ata**",
        "at": "como verificar"
       }
      ],
@@ -493,7 +493,7 @@
       {
        "type": "out",
        "text": "Propósito: resumir atas",
-       "at": "informação real"
+       "at": "informaçêo real"
       },
       {
        "type": "out",
@@ -505,7 +505,7 @@
    ]
   },
   "52": {
-   "takeaway": "Um arquivo por função: **consultar** não é **obedecer sempre**.",
+   "takeaway": "Um arquivo por funçêo: **consultar** nêo é **obedecer sempre**.",
    "shots": [
     {
      "type": "lanes",
@@ -550,18 +550,18 @@
       },
       {
        "lane": 3,
-       "text": "problema + **correção**",
+       "text": "problema + **correçêo**",
        "at": "falhas.md documenta"
       }
      ]
     },
     {
      "type": "statement",
-     "at": "Não coloque tudo",
+     "at": "Nêo coloque tudo",
      "text": "Tudo em um ~~documento gigante~~",
      "then": {
-      "at": "Quando uma decisão muda",
-      "text": "Decisão mudou? ++data e motivo++"
+      "at": "Quando uma decisêo muda",
+      "text": "Decisêo mudou? ++data e motivo++"
      }
     },
     {
@@ -624,7 +624,7 @@
    ]
   },
   "53": {
-   "takeaway": "Preferência, decisão, dica ou falha: **cada nota tem seu lugar**.",
+   "takeaway": "Preferência, decisêo, dica ou falha: **cada nota tem seu lugar**.",
    "shots": [
     {
      "type": "lanes",
@@ -637,7 +637,7 @@
       },
       {
        "title": "decisoes.md",
-       "sub": "decisão",
+       "sub": "decisêo",
        "icon": "flag"
       },
       {
@@ -664,7 +664,7 @@
       },
       {
        "lane": 3,
-       "text": "“O serviço **parou** sem supervisão”",
+       "text": "“O serviço **parou** sem supervisêo”",
        "at": "O serviço parou"
       }
      ]
@@ -672,7 +672,7 @@
     {
      "type": "bullets",
      "at": "Agora é sua vez",
-     "title": "SUA AÇÃO",
+     "title": "SUA AÇêO",
      "layout": "row",
      "items": [
       {

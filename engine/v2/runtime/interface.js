@@ -3,7 +3,7 @@
    Peças novas (também valem fora do perfil; o build carrega este arquivo quando alguma é usada):
      tokens — texto que se parte em pedaços coloridos (como o modelo lê)
      probs  — barras de probabilidade do próximo pedaço; o escolhido entra no texto
-     arcos  — atenção: arcos de uma palavra para as outras, com peso
+     arcos  — atençêo: arcos de uma palavra para as outras, com peso
      etapas — lista-mapa do vídeo com a etapa atual acesa (volta a cada "Etapa N")
    Todo tempo chega resolvido do build (segundos relativos à cena). Texto em fonte mono: 0,602 em por caractere. */
 (function () {
@@ -39,7 +39,7 @@
       P.forEach((p, k) => {
         const w = p.length * MW * FS, col = TONES[k % TONES.length];
         const el = h(box, 'div', 'tk-chip', `left:${xs}px;top:${cy - chipH / 2}px;height:${chipH}px;line-height:${chipH}px;font-size:${FS}px;padding:0 ${pad * FS}px;--c:${col}`, esc(p));
-        // posição colada (texto inteiro) → posição separada (pedaços); o x é relativo à posição separada
+        // posiçêo colada (texto inteiro) → posiçêo separada (pedaços); o x é relativo à posiçêo separada
         const dx = (xj - pad * FS) - xs;
         c.tl.fromTo(el, { opacity: 0, x: dx }, { opacity: 1, x: dx, duration: 0.12 }, t0 + (k / P.length) * 0.5);
         c.tl.to(el, { x: 0, duration: 0.55, ease: 'back.out(1.6)' }, tc + k * 0.04);
@@ -111,7 +111,7 @@
   };
 
   // -------------------------------------------------------------------------------------------------
-  // arcos — atenção. frase (palavras separadas por espaço), passos[{at, foco (palavra ou índice), arcos[{para, peso 0–1}],
+  // arcos — atençêo. frase (palavras separadas por espaço), passos[{at, foco (palavra ou índice), arcos[{para, peso 0–1}],
   //         frase? (troca a frase), nota?}]. A palavra em foco acende; de cada arco sai uma curva até a outra palavra,
   //         grossa e clara conforme o peso; a nota diz o sentido que a palavra ganhou.
   V2.P.arcos = function (box, s, c) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Imagens de uma produção do bot pelo Codex image_gen (assinatura, nunca API). Molde: thwaites-juizo-final/media/gerar.py.
+"""Imagens de uma produçêo do bot pelo Codex image_gen (assinatura, nunca API). Molde: thwaites-juizo-final/media/gerar.py.
 
 Uso: python3 bot/imagens.py <pasta-de-media> <itens.json>
 itens.json = {"capa": {"fmt": "16x9", "cena": "..."}, "capa-v": {"fmt": "9x16", "cena": "..."}, ...}
@@ -13,7 +13,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-BASE = ("Use a ferramenta de geração de imagem (image_gen) para criar UMA imagem {fmt}. Estilo: fotojornalismo documental "
+BASE = ("Use a ferramenta de geraçêo de imagem (image_gen) para criar UMA imagem {fmt}. Estilo: fotojornalismo documental "
         "fotorrealista, dramático, luz NEUTRA, balanço de branco neutro, NUNCA amarelado, dourado ou sépia, sem cara de CGI. "
         "Todo texto na imagem em PORTUGUÊS DO BRASIL, com acentos corretos, letras grandes e legíveis, sem erros de grafia; "
         "nenhum outro texto além do pedido. Nenhum logotipo, nenhuma marca d'água, nenhuma pessoa reconhecível. "

@@ -2,13 +2,13 @@
 """Som do perfil viral (PADRAO-VIRAL.md): trilha baixa sob a voz + efeitos nos cortes e números.
 
 Uso: som_viral.py <pasta-do-bloco final/pt-bNN> <video.mp4> <saida.mp4> [--trilha=<mp3>] [--sfx=<pasta>] [--sem-efeitos]
-- --sem-efeitos (Nei 15/10/2026, "não quero sons no meio"): só voz + trilha baixa, nenhum efeito.
+- --sem-efeitos (Nei 15/10/2026, "nêo quero sons no meio"): só voz + trilha baixa, nenhum efeito.
 Lê os tempos dos shots das composições (scene-*.html) e dos hosts (index.html). Tudo local, sem API.
-- Só efeito que marca algo (13/10/2026, o Nei não quer som de movimento de tela): boom no carimbo, no selo
+- Só efeito que marca algo (13/10/2026, o Nei nêo quer som de movimento de tela): boom no carimbo, no selo
   da capa e no impacto do bignum/barra; braam no capitulo; ding no cta; buzz no risca da cinetica.
   Nada de whoosh nas trocas de tela, pop nas palavras nem riser.
 - Voz na frente: a voz é normalizada sozinha a -13 LUFS, a trilha (-26 dB) abaixa quando há fala
-  (sidechain) e o fim passa só por limitador, para os efeitos não puxarem a voz para baixo."""
+  (sidechain) e o fim passa só por limitador, para os efeitos nêo puxarem a voz para baixo."""
 import json, re, subprocess, sys
 from pathlib import Path
 
@@ -23,7 +23,7 @@ if not Path(TRILHA).exists():
 if not Path(TRILHA).exists():
     TRILHA = str(Path.home() / 'projetos/cardshorts/musicas/tensa.mp3')
 SFX = Path(opt.get('--sfx', str(BIB / 'sfx')))
-# evento → famílias da biblioteca (gira entre as variações para não repetir o mesmo som)
+# evento → famílias da biblioteca (gira entre as variações para nêo repetir o mesmo som)
 FAM = {'whoosh': ['whoosh', 'swoosh'], 'boom': ['impacto', 'boom'], 'riser': ['riser'], 'pop': ['pop', 'clique'],
        'buzz': ['glitch'], 'braam': ['braam'], 'ding': ['ding']}
 _giro = {}

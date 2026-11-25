@@ -2,7 +2,7 @@
  "block": "pt-b05",
  "scenes": {
   "35": {
-   "takeaway": "Instalar, entrar e abrir a pasta certa são **etapas diferentes**.",
+   "takeaway": "Instalar, entrar e abrir a pasta certa sêo **etapas diferentes**.",
    "shots": [
     {
      "type": "hub",
@@ -96,7 +96,7 @@
     },
     {
      "type": "statement",
-     "at": "Não execute comandos",
+     "at": "Nêo execute comandos",
      "text": "~~Comandos de páginas desconhecidas~~",
      "then": {
       "at": "Por que isso importa",
@@ -106,17 +106,17 @@
     },
     {
      "type": "timeline",
-     "at": "Instalação, login e execução",
+     "at": "Instalaçêo, login e execuçêo",
      "events": [
       {
-       "label": "**Instalação**",
+       "label": "**Instalaçêo**",
        "sub": "programa na máquina",
-       "at": "Instalação, login"
+       "at": "Instalaçêo, login"
       },
       {
        "label": "**Login**",
        "sub": "instalado ≠ autenticado",
-       "at": "precisa de autenticação"
+       "at": "precisa de autenticaçêo"
       },
       {
        "label": "**Pasta correta**",
@@ -136,14 +136,14 @@
        "at": "Fonte oficial"
       },
       {
-       "text": "Instalação",
+       "text": "Instalaçêo",
        "icon": "download",
-       "at": "instalação;"
+       "at": "instalaçêo;"
       },
       {
-       "text": "Versão",
+       "text": "Versêo",
        "icon": "flag",
-       "at": "versão"
+       "at": "versêo"
       },
       {
        "text": "Diagnóstico",
@@ -155,7 +155,7 @@
    ]
   },
   "36": {
-   "takeaway": "Confirme a instalação com **codex --version**.",
+   "takeaway": "Confirme a instalaçêo com **codex --version**.",
    "shots": [
     {
      "type": "compare",
@@ -166,8 +166,8 @@
       "at": "codex --version informa",
       "lines": [
        {
-        "text": "mostra a **versão** reconhecida",
-        "at": "a versão reconhecida"
+        "text": "mostra a **versêo** reconhecida",
+        "at": "a versêo reconhecida"
        }
       ]
      },
@@ -222,7 +222,7 @@
    ]
   },
   "37": {
-   "takeaway": "A chave entra pela **entrada padrão**, nunca digitada no comando.",
+   "takeaway": "A chave entra pela **entrada padrêo**, nunca digitada no comando.",
    "shots": [
     {
      "type": "lanes",
@@ -257,8 +257,8 @@
       },
       {
        "lane": 1,
-       "text": "pela **entrada padrão**",
-       "at": "pela entrada padrão"
+       "text": "pela **entrada padrêo**",
+       "at": "pela entrada padrêo"
       },
       {
        "lane": 1,
@@ -364,9 +364,9 @@
        "at": "codex login status"
       },
       {
-       "text": "Entrada padrão",
+       "text": "Entrada padrêo",
        "icon": "key",
-       "at": "entrada padrão"
+       "at": "entrada padrêo"
       },
       {
        "text": "Conta ativa",
@@ -397,7 +397,7 @@
       },
       {
        "type": "comment",
-       "text": "# e não aparece na tela",
+       "text": "# e nêo aparece na tela",
        "at": "mostrar a chave"
       },
       {
@@ -418,13 +418,13 @@
      "title": "Ficha do projeto",
      "fields": [
       {
-       "label": "Autenticação",
+       "label": "Autenticaçêo",
        "value": "ChatGPT ou API",
        "at": "Registre apenas"
       },
       {
        "label": "Chave de API",
-       "value": "não anotar aqui",
+       "value": "nêo anotar aqui",
        "at": "ChatGPT"
       }
      ],
@@ -436,7 +436,7 @@
    ]
   },
   "39": {
-   "takeaway": "Escopo pequeno: **menos ambiguidade**, revisão mais fácil.",
+   "takeaway": "Escopo pequeno: **menos ambiguidade**, revisêo mais fácil.",
    "shots": [
     {
      "type": "keyword",
@@ -469,7 +469,7 @@
     },
     {
      "type": "compare",
-     "at": "Você não precisa",
+     "at": "Você nêo precisa",
      "left": {
       "title": "Pasta pessoal inteira",
       "tone": "bad",
@@ -648,12 +648,12 @@
    ]
   },
   "41": {
-   "takeaway": "Primeiro **ler**, depois uma alteração **pequena e nomeada**.",
+   "takeaway": "Primeiro **ler**, depois uma alteraçêo **pequena e nomeada**.",
    "shots": [
     {
      "type": "bullets",
-     "at": "Comece solicitando inspeção",
-     "title": "INSPEÇÃO · SÓ LEITURA",
+     "at": "Comece solicitando inspeçêo",
+     "title": "INSPEÇêO · SÓ LEITURA",
      "layout": "row",
      "items": [
       {
@@ -689,12 +689,12 @@
       },
       {
        "path": "meu-primeiro-projeto/AGENTS.md",
-       "at": "autorize uma alteração"
+       "at": "autorize uma alteraçêo"
       },
       {
        "path": "meu-primeiro-projeto/plano.md",
        "at": "criar plano.md",
-       "note": "**única** alteração: 3 próximos passos"
+       "note": "**única** alteraçêo: 3 próximos passos"
       }
      ]
     },
@@ -708,14 +708,14 @@
        "at": "Separar diagnóstico"
       },
       {
-       "label": "**Alteração**",
+       "label": "**Alteraçêo**",
        "sub": "pequena e nomeada",
-       "at": "e alteração"
+       "at": "e alteraçêo"
       },
       {
-       "label": "**Revisão**",
+       "label": "**Revisêo**",
        "sub": "compara com a referência",
-       "at": "referência para a revisão"
+       "at": "referência para a revisêo"
       }
      ]
     },
@@ -728,16 +728,16 @@
       "at": "sem misturar",
       "lines": [
        {
-        "text": "instalação",
-        "at": "sem misturar instalação"
+        "text": "instalaçêo",
+        "at": "sem misturar instalaçêo"
        },
        {
-        "text": "+ grande **refatoração**",
-        "at": "grande refatoração"
+        "text": "+ grande **refatoraçêo**",
+        "at": "grande refatoraçêo"
        },
        {
-        "text": "+ **publicação**",
-        "at": "e publicação"
+        "text": "+ **publicaçêo**",
+        "at": "e publicaçêo"
        }
       ]
      },
@@ -802,13 +802,13 @@
       },
       {
        "role": "user",
-       "text": "Crie **somente plano.md**, com três ações e uma verificação para cada.",
+       "text": "Crie **somente plano.md**, com três ações e uma verificaçêo para cada.",
        "at": "Segundo pedido"
       },
       {
        "role": "note",
-       "text": "2º pedido: uma alteração, com nome",
-       "at": "uma verificação para"
+       "text": "2º pedido: uma alteraçêo, com nome",
+       "at": "uma verificaçêo para"
       }
      ]
     },
@@ -832,20 +832,20 @@
       "at": "o agente pressupôs",
       "lines": [
        {
-        "text": "cita **config.yaml**, que não existe",
+        "text": "cita **config.yaml**, que nêo existe",
         "at": "arquivos inexistentes"
        }
       ]
      },
      "verdict": {
-      "text": "Peça **correção específica**",
+      "text": "Peça **correçêo específica**",
       "at": "arquivos inexistentes"
      }
     }
    ]
   },
   "43": {
-   "takeaway": "Permissão mínima e **ponto de retorno** antes de ampliar.",
+   "takeaway": "Permissêo mínima e **ponto de retorno** antes de ampliar.",
    "shots": [
     {
      "type": "hub",
@@ -867,9 +867,9 @@
        "at": "rede"
       },
       {
-       "label": "Execução",
+       "label": "Execuçêo",
        "icon": "play",
-       "at": "e execução"
+       "at": "e execuçêo"
       }
      ]
     },
@@ -877,7 +877,7 @@
      "type": "compare",
      "at": "Instruções em linguagem",
      "left": {
-      "title": "Instrução em texto",
+      "title": "Instruçêo em texto",
       "tone": "neutral",
       "at": "Instruções em linguagem",
       "lines": [
@@ -899,20 +899,20 @@
       ]
      },
      "verdict": {
-      "text": "Instrução **não substitui** isolamento",
-      "at": "não substituem"
+      "text": "Instruçêo **nêo substitui** isolamento",
+      "at": "nêo substituem"
      }
     },
     {
      "type": "keyword",
      "at": "Comece com permissões",
-     "text": "Permissão **mínima**",
+     "text": "Permissêo **mínima**",
      "sub": "restrita à pasta de treino",
      "sub_at": "à pasta de treino"
     },
     {
      "type": "statement",
-     "at": "Não ensine a remover",
+     "at": "Nêo ensine a remover",
      "text": "~~Remover todas as proteções~~",
      "then": {
       "at": "para contornar",
@@ -922,7 +922,7 @@
     },
     {
      "type": "flow",
-     "at": "Recuperar uma alteração",
+     "at": "Recuperar uma alteraçêo",
      "nodes": [
       {
        "id": "a",
@@ -934,11 +934,11 @@
       },
       {
        "id": "b",
-       "label": "Alteração",
+       "label": "Alteraçêo",
        "icon": "pencil",
        "col": 4,
        "row": 0,
-       "at": "Recuperar uma alteração"
+       "at": "Recuperar uma alteraçêo"
       },
       {
        "id": "g",
@@ -976,13 +976,13 @@
     },
     {
      "type": "bullets",
-     "at": "Permissão mínima",
+     "at": "Permissêo mínima",
      "layout": "row",
      "items": [
       {
-       "text": "Permissão mínima",
+       "text": "Permissêo mínima",
        "icon": "lock",
-       "at": "Permissão mínima"
+       "at": "Permissêo mínima"
       },
       {
        "text": "Alterações pequenas",
@@ -990,9 +990,9 @@
        "at": "alterações pequenas"
       },
       {
-       "text": "Comparação",
+       "text": "Comparaçêo",
        "icon": "search",
-       "at": "comparação"
+       "at": "comparaçêo"
       },
       {
        "text": "Ponto de retorno",

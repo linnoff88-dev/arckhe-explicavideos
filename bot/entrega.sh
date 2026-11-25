@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fase `entrega` do /explicavideo no inemaccbot (22/10/2026): render v2 de cada formato pedido → som → QA → publica
 # no(s) canal(is) do pedido (yt-pubx) → link no inemaytbot → arquivo no bot v3 → BOT-FIM.md.
-# Mesma cadeia e publicação da Thwaites (cadeia.sh + publica.sh, 21/10/2026).
+# Mesma cadeia e publicaçêo da Thwaites (cadeia.sh + publica.sh, 21/10/2026).
 # Uso: bot/entrega.sh <pasta-do-bot>   · última linha "fim: <BOT-FIM.md>" ou "erro: …" e sai 1.
 set -uo pipefail
 export PATH="$HOME/.npm-global/bin:$HOME/.local/bin:$PATH" DISPLAY="${DISPLAY:-:99}"
@@ -25,7 +25,7 @@ EOF
 }
 
 [ -s "$B/pedido.json" ] || fim "sem $B/pedido.json"
-[ -f "$B/VISUAL-OK" ] || fim "a fase visual não liberou o render (sem $B/VISUAL-OK)"
+[ -f "$B/VISUAL-OK" ] || fim "a fase visual nêo liberou o render (sem $B/VISUAL-OK)"
 ID=$(campo id); TIT=$(campo titulo); VARIANTE=$(campo variante); CTX=$(campo contexto_yt); CANAIS=$(campo canais); TRILHA=$(campo trilha); PERFIL=$(campo perfil)
 [ -n "$CANAIS" ] || CANAIS=lives1
 [ -n "$TRILHA" ] || TRILHA=noticia-urgente
@@ -58,7 +58,7 @@ for cfg in "$B/v2.json" "$B/v2-916.json"; do
   DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F" | cut -d. -f1)
   log "$FMT pronto: ${DUR}s"
 
-  # publicação: 16:9 leva a capa como thumb; 9:16 é Short, sem thumb (Nei 07/10/2026)
+  # publicaçêo: 16:9 leva a capa como thumb; 9:16 é Short, sem thumb (Nei 07/10/2026)
   for C in $CANAIS; do
     MARCA="$OUT/youtube-$C-$FMT.txt"
     if [ -s "$MARCA" ]; then YID=$(cat "$MARCA"); else
@@ -67,9 +67,9 @@ for cfg in "$B/v2.json" "$B/v2-916.json"; do
       if [ -n "${SEM_ENVIO:-}" ]; then echo "[ensaio] yt-pubx publicar $F --canal $C"; YID=ENSAIO; else
         TF=$(echo "$TIT" | cut -c1-100); [ $FMT = 9x16 ] && TF="$(echo "$TIT" | cut -c1-91) #shorts"  # título próprio: o yt-pubx barra título repetido (FALHAS 07/11)
         AVULSO=(); [ "$(campo avulso_ok)" = True ] && AVULSO=(--avulso-ok)  # só quando o Nei pediu este vídeo neste canal (pedido.json)
-        # ≥ 1 h entre publicações da mesma produção (Nei 12/11/2026); INTERVALO_PUB=0 desliga
+        # ≥ 1 h entre publicações da mesma produçêo (Nei 12/11/2026); INTERVALO_PUB=0 desliga
         ULT=$(cat "$OUT/.ultima-publicacao" 2>/dev/null || echo 0); FALTA=$(( ULT + ${INTERVALO_PUB:-3600} - $(date +%s) ))
-        # a espera não segura a trava de render (fd 9 do nivel-serie/roda.sh): 13/11 o lives4-a dormiu 54 min com ela e parou as outras cadeias
+        # a espera nêo segura a trava de render (fd 9 do nivel-serie/roda.sh): 13/11 o lives4-a dormiu 54 min com ela e parou as outras cadeias
         [ "$FALTA" -gt 0 ] && { log "espero ${FALTA}s antes de publicar o $FMT (1 h entre publicações)"
           T9=; [ -e /proc/$$/fd/9 ] && flock -u 9 2>/dev/null && T9=1; sleep "$FALTA"; [ -n "$T9" ] && flock 9; }
         timeout 2400 "$YT" publicar "$F" --canal "$C" --title "$TF" --contexto "$CTX" "${CARQ[@]}" "${THUMB[@]}" "${AVULSO[@]}" >"$OUT/publicar-$C-$FMT.log" 2>&1
@@ -84,8 +84,8 @@ for cfg in "$B/v2.json" "$B/v2-916.json"; do
 $U" && echo ok > "$MARCA.avisado"; }
     else
       MOT=$(grep -h -i 'erro\|error\|quota\|limit' "$OUT/publicar-$C-$FMT.log" 2>/dev/null | tail -1 | cut -c1-160)
-      FALHAS+=("- $FMT · $C: NÃO publicado ($MOT)")
-      ytbot "⚠ NÃO publicado no $C ($TIT, $FMT): $MOT" || true
+      FALHAS+=("- $FMT · $C: NêO publicado ($MOT)")
+      ytbot "⚠ NêO publicado no $C ($TIT, $FMT): $MOT" || true
     fi
   done
 
@@ -94,7 +94,7 @@ $U" && echo ok > "$MARCA.avisado"; }
   if [ $FMT = 16x9 ]; then [ -s "$BX" ] || ffmpeg -v error -y -i "$F" -vf scale=1280:720 -c:v libx264 -b:v 850k -maxrate 1100k -bufsize 2200k -c:a aac -b:a 96k -movflags +faststart "$BX"
   else BX=$E/$NOME-720p.mp4  # 9:16 cheio passa de 49 MB (limite do bot API) — acelera-1milhao, 23/10/2026
     [ -s "$BX" ] || ffmpeg -v error -y -i "$F" -vf scale=720:1280 -c:v libx264 -b:v 1100k -maxrate 1400k -bufsize 2800k -c:a aac -b:a 96k -movflags +faststart "$BX"; fi
-  if [ -n "${SEM_ENVIO:-}" ]; then echo "[ensaio] bot v3: $BX"; elif [ -n "${SEM_V3:-}" ]; then echo "bot v3: pulado (SEM_V3; publicação direta = só mensagem azul, Nei 01/11/2026)"; elif [ ! -s "$BX.envio-v3.json" ]; then
+  if [ -n "${SEM_ENVIO:-}" ]; then echo "[ensaio] bot v3: $BX"; elif [ -n "${SEM_V3:-}" ]; then echo "bot v3: pulado (SEM_V3; publicaçêo direta = só mensagem azul, Nei 01/11/2026)"; elif [ ! -s "$BX.envio-v3.json" ]; then
     node "$BOTV3" "$BX" "$TIT · explicavideo $FMT · ${DUR}s · ${VARIANTE:-com avatar} · $CANAIS" >> "$OUT/bot.log" 2>&1 || FALHAS+=("- $FMT: bot v3 falhou (ver $OUT/bot.log)")
   fi
   [ -s "$BX.envio-v3.json" ] && LINHAS+=("  bot v3 msg $(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['message_id'])" "$BX.envio-v3.json")")

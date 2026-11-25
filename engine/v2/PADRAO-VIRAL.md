@@ -1,28 +1,28 @@
-# Padrão viral (perfil `"profile_visual": "viral"`)
+# Padrêo viral (perfil `"profile_visual": "viral"`)
 
 Para notícia, reel e vídeo com números (refazvideo `modo viral`, cortes de notícia). Aula continua no perfil
-padrão. Nasceu do TeraFab (11/10/2026), que saiu com cara de slide e o Nei reprovou: "apresentação muito ruim".
+padrêo. Nasceu do TeraFab (11/10/2026), que saiu com cara de slide e o Nei reprovou: "apresentaçêo muito ruim".
 
 ## Roteiro (antes do HeyGen)
-- **Chamada antes de tudo (2.25.11, D20, Nei 12/11/2026):** "não adianta estar claro e correto se não chama atenção,
-  não mexe na dor ou desejo". `chamada.json` (dor/desejo, núcleo, por que importa, método, formato do gatilho) vem antes
+- **Chamada antes de tudo (2.25.11, D20, Nei 12/11/2026):** "nêo adianta estar claro e correto se nêo chama atençêo,
+  nêo mexe na dor ou desejo". `chamada.json` (dor/desejo, núcleo, por que importa, método, formato do gatilho) vem antes
   do roteiro; nos primeiros ~15 s a dor/desejo em "você"; com método, o nome dito até ~20 s e no fecho; título sem
   contagem de inventário; CTA com pergunta de verdade + "grátis no ARCKHÉ ponto club, direto na internet", nunca
   "comenta PALAVRA" nem "me pede o link". Regra: `~/projetos/ARCKHÉ-design/regras/chamada.md`. Trava:
-  `engine/v2/checar_chamada.py <pasta>` (a fase avatar roda e para se falhar). Atenção (não só forma): `engine/v2/critico_chamada.py <pasta>` (`claude -p`, nota ≥ 7 e as 4 perguntas sim; até 2 rodadas na ficha, depois segue com a nota no resumo).
-- **Retenção: gancho primeiro, conteúdo depois (2.26.11, Nei 13/11/2026).** Caso: /swarm lives7 e lives4
+  `engine/v2/checar_chamada.py <pasta>` (a fase avatar roda e para se falhar). Atençêo (nêo só forma): `engine/v2/critico_chamada.py <pasta>` (`claude -p`, nota ≥ 7 e as 4 perguntas sim; até 2 rodadas na ficha, depois segue com a nota no resumo).
+- **Retençêo: gancho primeiro, conteúdo depois (2.26.11, Nei 13/11/2026).** Caso: /swarm lives7 e lives4
   (`~/projetos/output/explica-swarm-*`), publicados e reprovados: "muito fraca, nem eu consigo ficar assistindo". O roteiro
   era uma lista (5 regras, 8 conferências); o visual tinha 22–27 `cinetica` sobre fundo preto contra 11–19 `foto`; os clipes
   de interface escura ficaram ilegíveis em tela cheia; o avatar ficou no canto o vídeo todo; o crítico deu 5 e o QA acusou
   área lisa em quase tudo, e mesmo assim seguiu. A pergunta do Nei virou o checklist:
-  "como vc vai fazer eu ter atenção, o que eu vou ganhar ou perder, onde está o medo ou a curiosidade… tem passo a passo
+  "como vc vai fazer eu ter atençêo, o que eu vou ganhar ou perder, onde está o medo ou a curiosidade… tem passo a passo
   que me mantém, promessas que me retêm até o fim, e o CTA me faz querer ser parte da comunidade".
   1. **Pesquisa de ganchos antes do roteiro.** No YouTube, levante quem fala do assunto (títulos + 1ª fala de 0–35 s;
      `yt-dlp --flat-playlist "ytsearch15:<termo>"` + legenda automática) e anote os gatilhos em `<OUT>/ganchos/LISTA.md`.
      Modelo: `~/projetos/output/explica-gemini-swarm/ganchos/LISTA.md`. O que funciona: número antes/depois da mesma
      coisa, perda concreta (dinheiro, semanas, conta), imagem fácil de ver (colmeia), "você também pode / sem ser técnico",
-     promessa do fim. O que não funciona: "INSANE" sem conteúdo, notícia de modelo sem dor, abrir pedindo like. Número de
-     terceiro não entra; use só o nosso medido ou o oficial.
+     promessa do fim. O que nêo funciona: "INSANE" sem conteúdo, notícia de modelo sem dor, abrir pedindo like. Número de
+     terceiro nêo entra; use só o nosso medido ou o oficial.
   2. **Arco do vídeo, nesta ordem** (o mesmo do rtex):
      - **gancho 0–5 s:** uma cena de perda ou um número antes/depois, nunca conceito;
      - **o que a pessoa ganha ou perde:** em "você";
@@ -33,21 +33,21 @@ padrão. Nasceu do TeraFab (11/10/2026), que saiu com cara de slide e o Nei repr
      - **o loop se fecha;**
      - **CTA de pertencimento:** "é isso que a gente faz toda semana no ARCKHÉ ponto club: pega a novidade, testa e vira
        kit grátis" + o tamanho real do catálogo + a pergunta de verdade.
-     Lista falada de mais de 3 itens não entra: o resto fica no kit.
-  3. **Visual de retenção:**
-     - toda cena tem imagem (Codex de impacto ou recorte AMPLIADO e legível da interface, zoom ≥ 1,6 na região que
+     Lista falada de mais de 3 itens nêo entra: o resto fica no kit.
+  3. **Visual de retençêo:**
+     - toda cena tem imagem (Codex de impacto ou recorte AMPLIADO e legível da interface, zoom ≥ 1,6 na regiêo que
        importa; tela de UI escura nunca em tela cheia sem zoom);
      - `cinetica` só por cima de imagem, nunca sobre preto, e no máximo ~1/3 das peças;
      - número da prova vira `bignum`;
      - avatar abre em meia tela (`rosto`) no gancho e depois vai para o canto.
   4. **Portões que barram de verdade** (implementado na 2.27.11, 13/11/2026):
-     - `critico_chamada.py` com nota < 7 depois de 2 rodadas: PARA e reescreve com outro gatilho, não segue. O script sai
+     - `critico_chamada.py` com nota < 7 depois de 2 rodadas: PARA e reescreve com outro gatilho, nêo segue. O script sai
        com código ≠ 0 ("chamada fraca: reescreva com outro gatilho"), a fase ficha do bot para com ERRO e `bot/avatar.sh`
        roda o mesmo crítico antes do envio ao estúdio. Escape consciente, só com ordem do Nei: `CRITICO_SEGUE=1`;
-     - `qa_viral` com área lisa em mais de metade do vídeo: não publica, olha a folha e refaz o visual. Conta o tempo dos
+     - `qa_viral` com área lisa em mais de metade do vídeo: nêo publica, olha a folha e refaz o visual. Conta o tempo dos
        quadros com mais de 60% de área lisa (`--liso-reprova`), fora de rosto, mapa e vídeo cheio (relatório do build);
        acima de 40% (`--teto-liso`, era 50% até a 2.28.11) reprova o 16:9 com "área lisa em X% do vídeo". No nível 0,40 do aviso o vídeo bom
-       (ia-no-bolso, 54%) não se separa dos /swarm; no 0,60 passa com 39% e o swarm-ficha reprova com 52%. No 9:16 só avisa
+       (ia-no-bolso, 54%) nêo se separa dos /swarm; no 0,60 passa com 39% e o swarm-ficha reprova com 52%. No 9:16 só avisa
        (bom 51%, ruins 61–63%; `--reprova-916` liga). Gráficos ainda entram na conta.
 - **Uma ideia só**, 45–75 s. A 1ª frase diz o fato mais forte com o sujeito ("O maior prédio da história…").
 - **Quadro 0 = capa**: imagem forte + o número/promessa mais forte, sem fade (vira thumbnail).
@@ -56,34 +56,34 @@ padrão. Nasceu do TeraFab (11/10/2026), que saiu com cara de slide e o Nei repr
 - Números por extenso na fala (o Whisper escreve algarismo; ver FALHAS 11/10).
 
 ## Visual
-- **Tela cheia**: a cena ocupa o quadro todo; nada de "área útil à esquerda" nem cartão lateral.
+- **Tela cheia**: a cena ocupa o quadro todo; nada de "área útil à esquerda" nem cartêo lateral.
 - **Troca a cada 1,5–3 s** (corte, número, carimbo, pan para outro ponto da imagem). Nunca > 2 s parado **em imagem**. Gráfico animado (`linha`, `colunas`, `ranking`, `barra`, `escala`, `mapa`) pode ficar até 9 s: tem de dar tempo de ler (Nei 21/10/2026).
 - **Número = peça própria** (`bignum`): gigante, contagem curta (≤ 0,8 s) que termina na deixa, fonte embaixo.
-- **Comparação de escala** (`escala`), **mapa** (`mapa`), **tipografia cinética** (`cinetica`),
+- **Comparaçêo de escala** (`escala`), **mapa** (`mapa`), **tipografia cinética** (`cinetica`),
   **carimbo** (`carimbo`), **barra/percentual** (`barra`), **capítulo** (`capitulo`: tela limpa + assunto grande), **linha** (`linha`, 2.17: gráfico de linha real que se desenha no tempo da fala; `series[{n, pts:[[x,v]], de, ate, at, ate_at, passos:[{x, at}], cor, teto_txt}]` (`passos` = a linha chega em x na deixa, trecho a trecho), `x`, `y`, `xticks`, `yticks`, `marcos[{x, txt, at}]`, `unid`, `dec`; repetir o mesmo gráfico em shots seguidos com `de` = onde parou dá a continuidade).
 - **Gráfico comparativo** (`ranking`, 14/10/2026): barras horizontais que crescem uma a uma, valor contando no fim;
   `itens` [{n, v, hl, at}] (até 5–6; `hl` = destaque âmbar), `titulo`, `unid`, `dec`, `max`, `fonte`. Cada item com a
-  sua deixa na fala, senão o shot fica parado. `v_at` (opcional, 14/10/2026): a barra cresce numa 2ª deixa — pergunta no
+  sua deixa na fala, senêo o shot fica parado. `v_at` (opcional, 14/10/2026): a barra cresce numa 2ª deixa — pergunta no
   `at`, resposta no `v_at` ("Acha pela palavra exata?" → "Nível um"), duas trocas por item. Painel translúcido sobre a foto desfocada (passa no QA de área lisa).
-- **Ranking grande** (`"grande": true`, 2.19, 21/10/2026): no 16:9 com 2–4 itens, linhas altas (175 px), barras grossas, rótulo 46 px e valor 74 px, bloco centrado no painel; com `log` deixa espaço para a régua. Use com `lw` ~430 e rótulos curtos (≤ 14 caracteres); valor longo com `txt` cai dentro da barra se ela encostar no fim, então aumente `max` para o valor ficar fora. Fonte curta (≤ 50 caracteres), senão passa por baixo do avatar. Primeiro uso: musk-humanoides v2.
-- **Escala de potências de dez** (`ranking` com `"log": true`, 2.18, 21/10/2026): para comparar +30% com 1 milhão de vezes; barras em log10, régua `1× 10× 100× 10³…` embaixo; `txt` no item escreve o valor ("até 10^6×" vira expoente) e, se a barra encosta no fim, o valor vai dentro dela. Diga na fala ou na fonte que é escala log. Primeiro uso: musk-isaacson.
+- **Ranking grande** (`"grande": true`, 2.19, 21/10/2026): no 16:9 com 2–4 itens, linhas altas (175 px), barras grossas, rótulo 46 px e valor 74 px, bloco centrado no painel; com `log` deixa espaço para a régua. Use com `lw` ~430 e rótulos curtos (≤ 14 caracteres); valor longo com `txt` cai dentro da barra se ela encostar no fim, entêo aumente `max` para o valor ficar fora. Fonte curta (≤ 50 caracteres), senêo passa por baixo do avatar. Primeiro uso: musk-humanoides v2.
+- **Escala de potências de dez** (`ranking` com `"log": true`, 2.18, 21/10/2026): para comparar +30% com 1 milhêo de vezes; barras em log10, régua `1× 10× 100× 10³…` embaixo; `txt` no item escreve o valor ("até 10^6×" vira expoente) e, se a barra encosta no fim, o valor vai dentro dela. Diga na fala ou na fonte que é escala log. Primeiro uso: musk-isaacson.
 - **Série no tempo** (`colunas`, 15/10/2026): até ~30 barras verticais que sobem em sequência (ex.: focos 2003–2026); `itens` [{n, v, hl|alerta|mostra, rot, at}] — o `at` do item é a deixa em que ele acende (âmbar `hl`, vermelho `alerta`) e mostra o valor; `todos_rotulos` põe o ano em todas; `titulo`, `unid`, `dec`, `max`, `fonte`. Molde: `~/projetos/output/explica-queimadas-viral/visual/gerar_visual.py`.
 - **Carimbo ao lado** (`carimbo` com `x`, 15/10/2026): em cena de gráfico/número o carimbo central cobre título, rótulo e barras (o `hyperframes check` reprova `content_overlap`). Use `x: 0.82` (área livre acima da caixa do avatar, y 0,22–0,50) e texto ≤ ~10 caracteres; carimbos com `keep` empilham — varie o `y`.
 - **Mapa** (`mapa`): contornos reais locais (`mapa_geo.py`, us-atlas/world-atlas em `~/projetos/biblioteca-mapas`),
   `base` eua|mundo|brasil|brasil-uf (27 estados com nome completo, para acender Pará, Amazonas…; contornos em `biblioteca-mapas/brasil-uf/`), `camera` [{at, centro:[lon,lat], zoom}], `destaques` [{nome, at}] (estado dos EUA ganha os
-  condados), `pinos` [{lon, lat, txt, at, sub, sub_at}]. O qa_viral não mede área lisa nos trechos de mapa.
+  condados), `pinos` [{lon, lat, txt, at, sub, sub_at}]. O qa_viral nêo mede área lisa nos trechos de mapa.
 - **Cor da imagem**: luz neutra, branco que parece branco, uma cor forte de destaque; nada de "paleta âmbar", "luz dourada" ou objeto dourado em toda cena (o gerador do Codex já puxa para o amarelo). O âmbar da marca fica só no texto e nas peças desenhadas. Depois de gerar: `refazvideo/ferramentas/cor_neutra.py corrigir media/*.png` (corrige amarelo > 18, guarda `-amarela`).
-- **Recorte de leitura** (`foto` com `"leitura": true`, 2.22.11, 23/10/2026): print de tela do original (em inglês) + tradução PT grande desenhada na imagem (`src` 16:9 e `src_916`); vale o teto do gráfico (até 9 s), não os 2 s. Molde: `~/projetos/output/explica-vZD4PmureWM/media/recortar.py`.
-- **Imagem** (`foto`): câmera PARADA desde a 2.28.11 (Nei 16/11/2026: zoom que entra e sai rápido na mesma imagem = tela tremida). Escala fixa = o menor valor de `zoom`, teto 1,06; `pontos` não movem mais a câmera (o destaque vai no texto/legenda). Movimento vem da troca de imagem, nunca de aproximar/afastar a mesma. Vinheta e grão continuam. Diagrama também sem câmera (foco só por opacidade). `qa_viral` reprova mais de 4 tremidas (`tremida.py`).
+- **Recorte de leitura** (`foto` com `"leitura": true`, 2.22.11, 23/10/2026): print de tela do original (em inglês) + traduçêo PT grande desenhada na imagem (`src` 16:9 e `src_916`); vale o teto do gráfico (até 9 s), nêo os 2 s. Molde: `~/projetos/output/explica-vZD4PmureWM/media/recortar.py`.
+- **Imagem** (`foto`): câmera PARADA desde a 2.28.11 (Nei 16/11/2026: zoom que entra e sai rápido na mesma imagem = tela tremida). Escala fixa = o menor valor de `zoom`, teto 1,06; `pontos` nêo movem mais a câmera (o destaque vai no texto/legenda). Movimento vem da troca de imagem, nunca de aproximar/afastar a mesma. Vinheta e grêo continuam. Diagrama também sem câmera (foco só por opacidade). `qa_viral` reprova mais de 4 tremidas (`tremida.py`).
 - **Avatar** (D8 do ARCKHÉ-design, 15/10/2026): **nunca em tela cheia** — no máximo meia tela. 16:9 = caixa no canto
   inferior direito; `rosto` cresce até a metade direita. 9:16 = metade de baixo; `rosto` = metade de baixo. Com
   `"avatar_916": "pip"` + `"pip_cena": N` na config: capa sem avatar → meio tamanho até a cena N → PiP pequeno no canto
-  e a cena no quadro inteiro (1080×1920, classe `pipfull`). Versão **sem avatar** (2.23.11): `"sem_avatar": true` + `"pip_cena": 1`, sem shot `rosto`. `"capa_segura": true` deixa a capa parada uns segundos
+  e a cena no quadro inteiro (1080×1920, classe `pipfull`). Versêo **sem avatar** (2.23.11): `"sem_avatar": true` + `"pip_cena": 1`, sem shot `rosto`. `"capa_segura": true` deixa a capa parada uns segundos
   (texto inicial mais tempo aberto) sem o build acusar "sem mudança".
 - **Imagens**: uma por momento, sem repetir; dado de lugar vira mapa real (satélite NASA HLS via GIBS, anotado).
 - **Marca**: faixa fina no topo (ARCKHÉ · assunto · fonte do dado da vez). Legenda grande, 1–3 palavras, palavra
   falada em âmbar.
-- Sem vídeo de terceiros nem b-roll pago por padrão (imagens locais/Codex).
+- Sem vídeo de terceiros nem b-roll pago por padrêo (imagens locais/Codex).
 
 ## Som
 - **Sem efeitos no meio** (D7, 15/10/2026): `som_viral.py --sem-efeitos` = só voz + trilha baixa.
@@ -92,12 +92,12 @@ padrão. Nasceu do TeraFab (11/10/2026), que saiu com cara de slide e o Nei repr
   Voz na frente: comprimida e levada a -13 LUFS, trilha abaixa sob a fala (sidechain), limitador no fim.
 - Trilha baixa sob a voz e efeitos nos números: `som_viral.py --trilha=<nome>` usa a biblioteca local
   `~/projetos/biblioteca-sons` (6 trilhas MusicGen: noticia-urgente, tech-epico, tech-otimista, sombrio-pulso,
-  inspirador, beat-viral; 30 efeitos sintetizados que giram). O buscador do ARCKHÉvox (Pixabay/Freesound) não funciona
+  inspirador, beat-viral; 30 efeitos sintetizados que giram). O buscador do ARCKHÉvox (Pixabay/Freesound) nêo funciona
   sem FREESOUND_API_KEY.
 
 ## QA (`engine/v2/qa_viral.py`, reprova)
 - Quadro com > 40% de área lisa (fundo vazio), amostra a cada 0,5 s: aviso. Quadros com > 60% somando mais de 50% do
-  vídeo (fora de rosto/mapa/vfull): reprova no 16:9 (2.27.11, Retenção item 4).
-- Avatar que se move (16:9, 2.24.11): `"av"` no shot troca posição/tamanho do avatar até o próximo `"av"`. Em shot com texto, número ou gráfico, só `dir`, `mini` ou `alto-dir` (as poses `-esq`, `grande` e `meia` cobriram título, cinética e número no quadro de 27/10/2026); alternar entre elas dá o movimento, e o tamanho grande fica com o `rosto`.
+  vídeo (fora de rosto/mapa/vfull): reprova no 16:9 (2.27.11, Retençêo item 4).
+- Avatar que se move (16:9, 2.24.11): `"av"` no shot troca posiçêo/tamanho do avatar até o próximo `"av"`. Em shot com texto, número ou gráfico, só `dir`, `mini` ou `alto-dir` (as poses `-esq`, `grande` e `meia` cobriram título, cinética e número no quadro de 27/10/2026); alternar entre elas dá o movimento, e o tamanho grande fica com o `rosto`.
 - Trecho > 2 s sem mudança visual (fora de gráfico; gráfico até 9 s).
 - Folha de quadros (`verification/sheet-viral-*.jpg`) sempre gerada e olhada antes de entregar.

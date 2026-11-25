@@ -1,8 +1,8 @@
-"""Explicavideos v2 — renderiza os blocos já construídos e grava os recibos que a montagem/publicação leem.
+"""Explicavideos v2 — renderiza os blocos já construídos e grava os recibos que a montagem/publicaçêo leem.
 
 Uso: EXPLICAVIDEOS_CONFIG=examples/oswork-v2.json python3 engine/v2/produce.py [N ...]
-Retomável: bloco "rendered" é pulado só se a impressão dos insumos (composições, legendas, avatar, modo reel,
-versão do render, relatório do build) for a mesma do recibo; recibo sem impressão (antes da 2.4.5) renderiza
+Retomável: bloco "rendered" é pulado só se a impressêo dos insumos (composições, legendas, avatar, modo reel,
+versêo do render, relatório do build) for a mesma do recibo; recibo sem impressêo (antes da 2.4.5) renderiza
 de novo. No reel, o build tem de ter passado no --strict. Nenhuma chamada ao HeyGen.
 Depois: python3 engine/assemble_languages.py e engine/publish_finished.py com o mesmo EXPLICAVIDEOS_CONFIG.
 """
@@ -22,7 +22,7 @@ STATE = ROOT / 'verification/production.json'
 # Reel (2.4): com "reel_profile" na config, render a 30 fps, loudness -14 LUFS e QA do makeshorts.
 REEL = CFG.get('reel_profile')
 PROFILES = Path(os.path.expanduser(CFG.get('reel_profiles', '~/projetos/makeshorts/.claude/skills/makeshorts/references/reel-profiles.json')))
-# fps vem do contrato (mesmo arquivo que o QA lê), não de um literal
+# fps vem do contrato (mesmo arquivo que o QA lê), nêo de um literal
 FPS = str(json.loads(PROFILES.read_text())['common']['video']['fps']) if REEL else '25'
 QA = Path(os.path.expanduser(CFG.get('reel_qa', '~/projetos/makeshorts/.claude/skills/makeshorts/scripts/qa_short.py')))
 
@@ -52,7 +52,7 @@ def render(key):
 
 
 def loudnorm(path, target=-14.0, tp=-1.5):
-    """Normalização em duas passadas (mede, depois aplica linear) — acerta ±1 LU; vídeo copiado."""
+    """Normalizaçêo em duas passadas (mede, depois aplica linear) — acerta ±1 LU; vídeo copiado."""
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(path), '-af',
                         f'loudnorm=I={target}:TP={tp}:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True, check=True)
     m = json.loads(r.stderr[r.stderr.rindex('{'):r.stderr.rindex('}') + 1])
@@ -65,7 +65,7 @@ def loudnorm(path, target=-14.0, tp=-1.5):
 
 
 def qa(key, out, single):
-    """Portão do makeshorts. Com vários blocos só a duração é dispensada (vale para o montado, onde o QA roda
+    """Portêo do makeshorts. Com vários blocos só a duraçêo é dispensada (vale para o montado, onde o QA roda
     de novo em assemble_languages.py); qualquer outra falha — ou QA que nem gerou relatório — bloqueia."""
     rep = ROOT / 'verification' / f'qa-{key}.json'
     rep.unlink(missing_ok=True)
@@ -77,7 +77,7 @@ def qa(key, out, single):
     if blocking:
         update(key, {'status': 'qa_failed', 'file': str(out), 'qa_report': str(rep), 'qa_blocking': blocking})
         raise SystemExit(f'{key}: QA reprovou ({", ".join(blocking)}; ver {rep})')
-    return 'ok' if r.returncode == 0 else 'duração só no montado'
+    return 'ok' if r.returncode == 0 else 'duraçêo só no montado'
 
 
 def main(parts):
@@ -95,7 +95,7 @@ def main(parts):
         if problem:
             raise SystemExit(f'{key}: {problem}')
         out = ROOT / 'final' / f'{key}.mp4'
-        # Recibo preso aos insumos: mudou roteiro, composição, avatar, modo reel ou versão do render → refaz.
+        # Recibo preso aos insumos: mudou roteiro, composiçêo, avatar, modo reel ou versêo do render → refaz.
         fp = G.fingerprint(ROOT / 'final' / key, {'fps': FPS, 'reel': REEL, 'hyperframes': HV,
                                                   'build_report': G.file_hash(report_file)})
         if G.can_reuse(state.get(key), out, fp) and '--force' not in sys.argv:
@@ -107,14 +107,14 @@ def main(parts):
         vids = [s for s in p['streams'] if s['codec_type'] == 'video']
         assert vids and vids[0]['r_frame_rate'] == f'{FPS}/1', f'{key}: fps {vids and vids[0]["r_frame_rate"]}'
         assert any(s['codec_type'] == 'audio' for s in p['streams']), f'{key}: sem áudio'
-        assert abs(dur - float(downloads[key]['duration'])) < 1, f'{key}: duração {dur} != {downloads[key]["duration"]}'
+        assert abs(dur - float(downloads[key]['duration'])) < 1, f'{key}: duraçêo {dur} != {downloads[key]["duration"]}'
         with (ROOT / 'verification' / f'decode-{key}.log').open('w') as f:
             subprocess.run(['ffmpeg', '-v', 'error', '-i', str(out), '-f', 'null', '-'], stderr=f, check=True)
-        assert (ROOT / 'verification' / f'decode-{key}.log').read_text() == '', f'{key}: erro de decodificação'
+        assert (ROOT / 'verification' / f'decode-{key}.log').read_text() == '', f'{key}: erro de decodificaçêo'
         rec = {'status': 'rendered', 'file': str(out), 'duration': dur, 'engine': 'v2', 'fingerprint': fp}
         if REEL:
             loudnorm(out)
-            # a duração gravada é a do arquivo depois de normalizar — é ela que a montagem soma nas legendas
+            # a duraçêo gravada é a do arquivo depois de normalizar — é ela que a montagem soma nas legendas
             rec['duration'] = dur = float(probe(out)['format']['duration'])
             single = sum(1 for x in blocks if x['language'] == b['language']) == 1
             rec['qa'] = qa(key, out, single)

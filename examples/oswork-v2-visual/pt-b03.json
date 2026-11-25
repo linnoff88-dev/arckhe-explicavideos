@@ -7,10 +7,10 @@
     {
      "type": "steps",
      "at": "Vamos ao laboratório",
-     "goal": "Sua ficha de decisão",
+     "goal": "Sua ficha de decisêo",
      "steps": [
       {
-       "title": "Tarefa pequena: resumir uma reunião fictícia",
+       "title": "Tarefa pequena: resumir uma reuniêo fictícia",
        "at": "Passo 1"
       },
       {
@@ -22,7 +22,7 @@
        "at": "Passo 3"
       },
       {
-       "title": "Compare fatos, invenções, tempo e revisão",
+       "title": "Compare fatos, invenções, tempo e revisêo",
        "at": "Passo 4"
       }
      ],
@@ -31,7 +31,7 @@
    ]
   },
   "16": {
-   "takeaway": "Escolha pela **qualidade verificável** e pelo retrabalho, não pela velocidade.",
+   "takeaway": "Escolha pela **qualidade verificável** e pelo retrabalho, nêo pela velocidade.",
    "shots": [
     {
      "type": "quiz",
@@ -39,7 +39,7 @@
      "question": "Chegou mais rápido, mas inventou 2 prazos. O que orienta a escolha?",
      "answer": "Qualidade verificável e retrabalho",
      "answer_at": "A resposta é",
-     "note": "velocidade isolada não basta",
+     "note": "velocidade isolada nêo basta",
      "note_at": "velocidade isolada"
     },
     {
@@ -73,7 +73,7 @@
      "at": "Módulo 2",
      "n": 2,
      "title": "Chat, Work e Desktop",
-     "goal": "Redigir uma **encomenda de trabalho** com entradas, saída e revisão.",
+     "goal": "Redigir uma **encomenda de trabalho** com entradas, saída e revisêo.",
      "goal_at": "Nosso objetivo",
      "exercise": "De pergunta solta a encomenda",
      "exercise_at": "Ao final"
@@ -81,7 +81,7 @@
    ]
   },
   "18": {
-   "takeaway": "Necessidade pequena pede **uma resposta**, não uma automação.",
+   "takeaway": "Necessidade pequena pede **uma resposta**, nêo uma automaçêo.",
    "shots": [
     {
      "type": "chat",
@@ -90,7 +90,7 @@
      "messages": [
       {
        "role": "user",
-       "text": "O que é **inflação**?",
+       "text": "O que é **inflaçêo**?",
        "at": "apresenta uma pergunta"
       },
       {
@@ -148,11 +148,11 @@
     },
     {
      "type": "statement",
-     "at": "A distinção didática",
-     "text": "Distinção: a **intenção** da tarefa",
+     "at": "A distinçêo didática",
+     "text": "Distinçêo: a **intençêo** da tarefa",
      "then": {
-      "at": "não uma proibição",
-      "text": "não uma ~~proibição~~",
+      "at": "nêo uma proibiçêo",
+      "text": "nêo uma ~~proibiçêo~~",
       "replace": false
      }
     },
@@ -160,9 +160,9 @@
      "type": "compare",
      "at": "Por que isso importa",
      "left": {
-      "title": "Automação",
+      "title": "Automaçêo",
       "tone": "bad",
-      "at": "montar uma automação",
+      "at": "montar uma automaçêo",
       "lines": [
        {
         "text": "estrutura para **algo pequeno**",
@@ -203,9 +203,9 @@
        "at": "rascunho"
       },
       {
-       "text": "Revisão humana",
+       "text": "Revisêo humana",
        "icon": "user",
-       "at": "revisão humana"
+       "at": "revisêo humana"
       }
      ]
     }
@@ -261,7 +261,7 @@
    ]
   },
   "20": {
-   "takeaway": "Encomenda boa tem **definição de pronto**.",
+   "takeaway": "Encomenda boa tem **definiçêo de pronto**.",
    "shots": [
     {
      "type": "pipeline",
@@ -335,11 +335,11 @@
       },
       {
        "id": "p",
-       "label": "Definição de pronto",
+       "label": "Definiçêo de pronto",
        "icon": "flag",
        "col": 2,
        "row": 0,
-       "at": "definição de pronto"
+       "at": "definiçêo de pronto"
       },
       {
        "id": "l",
@@ -351,7 +351,7 @@
       },
       {
        "id": "t",
-       "label": "Comparação de 3 opções",
+       "label": "Comparaçêo de 3 opções",
        "icon": "check",
        "col": 4,
        "row": 0,
@@ -362,7 +362,7 @@
       {
        "from": "e",
        "to": "p",
-       "at": "definição de pronto"
+       "at": "definiçêo de pronto"
       },
       {
        "from": "e",
@@ -403,9 +403,9 @@
        "at": "limites"
       },
       {
-       "text": "Condição de parada",
+       "text": "Condiçêo de parada",
        "icon": "flag",
-       "at": "condição de parada"
+       "at": "condiçêo de parada"
       }
      ]
     }
@@ -431,7 +431,7 @@
       },
       {
        "label": "Regra",
-       "value": "campo ausente = não informado",
+       "value": "campo ausente = nêo informado",
        "at": "campos ausentes"
       }
      ]
@@ -561,8 +561,8 @@
       },
       {
        "path": "documentos/relatorios/q3.xlsx",
-       "at": "não foi compartilhada",
-       "note": "~~não compartilhada~~: nunca lida"
+       "at": "nêo foi compartilhada",
+       "note": "~~nêo compartilhada~~: nunca lida"
       }
      ]
     },
@@ -576,7 +576,7 @@
       "lines": [
        {
         "text": "confira o que ele **leu**",
-        "at": "antes da execução"
+        "at": "antes da execuçêo"
        }
       ]
      },
@@ -613,9 +613,9 @@
        "at": "ferramenta disponível"
       },
       {
-       "text": "Confirmação de leitura",
+       "text": "Confirmaçêo de leitura",
        "icon": "check",
-       "at": "confirmação de leitura"
+       "at": "confirmaçêo de leitura"
       }
      ]
     }
@@ -673,7 +673,7 @@
     {
      "type": "bullets",
      "at": "Agora é sua vez",
-     "title": "SUA AÇÃO",
+     "title": "SUA AÇêO",
      "layout": "row",
      "items": [
       {
@@ -687,7 +687,7 @@
        "at": "Confirme os nomes"
       },
       {
-       "text": "Então peça o **resumo**",
+       "text": "Entêo peça o **resumo**",
        "icon": "doc",
        "at": "pedir um resumo"
       }
@@ -702,16 +702,16 @@
      "type": "keyword",
      "at": "Local e nuvem",
      "text": "**LOCAL** · **NUVEM**",
-     "sub": "escolhas de execução",
-     "sub_at": "escolhas de execução"
+     "sub": "escolhas de execuçêo",
+     "sub_at": "escolhas de execuçêo"
     },
     {
      "type": "compare",
-     "at": "Local é a execução",
+     "at": "Local é a execuçêo",
      "left": {
       "title": "Local",
       "tone": "neutral",
-      "at": "Local é a execução",
+      "at": "Local é a execuçêo",
       "lines": [
        {
         "text": "na **sua máquina**",
@@ -722,7 +722,7 @@
      "right": {
       "title": "Nuvem",
       "tone": "neutral",
-      "at": "Nuvem é a execução",
+      "at": "Nuvem é a execuçêo",
       "lines": [
        {
         "text": "em **infraestrutura remota**",
@@ -763,18 +763,18 @@
      "text": "Nuvem: segue com a **máquina desligada**",
      "then": {
       "at": "isso depende da funcionalidade",
-      "text": "vale a ++funcionalidade++, não o ~~nome Work~~",
+      "text": "vale a ++funcionalidade++, nêo o ~~nome Work~~",
       "replace": false
      }
     },
     {
      "type": "fields",
-     "at": "Uma automação não fica",
-     "title": "Onde vive a automação?",
+     "at": "Uma automaçêo nêo fica",
+     "title": "Onde vive a automaçêo?",
      "fields": [
       {
        "label": "Interface moderna",
-       "value": "não garante permanência",
+       "value": "nêo garante permanência",
        "at": "interface moderna"
       },
       {
@@ -802,7 +802,7 @@
       {
        "text": "Onde executa",
        "icon": "server",
-       "at": "Localização da execução"
+       "at": "Localizaçêo da execuçêo"
       },
       {
        "text": "Persistência",

@@ -9,8 +9,8 @@
      "at": "Telegram é a interface",
      "text": "Telegram é a ++interface++",
      "then": {
-      "at": "não o agente",
-      "text": "não é o ~~agente~~",
+      "at": "nêo o agente",
+      "text": "nêo é o ~~agente~~",
       "replace": false
      }
     },
@@ -269,11 +269,11 @@
       },
       {
        "id": "f",
-       "label": "Função permitida",
+       "label": "Funçêo permitida",
        "icon": "shield",
        "col": 3,
        "row": 2,
-       "at": "função permitida"
+       "at": "funçêo permitida"
       },
       {
        "id": "r",
@@ -306,7 +306,7 @@
       {
        "from": "b",
        "to": "f",
-       "at": "função permitida"
+       "at": "funçêo permitida"
       },
       {
        "from": "f",
@@ -446,7 +446,7 @@
     },
     {
      "type": "keyword",
-     "at": "Se houver exposição",
+     "at": "Se houver exposiçêo",
      "text": "**REVOGUE**",
      "sub": "no BotFather, antes de continuar",
      "sub_at": "no BotFather"
@@ -472,24 +472,24 @@
        "at": "variável de ambiente"
       },
       {
-       "text": "**Rotação**",
+       "text": "**Rotaçêo**",
        "icon": "refresh",
-       "at": "rotação"
+       "at": "rotaçêo"
       }
      ]
     }
    ]
   },
   "96": {
-   "takeaway": "Cada instalação usa **suas próprias credenciais**.",
+   "takeaway": "Cada instalaçêo usa **suas próprias credenciais**.",
    "shots": [
     {
      "type": "compare",
      "at": "Vamos a um exemplo",
      "left": {
-      "title": "A professora não faz",
+      "title": "A professora nêo faz",
       "tone": "bad",
-      "at": "Ela não coloca",
+      "at": "Ela nêo coloca",
       "lines": [
        {
         "text": "~~token no README~~",
@@ -502,9 +502,9 @@
       ]
      },
      "right": {
-      "title": "Cada instalação",
+      "title": "Cada instalaçêo",
       "tone": "good",
-      "at": "Cada instalação",
+      "at": "Cada instalaçêo",
       "lines": [
        {
         "text": "usa **suas próprias** credenciais",
@@ -608,11 +608,11 @@
     },
     {
      "type": "compare",
-     "at": "Autenticação do programa",
+     "at": "Autenticaçêo do programa",
      "left": {
-      "title": "Autenticação",
+      "title": "Autenticaçêo",
       "tone": "neutral",
-      "at": "Autenticação do programa",
+      "at": "Autenticaçêo do programa",
       "lines": [
        {
         "text": "o **token** identifica o programa",
@@ -621,9 +621,9 @@
       ]
      },
      "right": {
-      "title": "Autorização",
+      "title": "Autorizaçêo",
       "tone": "neutral",
-      "at": "autorização",
+      "at": "autorizaçêo",
       "lines": [
        {
         "text": "**quem** pode usar o bot",
@@ -632,7 +632,7 @@
       ]
      },
      "verdict": {
-      "text": "São **controles distintos**",
+      "text": "Sêo **controles distintos**",
       "at": "controles distintos"
      }
     },
@@ -708,7 +708,7 @@
       {
        "type": "out",
        "text": "def handle_message(update):",
-       "at": "Leia a função"
+       "at": "Leia a funçêo"
       },
       {
        "type": "out",
@@ -777,7 +777,7 @@
        "from": "w",
        "to": "p",
        "label": "pergunta de novo",
-       "at": "não há novidades"
+       "at": "nêo há novidades"
       }
      ]
     },
@@ -795,7 +795,7 @@
        },
        {
         "text": "**sem porta** pública de entrada",
-        "at": "não exige abrir"
+        "at": "nêo exige abrir"
        }
       ]
      },
@@ -809,8 +809,8 @@
         "at": "endereço HTTPS"
        },
        {
-        "text": "não é necessário **aqui**",
-        "at": "não é necessária"
+        "text": "nêo é necessário **aqui**",
+        "at": "nêo é necessária"
        }
       ]
      }
@@ -820,8 +820,8 @@
      "at": "Por que isso importa",
      "text": "Escolha **um único modo**",
      "then": {
-      "at": "problemas de configuração",
-      "text": "menos problemas de configuração",
+      "at": "problemas de configuraçêo",
+      "text": "menos problemas de configuraçêo",
       "replace": false
      }
     },
@@ -879,7 +879,7 @@
        "at": "getUpdates"
       },
       {
-       "text": "**offset**: não repetir",
+       "text": "**offset**: nêo repetir",
        "icon": "list",
        "at": "offset"
       },
@@ -959,8 +959,8 @@
       {
        "from": "m",
        "to": "o",
-       "label": "não repete",
-       "at": "não repetir"
+       "label": "nêo repete",
+       "at": "nêo repetir"
       },
       {
        "from": "w",
@@ -1074,8 +1074,8 @@
     },
     {
      "type": "fields",
-     "at": "defina uma função",
-     "title": "Função de IA",
+     "at": "defina uma funçêo",
+     "title": "Funçêo de IA",
      "fields": [
       {
        "label": "Entrada",
@@ -1093,15 +1093,15 @@
        "at": "teto de saída"
       },
       {
-       "label": "Revisão",
+       "label": "Revisêo",
        "value": "obrigatória",
-       "at": "e revisão"
+       "at": "e revisêo"
       }
      ]
     },
     {
      "type": "statement",
-     "at": "Não exponha",
+     "at": "Nêo exponha",
      "text": "~~codex exec~~ direto a mensagens públicas",
      "strike_at": "mensagens públicas",
      "then": {
@@ -1130,8 +1130,8 @@
       "at": "Depois, você avalia",
       "lines": [
        {
-        "text": "melhora **interpretação, resumo** ou **classificação**?",
-        "at": "interpretação"
+        "text": "melhora **interpretaçêo, resumo** ou **classificaçêo**?",
+        "at": "interpretaçêo"
        },
        {
         "text": "**meça** com referência conhecida",
@@ -1146,9 +1146,9 @@
      "layout": "column",
      "items": [
       {
-       "text": "**Função** de domínio",
+       "text": "**Funçêo** de domínio",
        "icon": "gear",
-       "at": "Função de domínio"
+       "at": "Funçêo de domínio"
       },
       {
        "text": "**Limites**",
@@ -1161,9 +1161,9 @@
        "at": "timeout"
       },
       {
-       "text": "**Revisão**",
+       "text": "**Revisêo**",
        "icon": "eye",
-       "at": "revisão"
+       "at": "revisêo"
       },
       {
        "text": "**Dados mínimos**",

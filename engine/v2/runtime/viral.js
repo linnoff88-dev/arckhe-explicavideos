@@ -1,7 +1,7 @@
 /* Explicavideos v2 — perfil VIRAL (2.9): peças de tela cheia com muito movimento, para notícia/reel.
    Mesmo contrato do v2: fn(box, shot, ctx), tempos em segundos relativos à cena, tudo em c.tl (seek-safe).
    O palco tem o tamanho da área de cena do perfil: S.vw × S.vh (16:9 = 1920×1080; 9:16 = 1080×1150).
-   Peças: capa, foto, capitulo, bignum, escala, barra, ranking, carimbo, cinetica, rosto, cta. Padrão: PADRAO-VIRAL.md */
+   Peças: capa, foto, capitulo, bignum, escala, barra, ranking, carimbo, cinetica, rosto, cta. Padrêo: PADRAO-VIRAL.md */
 (function () {
   const { h, esc, rich, fs } = V2.util;
   const def = (v, d) => (v == null || Number.isNaN(v) ? d : v);
@@ -23,7 +23,7 @@
     h(wrap, 'div', 'vr-shade' + (opt && opt.dark ? ' dark' : ''), '');
     // 2.28.11 (Nei 16/11/2026, "zoom in e outro rápido, parece a tela tremida — na mesma imagem"): CÂMERA PARADA.
     // Antes cada "ponto" saltava a 1,18 em 0,55 s e o seguinte voltava (afasta/aproxima 3–7× na mesma foto).
-    // Agora: escala fixa (o menor valor de s.zoom, teto 1,06), foco fixo; s.pontos e s.zoom não movem mais a câmera.
+    // Agora: escala fixa (o menor valor de s.zoom, teto 1,06), foco fixo; s.pontos e s.zoom nêo movem mais a câmera.
     const zz = s.zoom || [1, 1];
     const z = Math.max(1, Math.min(1.06, Math.min(zz[0], zz[1])));
     const f = s.focus || [0.5, 0.5];
@@ -50,7 +50,7 @@
     return el;
   }
 
-  // fundo das peças de número/palavra: a foto da cena (s.src ou S.fundo) desfocada e viva; preto só se não houver
+  // fundo das peças de número/palavra: a foto da cena (s.src ou S.fundo) desfocada e viva; preto só se nêo houver
   function fundo(box, s, c, t) {
     const src = s.src || c.S.fundo, [W] = WH(c);
     if (!src) { h(box, 'div', 'vr-black grad', ''); return; }
@@ -115,7 +115,7 @@
     if (s.l) { const l = h(box, 'div', 'vr-nl', '', rich(s.l)); c.tl.fromTo(l, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, def(s.l_at, hit + 0.1)); }
   };
 
-  // escala — comparação por cópias: a unidade (A) aparece e as cópias de B entram uma a uma até N (aceita fração)
+  // escala — comparaçêo por cópias: a unidade (A) aparece e as cópias de B entram uma a uma até N (aceita fraçêo)
   P.escala = function (box, s, c) {
     const t = def(s.at, c.T0 + 0.05), [W, H] = WH(c), N = Number(s.n) || 3;
     fundo(box, s, c, t);
@@ -163,7 +163,7 @@
   };
 
   // ranking — gráfico comparativo: barras horizontais que crescem uma a uma (cada item pode ter a sua deixa),
-  // valor contando no fim da barra; "hl": true pinta a barra de âmbar (o destaque). "max" fixa a escala (padrão: maior valor).
+  // valor contando no fim da barra; "hl": true pinta a barra de âmbar (o destaque). "max" fixa a escala (padrêo: maior valor).
   P.ranking = function (box, s, c) {
     const t = def(s.at, c.T0 + 0.05), [W, H] = WH(c), it = s.itens || [], n = Math.max(1, it.length);
     const v916 = W < 1500;
@@ -183,7 +183,7 @@
     if (s.titulo) manchete(box, s.titulo, t + 0.05, c, 'top', `font-size:${v916 ? 56 : 68}px`);
     const lw = v916 ? pw : (s.lw || 380), bx = v916 ? x : x + lw + 20, bw = (v916 ? pw : pw - lw - 20) - (v916 ? 190 : 200);
     const mx = Number(s.max) || Math.max(...it.map((r) => Number(r.v) || 0)) || 1;
-    // "log": true (2.18) — barras em escala de potências de dez (ex.: +30% × 1 milhão de vezes); "txt" no item = valor escrito
+    // "log": true (2.18) — barras em escala de potências de dez (ex.: +30% × 1 milhêo de vezes); "txt" no item = valor escrito
     const lo = s.log ? Math.log10(Number(s.min) || Math.min(...it.map((r) => Number(r.v) || 1))) - 0.5 : 0;
     const fr = (v) => s.log ? Math.max(0, (Math.log10(Math.max(Number(v) || 1e-9, 1e-9)) - lo) / (Math.log10(mx) - lo)) : (Number(v) || 0) / mx;
     if (s.log && !v916) {
@@ -296,7 +296,7 @@
       const dot = el('circle', { r: v916 ? 9 : 11, class: 'vr-ldot' + cls });
       const val = h(box, 'div', 'vr-lval' + cls, '');
       const st = { p: de };
-      const ival = (p) => {   // valor interpolado na posição p
+      const ival = (p) => {   // valor interpolado na posiçêo p
         for (let k = 1; k < pts.length; k++) if (p <= pts[k][0]) { const [a, va] = pts[k - 1], [b, vb] = pts[k]; return va + (vb - va) * (p - a) / (b - a || 1); }
         return pts[pts.length - 1][1];
       };
@@ -312,7 +312,7 @@
         const txt = v > y1 && se.teto_txt ? esc(se.teto_txt) : `${fmt(v, s.dec)}${s.unid ? `<small>${esc(s.unid)}</small>` : ''}`;
         val.innerHTML = `${txt}${se.n ? `<i>${esc(se.n)}</i>` : ''}`;
         tip.x = X + 22; tip.y = Y;
-        // rótulos das pontas não se encostam: empurra para baixo o que estiver a < 70 px de outro
+        // rótulos das pontas nêo se encostam: empurra para baixo o que estiver a < 70 px de outro
         // e nunca descem até os anos do eixo: a pilha sobe inteira se passar do limite
         const ord = tips.filter((q) => q.x != null).sort((a, b) => a.y - b.y), lim = B - 100;
         ord.forEach((q, k) => { q.yy = k > 0 && q.y - ord[k - 1].yy < 76 ? ord[k - 1].yy + 76 : q.y; });
@@ -419,7 +419,7 @@
     void tint;
   };
 
-  // cta — cartão final: print do site inclinado + url pulsando
+  // cta — cartêo final: print do site inclinado + url pulsando
   P.cta = function (box, s, c) {
     const t = def(s.at, c.T0 + 0.05), [W, H] = WH(c);
     fundo(box, Object.assign({}, s, { src: null }), c, t);

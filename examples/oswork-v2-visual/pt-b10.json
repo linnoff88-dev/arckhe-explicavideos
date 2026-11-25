@@ -39,7 +39,7 @@
     {
      "type": "bullets",
      "at": "Agora é sua vez",
-     "title": "SUA AÇÃO",
+     "title": "SUA AÇêO",
      "layout": "row",
      "items": [
       {
@@ -63,7 +63,7 @@
    ]
   },
   "84": {
-   "takeaway": "Clone cria, pull atualiza; **divergência pede revisão**.",
+   "takeaway": "Clone cria, pull atualiza; **divergência pede revisêo**.",
    "shots": [
     {
      "type": "flow",
@@ -120,13 +120,13 @@
      "type": "compare",
      "at": "Em um fluxo inicial",
      "left": {
-      "title": "Atualização direta",
+      "title": "Atualizaçêo direta",
       "tone": "good",
       "at": "aceita somente",
       "lines": [
        {
         "text": "--ff-only ++avança++",
-        "at": "uma atualização direta"
+        "at": "uma atualizaçêo direta"
        }
       ]
      },
@@ -148,16 +148,16 @@
      "text": "Pull com mudanças locais → **conflitos**",
      "then": {
       "at": "O bloqueio",
-      "text": "O bloqueio é **informação útil**"
+      "text": "O bloqueio é **informaçêo útil**"
      }
     },
     {
      "type": "compare",
-     "at": "não o contorne",
+     "at": "nêo o contorne",
      "left": {
       "title": "Contornar",
       "tone": "bad",
-      "at": "não o contorne",
+      "at": "nêo o contorne",
       "lines": [
        {
         "text": "~~apagar trabalho~~",
@@ -202,7 +202,7 @@
        "at": "branch é"
       },
       {
-       "text": "Divergência → **revisão**",
+       "text": "Divergência → **revisêo**",
        "icon": "eye",
        "at": "divergência pede"
       }
@@ -238,7 +238,7 @@
       "at": "Sem mudanças locais",
       "lines": [
        {
-        "text": "--ff-only **avança** a versão",
+        "text": "--ff-only **avança** a versêo",
         "at": "costuma avançar"
        }
       ]
@@ -258,7 +258,7 @@
     {
      "type": "bullets",
      "at": "Agora é sua vez",
-     "title": "SUA AÇÃO",
+     "title": "SUA AÇêO",
      "layout": "row",
      "items": [
       {
@@ -350,7 +350,7 @@
       "at": "git restore",
       "lines": [
        {
-        "text": "descarta o **não salvo**",
+        "text": "descarta o **nêo salvo**",
         "at": "descarta mudanças"
        },
        {
@@ -362,7 +362,7 @@
     },
     {
      "type": "statement",
-     "at": "Não ensine",
+     "at": "Nêo ensine",
      "text": "~~reset --hard~~ como resposta automática",
      "strike_at": "resposta automática",
      "then": {
@@ -443,7 +443,7 @@
       {
        "text": "Recuperar exige **diagnóstico**",
        "icon": "search",
-       "at": "recuperação exige"
+       "at": "recuperaçêo exige"
       }
      ]
     }
@@ -497,12 +497,12 @@
        "at": "Abra o README"
       }
      ],
-     "done_at": "não apenas a mensagem"
+     "done_at": "nêo apenas a mensagem"
     }
    ]
   },
   "88": {
-   "takeaway": "Registrar, enviar e publicar são **três etapas** separadas.",
+   "takeaway": "Registrar, enviar e publicar sêo **três etapas** separadas.",
    "shots": [
     {
      "type": "flow",
@@ -600,8 +600,8 @@
      "at": "Por que isso importa",
      "text": "Misturar salvar e publicar",
      "then": {
-      "at": "exposição acidental",
-      "text": "→ **exposição acidental**",
+      "at": "exposiçêo acidental",
+      "text": "→ **exposiçêo acidental**",
       "replace": false
      }
     },
@@ -652,9 +652,9 @@
        "at": "credenciais"
       },
       {
-       "text": "**publicação**: etapa à parte",
+       "text": "**publicaçêo**: etapa à parte",
        "icon": "globe",
-       "at": "publicação"
+       "at": "publicaçêo"
       }
      ]
     }
@@ -733,12 +733,12 @@
    ]
   },
   "90": {
-   "takeaway": "Commit, diff e revert: seu **primeiro ponto de recuperação**.",
+   "takeaway": "Commit, diff e revert: seu **primeiro ponto de recuperaçêo**.",
    "shots": [
     {
      "type": "steps",
      "at": "Vamos ao laboratório",
-     "goal": "Seu primeiro ponto de recuperação",
+     "goal": "Seu primeiro ponto de recuperaçêo",
      "steps": [
       {
        "title": "git init no treino + nome e email",
@@ -768,7 +768,7 @@
      "type": "quiz",
      "at": "Antes de avançar",
      "question": "git commit já envia os arquivos ao GitHub?",
-     "answer": "**Não.** Commit registra localmente; **push** envia ao remoto.",
+     "answer": "**Nêo.** Commit registra localmente; **push** envia ao remoto.",
      "answer_at": "A resposta é",
      "note": "Explique com suas palavras e mostre o exercício",
      "note_at": "Se você consegue"

@@ -47,7 +47,7 @@ def build(lang,part,preview=False):
 .caption.clip{position:absolute;inset:auto 110px 62px;z-index:8;text-align:center;font-family:Data,monospace;font-size:32px;line-height:1.4;color:#fff;background:#101419;padding:12px 26px;border-radius:10px}
 '''
  (dest/'assets/style.css').write_text(css)
- localization={'pt':('GUIA PRÁTICO','CONTROLE DE TOKENS','Narração em português','Exemplo didático · entrada por solicitação · sem cache'),'es':('GUÍA PRÁCTICA','CONTROL DE TOKENS','Narración en español','Ejemplo didáctico · entrada por solicitud · sin caché'),'en':('PRACTICAL GUIDE','TOKEN MANAGEMENT','English narration','Illustrative scenario · input per request · no cache')}[lang]
+ localization={'pt':('GUIA PRÁTICO','CONTROLE DE TOKENS','Narraçêo em português','Exemplo didático · entrada por solicitaçêo · sem cache'),'es':('GUÍA PRÁCTICA','CONTROL DE TOKENS','Narración en español','Ejemplo didáctico · entrada por solicitud · sin caché'),'en':('PRACTICAL GUIDE','TOKEN MANAGEMENT','English narration','Illustrative scenario · input per request · no cache')}[lang]
  hosts=[]
  for i,s in enumerate(scenes):
   number=block['scenes'][i];ident=f'scene-{number:02d}';length=round(starts[i+1]-starts[i],3)
@@ -57,7 +57,7 @@ def build(lang,part,preview=False):
   oldduration=float(re.search(r'data-duration="([\d.]+)"',original).group(1))
   script=script.replace(f'duration:{oldduration}',f'duration:{length}')
   script=re.sub(r'const a=1\.8\+i\*[\d.]+',f'const a=1.8+i*{max(.5,(length-4)/max(len(s.get("labels",[])),1))}',script)
-  markup=f'''<!doctype html><html lang="{lang}"><body><template><style>#{ident}-root{{position:absolute;inset:0;width:100%;height:100%;}}</style><div id="{ident}-root" data-composition-id="{ident}" data-width="1920" data-height="1080" data-duration="{length}"><div class="scene-shell"><header class="topline"><span>{E(s['chapter'])}</span><span>ARCKHÉ · {localization[0]}</span></header><div class="layout"><main><h1 class="main-title">{E(s['title'])}</h1><div class="visual kind-{s['kind']}">{visual(s).replace('Cenário didático · entrada por solicitação · sem cache',localization[3])}</div></main><aside class="avatar-panel"><p class="avatar-name">Nei Maldaner</p><div class="avatar-desc">{localization[2]}</div></aside></div><div class="takeaway">{E(s['takeaway'])}</div><footer class="footer"><span>{E(CFG['title'].upper())}</span><span>{number:02d} / {len(lesson):02d}</span></footer><div class="progress-track"><div class="progress-fill"></div></div></div></div><script>{script}</script></template></body></html>'''
+  markup=f'''<!doctype html><html lang="{lang}"><body><template><style>#{ident}-root{{position:absolute;inset:0;width:100%;height:100%;}}</style><div id="{ident}-root" data-composition-id="{ident}" data-width="1920" data-height="1080" data-duration="{length}"><div class="scene-shell"><header class="topline"><span>{E(s['chapter'])}</span><span>ARCKHÉ · {localization[0]}</span></header><div class="layout"><main><h1 class="main-title">{E(s['title'])}</h1><div class="visual kind-{s['kind']}">{visual(s).replace('Cenário didático · entrada por solicitaçêo · sem cache',localization[3])}</div></main><aside class="avatar-panel"><p class="avatar-name">Nei Maldaner</p><div class="avatar-desc">{localization[2]}</div></aside></div><div class="takeaway">{E(s['takeaway'])}</div><footer class="footer"><span>{E(CFG['title'].upper())}</span><span>{number:02d} / {len(lesson):02d}</span></footer><div class="progress-track"><div class="progress-fill"></div></div></div></div><script>{script}</script></template></body></html>'''
   (dest/f'compositions/{ident}.html').write_text(markup)
   hosts.append(f'<div id="{ident}" class="clip" data-composition-id="{ident}" data-composition-src="compositions/{ident}.html" data-start="{starts[i]}" data-duration="{length}" data-track-index="1"></div>')
  captions=[];group=[]
@@ -75,7 +75,7 @@ def build(lang,part,preview=False):
  (dest/'captions.srt').write_text('\n'.join(srt))
  body=''.join(hosts)+f'<video id="avatar" class="clip avatar-video" src="assets/avatar.mp4" muted playsinline data-start="0" data-duration="{duration}" data-track-index="2"></video><audio id="voice" src="assets/avatar.mp4" data-start="0" data-duration="{duration}" data-track-index="4"></audio>'
  if preview:
-  body=''.join(hosts[:len(scenes)])+'<div class="avatar-video" style="display:flex;align-items:center;padding:30px;color:#efbe69;font-size:27px">PRÉVIA VISUAL · SEM NARRAÇÃO</div>'
+  body=''.join(hosts[:len(scenes)])+'<div class="avatar-video" style="display:flex;align-items:center;padding:30px;color:#efbe69;font-size:27px">PRÉVIA VISUAL · SEM NARRAÇêO</div>'
  (dest/'index.html').write_text(f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><link rel="stylesheet" href="assets/style.css"><script src="assets/gsap.min.js"></script></head><body><div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-duration="{duration}">{body}</div><script>window.__timelines["main"]=gsap.timeline({{paused:true}});</script></body></html>')
  (dest/'alignment.json').write_text(json.dumps({'ratio':ratio,'scene_numbers':block['scenes'],'starts':starts,'boundaries':evidence,'duration':duration},indent=2))
  print(key,'alignment',round(ratio,3),'seconds',duration,flush=True);return dest

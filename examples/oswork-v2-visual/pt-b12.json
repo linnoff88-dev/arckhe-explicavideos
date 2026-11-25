@@ -8,8 +8,8 @@
      "type": "pipeline",
      "at": "Vamos a um exemplo",
      "core": {
-      "label": "FUNÇÃO DE RESUMO · IA",
-      "at": "função de resumo"
+      "label": "FUNÇêO DE RESUMO · IA",
+      "at": "funçêo de resumo"
      },
      "input": {
       "title": "SÓ O NECESSÁRIO",
@@ -45,7 +45,7 @@
      "type": "bullets",
      "at": "Agora é sua vez",
      "layout": "column",
-     "title": "CONTRATO DE INTEGRAÇÃO",
+     "title": "CONTRATO DE INTEGRAÇêO",
      "items": [
       {
        "text": "**Dados** enviados",
@@ -68,9 +68,9 @@
        "at": "tempo máximo"
       },
       {
-       "text": "Ação se a IA **falhar**",
+       "text": "Açêo se a IA **falhar**",
        "icon": "warn",
-       "at": "ação quando"
+       "at": "açêo quando"
       }
      ]
     },
@@ -82,7 +82,7 @@
    ]
   },
   "103": {
-   "takeaway": "Poucos cenários provam **acesso restrito**, **logs limpos** e **recuperação**.",
+   "takeaway": "Poucos cenários provam **acesso restrito**, **logs limpos** e **recuperaçêo**.",
    "shots": [
     {
      "type": "lanes",
@@ -208,11 +208,11 @@
       "at": "Uma resposta correta",
       "lines": [
        {
-        "text": "não prova **restrição**",
+        "text": "nêo prova **restriçêo**",
         "at": "está restrito"
        },
        {
-        "text": "não prova **recuperar rede**",
+        "text": "nêo prova **recuperar rede**",
         "at": "recupera rede"
        }
       ]
@@ -254,9 +254,9 @@
        "at": "logs sem segredo"
       },
       {
-       "text": "**Interrupção**",
+       "text": "**Interrupçêo**",
        "icon": "pause",
-       "at": "interrupção"
+       "at": "interrupçêo"
       },
       {
        "text": "**Diagnóstico**",
@@ -268,7 +268,7 @@
    ]
   },
   "104": {
-   "takeaway": "Diagnostique pelo **caminho que falhou**, não trocando o modelo.",
+   "takeaway": "Diagnostique pelo **caminho que falhou**, nêo trocando o modelo.",
    "shots": [
     {
      "type": "compare",
@@ -294,18 +294,18 @@
         "at": "confira processo"
        },
        {
-        "text": "**autenticação**",
-        "at": "autenticação"
+        "text": "**autenticaçêo**",
+        "at": "autenticaçêo"
        },
        {
-        "text": "**conexão**",
-        "at": "e conexão"
+        "text": "**conexêo**",
+        "at": "e conexêo"
        }
       ]
      },
      "verdict": {
       "text": "~~Trocar o modelo~~: esses comandos **nem usam IA**",
-      "at": "Não troque o modelo"
+      "at": "Nêo troque o modelo"
      }
     },
     {
@@ -396,7 +396,7 @@
      "type": "quiz",
      "at": "Antes de avançar",
      "question": "Uma mensagem do Telegram pode ir **direto para o shell**?",
-     "answer": "**Não.** Comandos permitidos → funções definidas",
+     "answer": "**Nêo.** Comandos permitidos → funções definidas",
      "answer_at": "A resposta é",
      "note": "e verifique sempre o **remetente**",
      "note_at": "verificar o remetente"
@@ -431,8 +431,8 @@
      "type": "module_intro",
      "at": "Módulo 8",
      "n": 8,
-     "title": "VPS do zero e operação 24/7",
-     "goal": "Plano de **implantação**, **supervisão**, **backup** e **verificação**.",
+     "title": "VPS do zero e operaçêo 24/7",
+     "goal": "Plano de **implantaçêo**, **supervisêo**, **backup** e **verificaçêo**.",
      "goal_at": "Nosso objetivo",
      "exercise": "Da pasta local a um serviço supervisionado",
      "exercise_at": "Ao final"
@@ -530,8 +530,8 @@
      "at": "Por que isso importa",
      "text": "Uma máquina **ligada**",
      "then": {
-      "at": "não significa",
-      "text": "não significa um serviço ++saudável++",
+      "at": "nêo significa",
+      "text": "nêo significa um serviço ++saudável++",
       "replace": false
      }
     },
@@ -614,7 +614,7 @@
        },
        {
         "text": "VPS **pequena** basta",
-        "at": "não precisa"
+        "at": "nêo precisa"
        }
       ]
      },
@@ -700,7 +700,7 @@
    ]
   },
   "110": {
-   "takeaway": "Teste a **segunda sessão** e o **console** antes de restringir.",
+   "takeaway": "Teste a **segunda sessêo** e o **console** antes de restringir.",
    "shots": [
     {
      "type": "flow",
@@ -743,7 +743,7 @@
       {
        "from": "c",
        "to": "v",
-       "at": "conexão protegida",
+       "at": "conexêo protegida",
        "label": "SSH"
       },
       {
@@ -775,13 +775,13 @@
       },
       {
        "type": "comment",
-       "text": "# sessão 1 continua aberta",
-       "at": "sessão original aberta"
+       "text": "# sessêo 1 continua aberta",
+       "at": "sessêo original aberta"
       },
       {
        "type": "cmd",
-       "text": "ssh trabalho@ip-da-vps   # sessão 2",
-       "at": "segunda conexão"
+       "text": "ssh trabalho@ip-da-vps   # sessêo 2",
+       "at": "segunda conexêo"
       }
      ]
     },
@@ -789,12 +789,12 @@
      "type": "compare",
      "at": "Por que isso importa",
      "left": {
-      "title": "Sem rota de recuperação",
+      "title": "Sem rota de recuperaçêo",
       "tone": "bad",
       "at": "Mudar firewall",
       "lines": [
        {
-        "text": "firewall / autenticação **sem testar**",
+        "text": "firewall / autenticaçêo **sem testar**",
         "at": "sem testar"
        },
        {
@@ -810,7 +810,7 @@
       "lines": [
        {
         "text": "alternativa quando **SSH falha**",
-        "at": "conexão normal falha"
+        "at": "conexêo normal falha"
        },
        {
         "text": "confira **antes** de restringir",
@@ -830,9 +830,9 @@
        "at": "Chave pública"
       },
       {
-       "text": "**Impressão** digital",
+       "text": "**Impressêo** digital",
        "icon": "eye",
-       "at": "impressão digital"
+       "at": "impressêo digital"
       },
       {
        "text": "**Usuário** de trabalho",
@@ -845,7 +845,7 @@
        "at": "usuário"
       },
       {
-       "text": "**Recuperação**",
+       "text": "**Recuperaçêo**",
        "icon": "refresh",
        "at": "usuário"
       }
@@ -859,7 +859,7 @@
     {
      "type": "terminal",
      "at": "Vamos a um exemplo",
-     "title": "sessão SSH",
+     "title": "sessêo SSH",
      "lines": [
       {
        "type": "cmd",
@@ -893,24 +893,24 @@
      "at": "Agora é sua vez",
      "events": [
       {
-       "label": "Sessão 1 aberta",
+       "label": "Sessêo 1 aberta",
        "at": "Teste a segunda"
       },
       {
-       "label": "Sessão 2 testada",
+       "label": "Sessêo 2 testada",
        "sub": "entrou? ótimo",
-       "at": "segunda sessão"
+       "at": "segunda sessêo"
       },
       {
-       "label": "Só então feche a 1",
+       "label": "Só entêo feche a 1",
        "at": "encerrar a primeira"
       }
      ]
     },
     {
      "type": "statement",
-     "at": "Não desative login",
-     "text": "Não ~~desative login~~ ou ~~altere porta~~",
+     "at": "Nêo desative login",
+     "text": "Nêo ~~desative login~~ ou ~~altere porta~~",
      "then": {
       "at": "sem saber como",
       "text": "sem saber como **recuperar acesso**",

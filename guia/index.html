@@ -6,7 +6,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Explicavideos — Do conteúdo ao vídeo explicativo</title>
-<meta content="Processo reutilizável de vídeos com Nei: roteiro completo, ilustrações, legendas, verificação e publicação." name="description"/>
+<meta content="Processo reutilizável de vídeos com Nei: roteiro completo, ilustrações, legendas, verificaçêo e publicaçêo." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
@@ -120,7 +120,7 @@
 <div class="wrap">
 <div>
 <span class="chip">Vídeos explicativos · ARCKHÉ</span>
-<h1>Transforme conteúdo em <span class="amb">explicação</span></h1>
+<h1>Transforme conteúdo em <span class="amb">explicaçêo</span></h1>
 <p class="lead">O processo usado no Astra e no OSWork Quick, organizado para produzir novas explicações com avatar, ilustrações e legendas.</p>
 <div class="cta">
 <a class="btn" href="#guia">Começar o guia</a>
@@ -132,31 +132,31 @@
 </header>
 <section id="oque"><div class="wrap">
 <span class="chip">O que é</span>
-<h2>Uma produção que pode ser retomada</h2>
-<p class="sub">Roteiro, geração, montagem e entrega têm estados e arquivos próprios.</p>
+<h2>Uma produçêo que pode ser retomada</h2>
+<p class="sub">Roteiro, geraçêo, montagem e entrega têm estados e arquivos próprios.</p>
 <div class="grid g3">
 <div class="card"><h3>▶ Conteúdo completo</h3><p>Cada tópico aponta para sua fonte e suas cenas. O OSWork tem cobertura dos 48 tópicos, exemplos e exercícios.</p></div>
 <div class="card"><h3>▶ Nei explica</h3><p>O template aprovado do HeyGen preserva avatar e voz. Ilustrações acompanham os tempos medidos da fala.</p></div>
-<div class="card"><h3>▶ Entrega verificável</h3><p>Áudio, duração, legendas e reprodução são conferidos antes do MP4, player e aviso no bot v3.</p></div>
+<div class="card"><h3>▶ Entrega verificável</h3><p>Áudio, duraçêo, legendas e reproduçêo sêo conferidos antes do MP4, player e aviso no bot v3.</p></div>
 </div>
 </div></section>
 <section id="fluxo"><div class="wrap">
 <span class="chip">Como funciona</span>
 <h2>Da fonte ao player</h2>
-<p class="sub">Scripts cuidam das etapas repetitivas. Revisão editorial e visual acontece antes de escalar.</p>
+<p class="sub">Scripts cuidam das etapas repetitivas. Revisêo editorial e visual acontece antes de escalar.</p>
 <div class="flow">
 <span>Fonte e roteiro</span><span class="arr">→</span>
 <span>Avatar e ilustrações</span><span class="arr">→</span>
-<span>Verificação e entrega</span>
+<span>Verificaçêo e entrega</span>
 <!-- ...quantas etapas o fluxo tiver... -->
 </div>
 </div></section>
 <section id="pre"><div class="wrap">
 <span class="chip">Pré-requisitos</span>
-<h2>Ambiente de produção</h2>
-<p class="sub">Esta versão usa o ambiente ARCKHÉ. Para outra máquina, ajuste os caminhos da configuração e dos adaptadores.</p>
+<h2>Ambiente de produçêo</h2>
+<p class="sub">Esta versêo usa o ambiente ARCKHÉ. Para outra máquina, ajuste os caminhos da configuraçêo e dos adaptadores.</p>
 <div class="grid g3">
-<div class="card"><h3>Ferramentas e acessos</h3><p>Python, Node, FFmpeg, GitHub CLI, systemd, perfil autenticado no HeyGen e credenciais de consulta/transcrição carregadas em runtime.</p><pre><span class="c"># comando</span>
+<div class="card"><h3>Ferramentas e acessos</h3><p>Python, Node, FFmpeg, GitHub CLI, systemd, perfil autenticado no HeyGen e credenciais de consulta/transcriçêo carregadas em runtime.</p><pre><span class="c"># comando</span>
 python3 --version
 node --version
 ffmpeg -version
@@ -166,42 +166,42 @@ gh auth status</pre></div>
 </div></section>
 <section id="guia"><div class="wrap">
 <span class="chip">Guia de uso · passo a passo</span>
-<h2>Produza com uma configuração</h2>
-<p class="sub">O exemplo OSWork já está preparado. Em uma execução iniciada, consulte status em vez de gerar outro manifesto.</p>
+<h2>Produza com uma configuraçêo</h2>
+<p class="sub">O exemplo OSWork já está preparado. Em uma execuçêo iniciada, consulte status em vez de gerar outro manifesto.</p>
 <div class="step"><div class="b">1</div><div>
 <h3>Prepare e acompanhe</h3>
-<p>Copie a configuração para um novo projeto e revise fonte, destino e idioma. Cada etapa preserva seus resultados.</p>
-<pre><span class="k">python3 explica.py --config examples/oswork.json status</span>  <span class="c"># mostra geração, downloads, render e publicação</span></pre>
+<p>Copie a configuraçêo para um novo projeto e revise fonte, destino e idioma. Cada etapa preserva seus resultados.</p>
+<pre><span class="k">python3 explica.py --config examples/oswork.json status</span>  <span class="c"># mostra geraçêo, downloads, render e publicaçêo</span></pre>
 </div></div>
-<div class="step"><div class="b">2</div><div><h3>Preparar</h3><p>Somente antes de iniciar a geração.</p><pre>python3 explica.py --config examples/oswork.json prepare</pre></div></div><div class="step"><div class="b">3</div><div><h3>Revisar</h3><p>Prévia sem áudio para conferir os diagramas.</p><pre>python3 explica.py preview
+<div class="step"><div class="b">2</div><div><h3>Preparar</h3><p>Somente antes de iniciar a geraçêo.</p><pre>python3 explica.py --config examples/oswork.json prepare</pre></div></div><div class="step"><div class="b">3</div><div><h3>Revisar</h3><p>Prévia sem áudio para conferir os diagramas.</p><pre>python3 explica.py preview
 python3 engine/check_layouts.py</pre></div></div><div class="step"><div class="b">4</div><div><h3>Executar</h3><p>Cinco serviços persistentes continuam após fechar o terminal.</p><pre>python3 explica.py start</pre></div></div><div class="step"><div class="b">5</div><div><h3>Acompanhar</h3><p>Estados e logs mostram o que ocorreu de fato.</p><pre>python3 explica.py status
 journalctl --user -u explica-oswork-completo-submit -n 20 --no-pager</pre></div></div>
 </div></section>
 <section id="v2"><div class="wrap">
-<span class="chip">Formato v2 · animação explicativa</span>
+<span class="chip">Formato v2 · animaçêo explicativa</span>
 <h2>O visual explica o que o Nei está falando</h2>
-<p class="sub">No v2, cada cena tem um roteiro visual com deixas faladas: quando a fala diz "entrada, modelo, saída", o fluxo aparece; quando diz "não existe melhor modelo", o pódio desmorona e o radar de critérios encaixa o modelo adequado. O avatar e o áudio são reaproveitados, sem nova geração no HeyGen.</p>
+<p class="sub">No v2, cada cena tem um roteiro visual com deixas faladas: quando a fala diz "entrada, modelo, saída", o fluxo aparece; quando diz "nêo existe melhor modelo", o pódio desmorona e o radar de critérios encaixa o modelo adequado. O avatar e o áudio sêo reaproveitados, sem nova geraçêo no HeyGen.</p>
 <div class="grid g3">
-<div class="card"><img alt="Cena v2: sistema OSWork com peças ligadas ao núcleo" src="assets/v2-hub.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>21 primitivos animados</h3><p>hub, pipeline, fluxo, radar, pódio, trilhas, comparação, chat, terminal, árvore de pastas, ficha, laboratório, quiz, linha do tempo e mais, em <code>engine/v2/runtime</code>.</p></div>
-<div class="card"><img alt="Cena v2: modelos separados por função em trilhas" src="assets/v2-lanes.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>Deixas faladas, nunca segundos</h3><p>O roteiro usa trechos literais da fala; o build resolve cada deixa pela transcrição real e acusa lacunas acima de 10 s. A legenda usa a grafia do roteiro.</p></div>
-<div class="card"><h3>v1 preservado</h3><p>O motor v1 (<code>explica.py</code>, <code>engine/*.py</code>) segue igual e continua disponível para produções e melhorias. A versão anterior do OSWork fica no release <code>video-v1.0.0</code>.</p></div>
+<div class="card"><img alt="Cena v2: sistema OSWork com peças ligadas ao núcleo" src="assets/v2-hub.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>21 primitivos animados</h3><p>hub, pipeline, fluxo, radar, pódio, trilhas, comparaçêo, chat, terminal, árvore de pastas, ficha, laboratório, quiz, linha do tempo e mais, em <code>engine/v2/runtime</code>.</p></div>
+<div class="card"><img alt="Cena v2: modelos separados por funçêo em trilhas" src="assets/v2-lanes.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>Deixas faladas, nunca segundos</h3><p>O roteiro usa trechos literais da fala; o build resolve cada deixa pela transcriçêo real e acusa lacunas acima de 10 s. A legenda usa a grafia do roteiro.</p></div>
+<div class="card"><h3>v1 preservado</h3><p>O motor v1 (<code>explica.py</code>, <code>engine/*.py</code>) segue igual e continua disponível para produções e melhorias. A versêo anterior do OSWork fica no release <code>video-v1.0.0</code>.</p></div>
 </div>
 <pre><span class="c"># roteiro visual: &lt;output&gt;/visual-v2/pt-bNN.json (ver engine/v2/AUTHORING.md)</span>
 export EXPLICAVIDEOS_CONFIG=examples/oswork-v2.json
-python3 engine/v2/setup_output.py          <span class="c"># reaproveita avatar, transcrição e tempos do v1</span>
+python3 engine/v2/setup_output.py          <span class="c"># reaproveita avatar, transcriçêo e tempos do v1</span>
 python3 engine/v2/build_block.py 1 --strict <span class="c"># deixas → tempos; 0 avisos</span>
 engine/v2/run_lane.sh 1 2 3                 <span class="c"># check + render verificado por bloco</span>
 python3 engine/assemble_languages.py &amp;&amp; python3 engine/publish_finished.py</pre>
 </div></section>
 <section id="formatos"><div class="wrap">
 <span class="chip">Formatos · 16:9 e 9:16</span>
-<h2>Quatro formatos, uma gravação do avatar</h2>
+<h2>Quatro formatos, uma gravaçêo do avatar</h2>
 <p class="sub">A mesma fala do Nei vira vídeo horizontal ou vertical, em perfil de aula ou viral. Escolha pelo assunto: aula para curso e projeto; viral para notícia, número, clima e reel. O formato vem só da config v2.</p>
 <div class="grid g2">
 <div class="card"><img alt="Formato 16:9 viral: imagem em tela cheia, número grande e avatar numa caixa no canto inferior direito" loading="lazy" src="assets/formato-169-viral.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>16:9 viral</h3><p><strong>Quando usar:</strong> notícia, número, clima, vídeo para o YouTube que precisa prender.</p><p><strong>Como fica:</strong> o quadro 0 é a capa, com imagem impactante e título grande já na arte. Depois, imagem do Codex em tela cheia trocando a cada 1,5–3 s, número gigante (<code>bignum</code>) e gráficos em tela cheia (<code>ranking</code>, <code>barra</code>, <code>mapa</code>). O avatar fica numa caixa com moldura âmbar no canto inferior direito e cresce para tela cheia nos shots <code>rosto</code>. Legenda grande de 1–3 palavras, com a palavra falada em âmbar.</p><pre>"profile_visual": "viral"</pre><p>Regras e QA (<code>qa_viral.py</code>): <code>engine/v2/PADRAO-VIRAL.md</code>.</p></div>
-<div class="card"><img alt="Formato 16:9 aula: fundo escuro, cartões à esquerda e avatar pequeno no canto superior direito" loading="lazy" src="assets/formato-169-aula.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>16:9 aula</h3><p><strong>Quando usar:</strong> curso, projeto, explicação passo a passo.</p><p><strong>Como fica:</strong> fundo escuro, área útil à esquerda (x 90–1420) com cartões e diagramas montados pelos 21 primitivos (fluxo, radar, terminal, comparação…). O avatar fica pequeno no canto superior direito, com <code>CENA n/N</code> e o cartão PARA LEVAR embaixo. A legenda acompanha a fala.</p><pre><span class="c"># padrão do v2: sem profile_visual</span>
+<div class="card"><img alt="Formato 16:9 aula: fundo escuro, cartões à esquerda e avatar pequeno no canto superior direito" loading="lazy" src="assets/formato-169-aula.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>16:9 aula</h3><p><strong>Quando usar:</strong> curso, projeto, explicaçêo passo a passo.</p><p><strong>Como fica:</strong> fundo escuro, área útil à esquerda (x 90–1420) com cartões e diagramas montados pelos 21 primitivos (fluxo, radar, terminal, comparaçêo…). O avatar fica pequeno no canto superior direito, com <code>CENA n/N</code> e o cartêo PARA LEVAR embaixo. A legenda acompanha a fala.</p><pre><span class="c"># padrêo do v2: sem profile_visual</span>
 "engine": "v2"</pre><p>Roteiro visual: <code>engine/v2/AUTHORING.md</code>.</p></div>
-<div class="card"><img alt="Formato 9:16 simples: cena da aula no topo e avatar na faixa de baixo" loading="lazy" src="assets/formato-916-simples.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>9:16 simples</h3><p><strong>Quando usar:</strong> versão vertical de uma aula ou short informativo (30–40 s).</p><p><strong>Como fica:</strong> as cenas continuam desenhadas em 1920×1080 e são escaladas para o topo. O avatar 16:9 recortado ocupa a faixa de baixo. A coluna direita (CENA n/N, PARA LEVAR) não aparece: use <code>"takeaway": false</code>. Legenda de 46 px em 2 linhas na zona segura.</p><pre>"aspect": "9:16"</pre></div>
+<div class="card"><img alt="Formato 9:16 simples: cena da aula no topo e avatar na faixa de baixo" loading="lazy" src="assets/formato-916-simples.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>9:16 simples</h3><p><strong>Quando usar:</strong> versêo vertical de uma aula ou short informativo (30–40 s).</p><p><strong>Como fica:</strong> as cenas continuam desenhadas em 1920×1080 e sêo escaladas para o topo. O avatar 16:9 recortado ocupa a faixa de baixo. A coluna direita (CENA n/N, PARA LEVAR) nêo aparece: use <code>"takeaway": false</code>. Legenda de 46 px em 2 linhas na zona segura.</p><pre>"aspect": "9:16"</pre></div>
 <div class="card"><img alt="Formato 9:16 reel viral: capa em tela cheia no quadro 0, depois imagem no topo e avatar na metade de baixo" loading="lazy" src="assets/formato-916-viral.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>9:16 reel</h3><p><strong>Quando usar:</strong> Reels, Shorts e TikTok.</p><p><strong>Como fica:</strong> o quadro 0 é a capa (shot <code>hook</code> em <code>"@start"</code>, visível em t = 0). Legenda de até 3 palavras em 70 px, sem cabeçalho no topo, render a 30 fps e −14 LUFS. Com o perfil viral, a imagem ocupa a metade de cima e o avatar a metade de baixo; <code>rosto</code> toma a tela. Publicar exige <code>APROVADO_REEL</code> com o sha do MP4.</p><pre>"aspect": "9:16",
 "reel_profile": "divulgacao" | "tutorial" | "mini-aula",
 "profile_visual": "viral"   <span class="c"># opcional</span></pre></div>
@@ -211,12 +211,12 @@ python3 engine/assemble_languages.py &amp;&amp; python3 engine/publish_finished.
 <span class="chip">Exemplos</span>
 <h2>A origem do método</h2>
 <p class="sub">Tudo o que o Explicavideos já produziu: 8 produções e mais de 90 vídeos montados, com avatar e voz do Nei, capítulos e legendas.</p>
-<div class="grid g3"><div class="card"><h3>LOOP-R</h3><p>5 trilhas em PT, EN e ES, ~17 min cada, animação explicativa (v2).</p><a href="https://linnoff88-dev.github.io/ class="card"><h3>OSWork v6.2</h3><p>8 módulos em PT, EN e ES, ~16 min cada, em v1 e v2.</p><a href="https://linnoff88-dev.github.io/ class="card"><h3>OSWork completo</h3><p>Curso inteiro em um vídeo de 66 min, com capítulos.</p><a href="https://linnoff88-dev.github.io/ class="card"><h3>OSWork Quick</h3><p>Versão rápida em PT, EN e ES, ~30 min cada.</p><a href="https://linnoff88-dev.github.io/ class="card"><h3>Astra Básico</h3><p>Vídeos completos em três idiomas, ~17 min cada.</p><a href="https://linnoff88-dev.github.io/ Astra</a></div><div class="card"><h3>IA Cultivada</h3><p>Vídeo de 10 min em português, em v1 e v2.</p><a href="https://linnoff88-dev.github.io/ class="card"><h3>Codex × Claude</h3><p>Comparativo de 6 min em português, em v1 e v2.</p><a href="https://linnoff88-dev.github.io/ class="card"><h3>Shorts de eventos</h3><p>9 shorts verticais 9:16 de 30 a 40 s: AGI Ready, JEV, RSI, WebMCP e outros.</p><a href="https://linnoff88-dev.github.io/
+<div class="grid g3"><div class="card"><h3>LOOP-R</h3><p>5 trilhas em PT, EN e ES, ~17 min cada, animaçêo explicativa (v2).</p><a href="https://linnoff88-dev.github.io/ class="card"><h3>OSWork v6.2</h3><p>8 módulos em PT, EN e ES, ~16 min cada, em v1 e v2.</p><a href="https://linnoff88-dev.github.io/ class="card"><h3>OSWork completo</h3><p>Curso inteiro em um vídeo de 66 min, com capítulos.</p><a href="https://linnoff88-dev.github.io/ class="card"><h3>OSWork Quick</h3><p>Versêo rápida em PT, EN e ES, ~30 min cada.</p><a href="https://linnoff88-dev.github.io/ class="card"><h3>Astra Básico</h3><p>Vídeos completos em três idiomas, ~17 min cada.</p><a href="https://linnoff88-dev.github.io/ Astra</a></div><div class="card"><h3>IA Cultivada</h3><p>Vídeo de 10 min em português, em v1 e v2.</p><a href="https://linnoff88-dev.github.io/ class="card"><h3>Codex × Claude</h3><p>Comparativo de 6 min em português, em v1 e v2.</p><a href="https://linnoff88-dev.github.io/ class="card"><h3>Shorts de eventos</h3><p>9 shorts verticais 9:16 de 30 a 40 s: AGI Ready, JEV, RSI, WebMCP e outros.</p><a href="https://linnoff88-dev.github.io/
 </div></section>
 <section id="roadmap"><div class="wrap">
 <span class="chip">Roadmap</span>
-<h2>Produção em andamento</h2>
-<p class="sub">Situação em 05/10/2026. Cada vídeo é publicado assim que passa nas verificações.</p>
+<h2>Produçêo em andamento</h2>
+<p class="sub">Situaçêo em 05/10/2026. Cada vídeo é publicado assim que passa nas verificações.</p>
 <div class="phase"><div class="tag">Feito</div><div class="d"><strong>LOOP-R completo</strong><span>15 vídeos publicados: 5 trilhas em português, inglês e espanhol, cerca de 4h13 no total.</span></div></div>
 <div class="phase"><div class="tag">Agora</div><div class="d"><strong>OSWork v6.2</strong><span>21 de 24 vídeos prontos; faltam os módulos 3 e 6 em português e o 6 em inglês.</span></div></div>
 <div class="phase"><div class="tag">Feito</div><div class="d"><strong>OSWork completo, Quick, Astra, IA Cultivada, Codex × Claude e shorts</strong><span>Gerados, sincronizados, verificados e publicados, com MP4 e legendas SRT.</span></div></div>

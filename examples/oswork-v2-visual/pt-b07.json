@@ -6,8 +6,8 @@
    "shots": [
     {
      "type": "statement",
-     "at": "Segredos não são",
-     "text": "Segredo **não é** conhecimento compartilhável"
+     "at": "Segredos nêo sêo",
+     "text": "Segredo **nêo é** conhecimento compartilhável"
     },
     {
      "type": "terminal",
@@ -26,8 +26,8 @@
       },
       {
        "type": "err",
-       "text": "não é criptografado",
-       "at": "não é criptografado"
+       "text": "nêo é criptografado",
+       "at": "nêo é criptografado"
       },
       {
        "type": "comment",
@@ -95,7 +95,7 @@
       ]
      },
      "verdict": {
-      "text": "Estrutura sim, **acesso não**",
+      "text": "Estrutura sim, **acesso nêo**",
       "at": "sem distribuir acesso"
      }
     },
@@ -120,7 +120,7 @@
        "at": ".env.example"
       },
       {
-       "text": "Leitura na execução",
+       "text": "Leitura na execuçêo",
        "icon": "play",
        "at": "leitura em tempo"
       }
@@ -156,7 +156,7 @@
     {
      "type": "bullets",
      "at": "Agora é sua vez",
-     "title": "SUA AÇÃO",
+     "title": "SUA AÇêO",
      "layout": "row",
      "items": [
       {
@@ -198,8 +198,8 @@
       },
       {
        "type": "comment",
-       "text": "ignora o que ainda não é rastreado",
-       "at": "ainda não são rastreados"
+       "text": "ignora o que ainda nêo é rastreado",
+       "at": "ainda nêo sêo rastreados"
       },
       {
        "type": "out",
@@ -219,7 +219,7 @@
       {
        "type": "out",
        "text": "!.env.example",
-       "at": "exceção explícita"
+       "at": "exceçêo explícita"
       },
       {
        "type": "cmd",
@@ -233,7 +233,7 @@
       },
       {
        "type": "comment",
-       "text": ".env não aparece: confira os preparados",
+       "text": ".env nêo aparece: confira os preparados",
        "at": "arquivos preparados"
       }
      ]
@@ -241,7 +241,7 @@
     {
      "type": "statement",
      "at": "Ignorar depois",
-     "text": "Ignorar depois **não apaga** o segredo do histórico"
+     "text": "Ignorar depois **nêo apaga** o segredo do histórico"
     },
     {
      "type": "compare",
@@ -264,7 +264,7 @@
       "lines": [
        {
         "text": "cópia já vista **continua válida**",
-        "at": "não invalida"
+        "at": "nêo invalida"
        }
       ]
      }
@@ -280,19 +280,19 @@
        "at": "Arquivos rastreados"
       },
       {
-       "text": "Padrões de exclusão",
+       "text": "Padrões de exclusêo",
        "icon": "list",
-       "at": "padrões de exclusão"
+       "at": "padrões de exclusêo"
       },
       {
-       "text": "Revisão de alterações",
+       "text": "Revisêo de alterações",
        "icon": "eye",
-       "at": "revisão de alterações"
+       "at": "revisêo de alterações"
       },
       {
-       "text": "Revogação",
+       "text": "Revogaçêo",
        "icon": "key",
-       "at": "revogação"
+       "at": "revogaçêo"
       }
      ]
     }
@@ -341,7 +341,7 @@
     {
      "type": "bullets",
      "at": "Copie materiais/gitignore.txt",
-     "title": "SUA AÇÃO",
+     "title": "SUA AÇêO",
      "layout": "row",
      "items": [
       {
@@ -362,7 +362,7 @@
       {
        "text": "**.env** fora dos novos",
        "icon": "eye",
-       "at": "não aparece"
+       "at": "nêo aparece"
       }
      ]
     }
@@ -375,7 +375,7 @@
      "type": "statement",
      "at": "Faça uma limpeza",
      "text": "A IA lê ~~todo Markdown~~",
-     "strike_at": "não lê automaticamente",
+     "strike_at": "nêo lê automaticamente",
      "then": {
       "at": "Diga quais documentos",
       "text": "A IA lê ++o que você indicar++"
@@ -503,9 +503,9 @@
      "layout": "row",
      "items": [
       {
-       "text": "Seleção de contexto",
+       "text": "Seleçêo de contexto",
        "icon": "target",
-       "at": "Seleção de contexto"
+       "at": "Seleçêo de contexto"
       },
       {
        "text": "Data",
@@ -518,16 +518,16 @@
        "at": "fonte de verdade"
       },
       {
-       "text": "Revisão periódica",
+       "text": "Revisêo periódica",
        "icon": "refresh",
-       "at": "revisão periódica"
+       "at": "revisêo periódica"
       }
      ]
     }
    ]
   },
   "59": {
-   "takeaway": "Peça leitura **do que importa**, não da pasta inteira.",
+   "takeaway": "Peça leitura **do que importa**, nêo da pasta inteira.",
    "shots": [
     {
      "type": "chat",
@@ -536,17 +536,17 @@
      "messages": [
       {
        "role": "user",
-       "text": "Leia o **README.md** e a **decisão sobre formato**.",
+       "text": "Leia o **README.md** e a **decisêo sobre formato**.",
        "at": "peça leitura"
       },
       {
        "role": "note",
-       "text": "contatos e credenciais: **não carregar**",
-       "at": "Não carregue"
+       "text": "contatos e credenciais: **nêo carregar**",
+       "at": "Nêo carregue"
       },
       {
        "role": "note",
-       "text": "mesma pasta **não é motivo** para ler",
+       "text": "mesma pasta **nêo é motivo** para ler",
        "at": "na mesma pasta"
       }
      ]
@@ -557,7 +557,7 @@
      "title": "README.md · Leia primeiro",
      "fields": [
       {
-       "label": "Decisão",
+       "label": "Decisêo",
        "value": "config/decisoes.md",
        "at": "três caminhos"
       },
@@ -614,7 +614,7 @@
      "type": "quiz",
      "at": "Antes de avançar",
      "question": "Pôr .env no .gitignore remove uma chave **já publicada**?",
-     "answer": "Não",
+     "answer": "Nêo",
      "answer_at": "A resposta é",
      "note": "**Revogue** a chave; ignorar só previne arquivos **novos**",
      "note_at": "Revogue a chave"
@@ -646,7 +646,7 @@
      "at": "Módulo 5",
      "n": 5,
      "title": "AGENTS, Skills e memória",
-     "goal": "Criar **instruções de projeto** e uma **capacidade reutilizável** com critério de revisão.",
+     "goal": "Criar **instruções de projeto** e uma **capacidade reutilizável** com critério de revisêo.",
      "goal_at": "Nosso objetivo",
      "exercise": "Sua primeira Skill de relatório",
      "exercise_at": "Ao final"
@@ -654,7 +654,7 @@
    ]
   },
   "63": {
-   "takeaway": "AGENTS.md: **regras curtas** que mudam uma decisão real.",
+   "takeaway": "AGENTS.md: **regras curtas** que mudam uma decisêo real.",
    "shots": [
     {
      "type": "filetree",
@@ -684,13 +684,13 @@
        "at": "arquivos iniciais"
       },
       {
-       "label": "Verificação",
+       "label": "Verificaçêo",
        "value": "conferir os totais",
-       "at": "comandos de verificação"
+       "at": "comandos de verificaçêo"
       },
       {
        "label": "Limites",
-       "value": "não publicar",
+       "value": "nêo publicar",
        "at": "limites e formato"
       },
       {
@@ -702,14 +702,14 @@
     },
     {
      "type": "compare",
-     "at": "Não precisa explicar",
+     "at": "Nêo precisa explicar",
      "left": {
-      "title": "História da organização",
+      "title": "História da organizaçêo",
       "tone": "bad",
-      "at": "Não precisa explicar",
+      "at": "Nêo precisa explicar",
       "lines": [
        {
-        "text": "texto longo que **não muda nada**",
+        "text": "texto longo que **nêo muda nada**",
         "at": "toda a história"
        }
       ]
@@ -720,8 +720,8 @@
       "at": "prefira regras curtas",
       "lines": [
        {
-        "text": "**altera** uma decisão real",
-        "at": "decisão real"
+        "text": "**altera** uma decisêo real",
+        "at": "decisêo real"
        }
       ]
      }
@@ -729,7 +729,7 @@
     {
      "type": "statement",
      "at": "Instruções objetivas",
-     "text": "Instrução objetiva: escrita **uma vez**",
+     "text": "Instruçêo objetiva: escrita **uma vez**",
      "then": {
       "at": "evitam repetir",
       "text": "sem ~~repetir~~ em cada conversa",
@@ -759,9 +759,9 @@
      "layout": "row",
      "items": [
       {
-       "text": "Instrução operacional",
+       "text": "Instruçêo operacional",
        "icon": "list",
-       "at": "Instrução operacional"
+       "at": "Instruçêo operacional"
       },
       {
        "text": "Escopo",
@@ -774,9 +774,9 @@
        "at": "regra observável"
       },
       {
-       "text": "Concisão",
+       "text": "Concisêo",
        "icon": "target",
-       "at": "concisão"
+       "at": "concisêo"
       }
      ]
     }

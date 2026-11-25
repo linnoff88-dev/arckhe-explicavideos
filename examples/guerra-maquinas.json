@@ -12,6 +12,6 @@
   "max_chars": 4400,
   "hyperframes": "0.8.77",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, ARCKHÉ, Waymo, Tesla, robotáxi, humanoides, ludistas, teares, Fórum Econômico Mundial, São Francisco, Los Angeles, ARCKHÉ ponto club.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ, Waymo, Tesla, robotáxi, humanoides, ludistas, teares, Fórum Econômico Mundial, Sêo Francisco, Los Angeles, ARCKHÉ ponto club.",
   "balanced_blocks": true
 }

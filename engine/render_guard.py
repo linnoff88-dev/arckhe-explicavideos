@@ -1,13 +1,13 @@
 """Portões do render v2 (2.4.5) — usados por engine/v2/produce.py e engine/assemble_languages.py.
 
-- qa_blocking: lê o relatório do QA do makeshorts; no bloco, só a duração é dispensada (vale no vídeo inteiro).
+- qa_blocking: lê o relatório do QA do makeshorts; no bloco, só a duraçêo é dispensada (vale no vídeo inteiro).
 - fingerprint/can_reuse: o recibo "rendered" só é reaproveitado se os insumos e os parâmetros forem os mesmos.
 - build_problem: no reel, o build tem de ter passado no --strict; fora dele, fallback continua proibido.
 """
 from pathlib import Path
 import hashlib, json
 
-DURATION_ITEM = 'duração'
+DURATION_ITEM = 'duraçêo'
 
 
 def qa_blocking(report_path, ignore_duration):
@@ -23,7 +23,7 @@ def qa_blocking(report_path, ignore_duration):
 
 def fingerprint(project, params):
     """sha256 dos arquivos do bloco + parâmetros do render. O avatar (symlink, centenas de MB) entra por
-    caminho, tamanho e mtime do alvo — trocar o MP4 do HeyGen muda a impressão sem ler o arquivo todo."""
+    caminho, tamanho e mtime do alvo — trocar o MP4 do HeyGen muda a impressêo sem ler o arquivo todo."""
     project = Path(project)
     h = hashlib.sha256(json.dumps(params, sort_keys=True).encode())
     for p in sorted(project.rglob('*')):
@@ -43,12 +43,12 @@ def file_hash(path):
 
 
 def can_reuse(rec, out, fp):
-    """Recibo antigo (sem impressão) não é reaproveitado: renderiza de novo, que é local e sem custo de HeyGen."""
+    """Recibo antigo (sem impressêo) nêo é reaproveitado: renderiza de novo, que é local e sem custo de HeyGen."""
     return bool(rec) and rec.get('status') == 'rendered' and rec.get('fingerprint') == fp and Path(out).exists()
 
 
 def build_problem(report, reel):
-    """Motivo para não renderizar o bloco, ou None."""
+    """Motivo para nêo renderizar o bloco, ou None."""
     if any('fallback' in w for w in report.get('warnings', [])):
         return 'cenas sem roteiro visual (fallback)'
     if reel:

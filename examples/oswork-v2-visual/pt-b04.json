@@ -37,7 +37,7 @@
     {
      "type": "fields",
      "at": "Agora é sua vez",
-     "title": "Minha ficha · execução",
+     "title": "Minha ficha · execuçêo",
      "fields": [
       {
        "label": "Executa em",
@@ -56,14 +56,14 @@
       }
      ],
      "stamp": {
-      "text": "não sabe? pendência",
+      "text": "nêo sabe? pendência",
       "at": "trate isso como pendência"
      }
     }
    ]
   },
   "26": {
-   "takeaway": "Nomeie o **artefato** e a **condição de pronto**.",
+   "takeaway": "Nomeie o **artefato** e a **condiçêo de pronto**.",
    "shots": [
     {
      "type": "fields",
@@ -72,7 +72,7 @@
      "fields": [
       {
        "label": "Objetivo",
-       "value": "ata da reunião",
+       "value": "ata da reuniêo",
        "at": "contém objetivo"
       },
       {
@@ -87,7 +87,7 @@
       },
       {
        "label": "Restrições",
-       "value": "não enviar nada",
+       "value": "nêo enviar nada",
        "at": "restrições"
       },
       {
@@ -96,9 +96,9 @@
        "at": "resultado"
       },
       {
-       "label": "Verificação",
+       "label": "Verificaçêo",
        "value": "todos os responsáveis",
-       "at": "verificação"
+       "at": "verificaçêo"
       }
      ],
      "stamp": {
@@ -127,13 +127,13 @@
     {
      "type": "bullets",
      "at": "Por que isso importa",
-     "title": "O AGENTE NÃO PRECISA ADIVINHAR",
+     "title": "O AGENTE NêO PRECISA ADIVINHAR",
      "layout": "row",
      "items": [
       {
-       "text": "Uma **explicação**?",
+       "text": "Uma **explicaçêo**?",
        "icon": "chat",
-       "at": "uma explicação"
+       "at": "uma explicaçêo"
       },
       {
        "text": "Um **arquivo editável**?",
@@ -141,9 +141,9 @@
        "at": "arquivo editável"
       },
       {
-       "text": "Uma **publicação**?",
+       "text": "Uma **publicaçêo**?",
        "icon": "globe",
-       "at": "uma publicação"
+       "at": "uma publicaçêo"
       }
      ]
     },
@@ -153,11 +153,11 @@
      "nodes": [
       {
        "id": "i",
-       "label": "Intenção",
+       "label": "Intençêo",
        "icon": "bulb",
        "col": 0,
        "row": 1,
-       "at": "entre intenção"
+       "at": "entre intençêo"
       },
       {
        "id": "a",
@@ -169,19 +169,19 @@
       },
       {
        "id": "p",
-       "label": "Condição de pronto",
+       "label": "Condiçêo de pronto",
        "icon": "check",
        "col": 2,
        "row": 2,
-       "at": "condição de pronto"
+       "at": "condiçêo de pronto"
       },
       {
        "id": "e",
-       "label": "Execução",
+       "label": "Execuçêo",
        "icon": "play",
        "col": 4,
        "row": 1,
-       "at": "e execução"
+       "at": "e execuçêo"
       }
      ],
      "edges": [
@@ -198,12 +198,12 @@
       {
        "from": "a",
        "to": "e",
-       "at": "e execução"
+       "at": "e execuçêo"
       },
       {
        "from": "p",
        "to": "e",
-       "at": "e execução"
+       "at": "e execuçêo"
       }
      ]
     },
@@ -251,7 +251,7 @@
       },
       {
        "role": "user",
-       "text": "Preserve todos os responsáveis, sinalize datas ausentes e **não envie nada**.",
+       "text": "Preserve todos os responsáveis, sinalize datas ausentes e **nêo envie nada**.",
        "at": "Preserve todos"
       },
       {
@@ -291,7 +291,7 @@
    ]
   },
   "28": {
-   "takeaway": "\"Pronto\" não prova nada: **abra, compare e teste**.",
+   "takeaway": "\"Pronto\" nêo prova nada: **abra, compare e teste**.",
    "shots": [
     {
      "type": "statement",
@@ -332,13 +332,13 @@
       ]
      },
      "right": {
-      "title": "Sugestão de teste",
+      "title": "Sugestêo de teste",
       "tone": "bad",
-      "at": "sugestão de teste",
+      "at": "sugestêo de teste",
       "lines": [
        {
         "text": "\"você **poderia** testar\"",
-        "at": "sugestão de teste"
+        "at": "sugestêo de teste"
        }
       ]
      }
@@ -347,7 +347,7 @@
      "type": "statement",
      "at": "A frase",
      "text": "~~“Pronto”~~",
-     "strike_at": "não demonstra",
+     "strike_at": "nêo demonstra",
      "then": {
       "at": "o arquivo abre",
       "text": "O arquivo **abre**? Os dados foram **preservados**?",
@@ -358,7 +358,7 @@
      "type": "compare",
      "at": "independente pequena",
      "left": {
-      "title": "Verificação pequena",
+      "title": "Verificaçêo pequena",
       "tone": "good",
       "at": "independente pequena",
       "lines": [
@@ -433,7 +433,7 @@
      "right": {
       "title": "Pauta · a fonte",
       "tone": "good",
-      "at": "confronta cada decisão",
+      "at": "confronta cada decisêo",
       "lines": [
        {
         "text": "Compras → Ana ✓",
@@ -463,7 +463,7 @@
     {
      "type": "fields",
      "at": "Agora é sua vez",
-     "title": "Revisão da minha entrega",
+     "title": "Revisêo da minha entrega",
      "fields": [
       {
        "label": "Fato",
@@ -476,9 +476,9 @@
        "at": "um formato"
       },
       {
-       "label": "Ação",
+       "label": "Açêo",
        "value": "nada foi enviado",
-       "at": "uma ação"
+       "at": "uma açêo"
       }
      ],
      "stamp": {
@@ -521,8 +521,8 @@
     {
      "type": "quiz",
      "at": "Antes de avançar",
-     "question": "Só preciso de uma explicação de **duas frases**. Devo usar o **Work**?",
-     "answer": "**Não.** Escolha pelo resultado: o Chat pode bastar.",
+     "question": "Só preciso de uma explicaçêo de **duas frases**. Devo usar o **Work**?",
+     "answer": "**Nêo.** Escolha pelo resultado: o Chat pode bastar.",
      "answer_at": "A resposta é",
      "note": "Explique com suas palavras e mostre o exercício",
      "note_at": "Se você consegue"
@@ -536,7 +536,7 @@
      "at": "Módulo 3",
      "n": 3,
      "title": "Terminal e Codex na prática",
-     "goal": "Abrir um projeto de treino no **Codex** e produzir uma **alteração verificável**.",
+     "goal": "Abrir um projeto de treino no **Codex** e produzir uma **alteraçêo verificável**.",
      "goal_at": "Nosso objetivo",
      "exercise": "Primeiro projeto acompanhado",
      "exercise_at": "Ao final"
@@ -636,11 +636,11 @@
     },
     {
      "type": "statement",
-     "at": "Não cole comandos",
+     "at": "Nêo cole comandos",
      "text": "Comando Linux no **PowerShell**",
      "then": {
-      "at": "sem adaptação",
-      "text": "só com ++adaptação++",
+      "at": "sem adaptaçêo",
+      "text": "só com ++adaptaçêo++",
       "replace": false
      }
     },
@@ -693,14 +693,14 @@
       {
        "type": "out",
        "text": "/home/voce/meu-primeiro-projeto",
-       "at": "a localização"
+       "at": "a localizaçêo"
       }
      ]
     },
     {
      "type": "statement",
-     "at": "Não é necessário decorar",
-     "text": "Não precisa decorar ~~dezenas de comandos~~",
+     "at": "Nêo é necessário decorar",
+     "text": "Nêo precisa decorar ~~dezenas de comandos~~",
      "strike_at": "para começar",
      "then": {
       "at": "para começar",
@@ -752,7 +752,7 @@
       },
       {
        "path": "~/projetos/",
-       "at": "não está automaticamente"
+       "at": "nêo está automaticamente"
       },
       {
        "path": "~/projetos/meu-primeiro-projeto/",
@@ -779,7 +779,7 @@
       {
        "type": "comment",
        "text": "# 1º: onde estou",
-       "at": "primeiro localização"
+       "at": "primeiro localizaçêo"
       },
       {
        "type": "cmd",
@@ -789,7 +789,7 @@
       {
        "type": "out",
        "text": "README.md  entradas/",
-       "at": "Não altere nada"
+       "at": "Nêo altere nada"
       },
       {
        "type": "comment",

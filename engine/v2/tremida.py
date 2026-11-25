@@ -16,7 +16,7 @@ import numpy as np
 try:
     import cv2
 except ImportError:
-    print('AVISO: sem OpenCV (cv2); tremida não medida'); sys.exit(0)
+    print('AVISO: sem OpenCV (cv2); tremida nêo medida'); sys.exit(0)
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 opt = {a.split('=')[0]: a.split('=')[1] for a in sys.argv[1:] if a.startswith('--') and '=' in a}
@@ -45,7 +45,7 @@ Ms = [cv2.getRotationMatrix2D((W / 2, H / 2), 0, s) for s in S]
 
 def escala(a, b):
     e0 = np.abs(a - b)[m].mean()
-    if e0 < 0.3 or e0 > 25 or abs(a[m].mean() - b[m].mean()) > 9.0:   # sem mudança, corte/ruído (tudo muda) ou fade (brilho muda) = não é câmera
+    if e0 < 0.3 or e0 > 25 or abs(a[m].mean() - b[m].mean()) > 9.0:   # sem mudança, corte/ruído (tudo muda) ou fade (brilho muda) = nêo é câmera
         return 1.0
     es = [np.abs(cv2.warpAffine(a, M, (W, H)) - b)[m].mean() for M in Ms]
     i = int(np.argmin(es))
@@ -57,7 +57,7 @@ t = np.arange(K, len(f)) / FPS
 n = max(2, int(JAN * FPS))
 ev = []
 up = (s >= 1 + SALTO).astype(int); dn = (s <= 1 - SALTO).astype(int)
-up2 = np.r_[up[1:] & up[:-1], 0]; dn2 = np.r_[dn[1:] & dn[:-1], 0]   # 2 quadros seguidos no mesmo sentido (zoom real, não ruído)
+up2 = np.r_[up[1:] & up[:-1], 0]; dn2 = np.r_[dn[1:] & dn[:-1], 0]   # 2 quadros seguidos no mesmo sentido (zoom real, nêo ruído)
 for i in range(len(s) - n):
     if up2[i:i + n].any() and dn2[i:i + n].any() and (not ev or t[i] - ev[-1] > 1):
         ev.append(round(float(t[i]), 2))

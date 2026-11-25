@@ -2,7 +2,7 @@
  "block": "pt-b08",
  "scenes": {
   "64": {
-   "takeaway": "Boa regra define uma **ação** e a **evidência** de que foi cumprida.",
+   "takeaway": "Boa regra define uma **açêo** e a **evidência** de que foi cumprida.",
    "shots": [
     {
      "type": "compare",
@@ -36,14 +36,14 @@
       ]
      },
      "verdict": {
-      "text": "uma **ação** + sua **evidência**",
-      "at": "uma ação e sua evidência"
+      "text": "uma **açêo** + sua **evidência**",
+      "at": "uma açêo e sua evidência"
      }
     },
     {
      "type": "bullets",
      "at": "Agora é sua vez",
-     "title": "SUA AÇÃO",
+     "title": "SUA AÇêO",
      "layout": "row",
      "items": [
       {
@@ -57,7 +57,7 @@
        "at": "consigo observar"
       },
       {
-       "text": "Remova o que **não muda** o trabalho",
+       "text": "Remova o que **nêo muda** o trabalho",
        "icon": "x",
        "at": "Remova orientações"
       }
@@ -70,7 +70,7 @@
    "shots": [
     {
      "type": "filetree",
-     "at": "Por padrão",
+     "at": "Por padrêo",
      "root": "~/",
      "entries": [
       {
@@ -109,7 +109,7 @@
     },
     {
      "type": "bullets",
-     "at": "Isso não supera",
+     "at": "Isso nêo supera",
      "title": "ACIMA DO AGENTS.MD",
      "layout": "column",
      "items": [
@@ -124,9 +124,9 @@
        "at": "permissões"
       },
       {
-       "text": "Pedido **explícito** da sessão",
+       "text": "Pedido **explícito** da sessêo",
        "icon": "chat",
-       "at": "solicitação explícita"
+       "at": "solicitaçêo explícita"
       }
      ]
     },
@@ -144,7 +144,7 @@
       "at": "Uma regra local",
       "lines": [
        {
-        "text": "regra local **não vale** em outra pasta",
+        "text": "regra local **nêo vale** em outra pasta",
         "at": "a outra pasta"
        },
        {
@@ -240,7 +240,7 @@
       {
        "from": "p",
        "to": "c",
-       "at": "não é necessário",
+       "at": "nêo é necessário",
        "label": "script só no projeto"
       }
      ]
@@ -293,9 +293,9 @@
        "at": "com nome"
       },
       {
-       "label": "Descrição",
+       "label": "Descriçêo",
        "value": "quando usar esta Skill",
-       "at": "descrição no início"
+       "at": "descriçêo no início"
       },
       {
        "label": "Apoio",
@@ -338,7 +338,7 @@
       {
        "path": ".codex/",
        "at": "A pasta",
-       "note": "**configuração** do Codex"
+       "note": "**configuraçêo** do Codex"
       }
      ]
     },
@@ -387,9 +387,9 @@
        "at": "Nome"
       },
       {
-       "text": "**Descrição** de acionamento",
+       "text": "**Descriçêo** de acionamento",
        "icon": "target",
-       "at": "descrição de acionamento"
+       "at": "descriçêo de acionamento"
       },
       {
        "text": "**Procedimento**",
@@ -402,9 +402,9 @@
        "at": "entrada e saída"
       },
       {
-       "text": "**Validação**",
+       "text": "**Validaçêo**",
        "icon": "check",
-       "at": "validação"
+       "at": "validaçêo"
       }
      ]
     }
@@ -444,11 +444,11 @@
     },
     {
      "type": "statement",
-     "at": "A descrição deixa",
-     "text": "A descrição avisa:",
+     "at": "A descriçêo deixa",
+     "text": "A descriçêo avisa:",
      "then": {
-      "at": "não envia",
-      "text": "++não envia++ o resultado sozinho",
+      "at": "nêo envia",
+      "text": "++nêo envia++ o resultado sozinho",
       "replace": false
      }
     },
@@ -494,8 +494,8 @@
      "at": "A memória operacional",
      "text": "Memória = **arquivos consultáveis**",
      "then": {
-      "at": "não uma mudança",
-      "text": "não é ~~mudança nos pesos~~ do modelo",
+      "at": "nêo uma mudança",
+      "text": "nêo é ~~mudança nos pesos~~ do modelo",
       "replace": false
      }
     },
@@ -552,7 +552,7 @@
        "icon": "check"
       },
       {
-       "title": "Não guarde",
+       "title": "Nêo guarde",
        "icon": "x"
       }
      ],
@@ -575,7 +575,7 @@
       {
        "lane": 1,
        "text": "cada frase de **cada conversa**",
-       "at": "não preserve"
+       "at": "nêo preserve"
       }
      ]
     },
@@ -681,7 +681,7 @@
     {
      "type": "bullets",
      "at": "Agora é sua vez",
-     "title": "SUA AÇÃO",
+     "title": "SUA AÇêO",
      "layout": "row",
      "items": [
       {
@@ -690,9 +690,9 @@
        "at": "três fatos úteis"
       },
       {
-       "text": "**Data** de revisão",
+       "text": "**Data** de revisêo",
        "icon": "calendar",
-       "at": "data de revisão"
+       "at": "data de revisêo"
       },
       {
        "text": "Agente **cita** o fato usado",
@@ -704,7 +704,7 @@
    ]
   },
   "71": {
-   "takeaway": "Falha vira **proteção pequena** que muda o próximo procedimento.",
+   "takeaway": "Falha vira **proteçêo pequena** que muda o próximo procedimento.",
    "shots": [
     {
      "type": "fields",
@@ -713,7 +713,7 @@
      "fields": [
       {
        "label": "Sintoma",
-       "value": "relatório não foi gerado",
+       "value": "relatório nêo foi gerado",
        "at": "o sintoma"
       },
       {
@@ -722,9 +722,9 @@
        "at": "causa observada"
       },
       {
-       "label": "Menor correção",
+       "label": "Menor correçêo",
        "value": "checar se o arquivo existe",
-       "at": "menor correção"
+       "at": "menor correçêo"
       },
       {
        "label": "Como verificar",
@@ -818,8 +818,8 @@
       ]
      },
      "right": {
-      "title": "Proteção pequena",
-      "at": "Uma proteção pequena",
+      "title": "Proteçêo pequena",
+      "at": "Uma proteçêo pequena",
       "lines": [
        {
         "text": "o arquivo **existe**? antes de ler",
@@ -840,17 +840,17 @@
       {
        "text": "Sintoma **≠** causa",
        "icon": "search",
-       "at": "Sintoma não é causa"
+       "at": "Sintoma nêo é causa"
       },
       {
-       "text": "Correção **mínima**",
+       "text": "Correçêo **mínima**",
        "icon": "gear",
-       "at": "correção mínima"
+       "at": "correçêo mínima"
       },
       {
-       "text": "Prevenção",
+       "text": "Prevençêo",
        "icon": "shield",
-       "at": "prevenção"
+       "at": "prevençêo"
       },
       {
        "text": "Evidência",
@@ -887,12 +887,12 @@
       {
        "type": "out",
        "text": "1 vendas.csv      # só o cabeçalho",
-       "at": "A proteção"
+       "at": "A proteçêo"
       },
       {
        "type": "comment",
-       "text": "# proteção: validar ANTES de gerar",
-       "at": "proteção é"
+       "text": "# proteçêo: validar ANTES de gerar",
+       "at": "proteçêo é"
       },
       {
        "type": "cmd",
@@ -911,8 +911,8 @@
       },
       {
        "type": "comment",
-       "text": "# trocar de modelo não resolve",
-       "at": "não trocar de modelo"
+       "text": "# trocar de modelo nêo resolve",
+       "at": "nêo trocar de modelo"
       }
      ]
     },
@@ -928,13 +928,13 @@
       },
       {
        "label": "Checagem",
-       "value": "o arquivo existe? senão, pare e avise",
+       "value": "o arquivo existe? senêo, pare e avise",
        "at": "Escreva uma checagem"
       }
      ],
      "stamp": {
       "text": "antes de rodar",
-      "at": "antes da execução"
+      "at": "antes da execuçêo"
      }
     }
    ]

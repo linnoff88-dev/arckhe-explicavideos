@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fila de produção v2: para cada bloco, hyperframes check (tem de passar) e depois render verificado.
+# Fila de produçêo v2: para cada bloco, hyperframes check (tem de passar) e depois render verificado.
 # Uso: EXPLICAVIDEOS_CONFIG=examples/oswork-v2.json engine/v2/run_lane.sh 1 4 7 ...
 set -uo pipefail
 cd "$(dirname "$0")/../.."

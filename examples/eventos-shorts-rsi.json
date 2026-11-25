@@ -16,7 +16,7 @@
   "max_chars": 4400,
   "hyperframes": "0.8.77",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, ARCKHÉ, RSI, LOOP-R, recursão, Guia RSI, ARCKHÉ ponto club.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ, RSI, LOOP-R, recursêo, Guia RSI, ARCKHÉ ponto club.",
   "balanced_blocks": true,
   "min_block_seconds": 15,
   "min_words": 30

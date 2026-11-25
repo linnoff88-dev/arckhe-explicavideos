@@ -2,12 +2,12 @@
  "block": "pt-b02",
  "scenes": {
   "7": {
-   "takeaway": "Modelo e esforço são **eixos diferentes**: complete as entradas antes de subir o esforço.",
+   "takeaway": "Modelo e esforço sêo **eixos diferentes**: complete as entradas antes de subir o esforço.",
    "shots": [
     {
      "type": "statement",
-     "at": "Modelo não é esforço",
-     "text": "Modelo **não é** esforço"
+     "at": "Modelo nêo é esforço",
+     "text": "Modelo **nêo é** esforço"
     },
     {
      "type": "bullets",
@@ -22,7 +22,7 @@
       {
        "text": "**Esforço** = um ajuste dele",
        "icon": "gear",
-       "at": "é uma configuração"
+       "at": "é uma configuraçêo"
       }
      ]
     },
@@ -60,7 +60,7 @@
      "at": "Os nomes do seletor",
      "text": "Cada produto, **seu seletor**: Chat · Work · Codex",
      "then": {
-      "at": "não existe uma lista única",
+      "at": "nêo existe uma lista única",
       "text": "~~uma lista única~~ para todos",
       "replace": false
      }
@@ -83,7 +83,7 @@
        },
        {
         "text": "o **documento** continua faltando",
-        "at": "não fornece um documento"
+        "at": "nêo fornece um documento"
        }
       ]
      },
@@ -114,9 +114,9 @@
        "at": "Modelo e esforço"
       },
       {
-       "text": "Comece pelo **padrão**",
+       "text": "Comece pelo **padrêo**",
        "icon": "play",
-       "at": "comece pelo padrão"
+       "at": "comece pelo padrêo"
       },
       {
        "text": "Compare em **condições iguais**",
@@ -139,8 +139,8 @@
       "at": "reescrever um convite",
       "lines": [
        {
-        "text": "o **padrão** resolve",
-        "at": "o padrão pode resolver"
+        "text": "o **padrêo** resolve",
+        "at": "o padrêo pode resolver"
        }
       ]
      },
@@ -177,7 +177,7 @@
       },
       {
        "label": "Esforço",
-       "value": "padrão → alto",
+       "value": "padrêo → alto",
        "at": "somente o esforço"
       },
       {
@@ -194,16 +194,16 @@
    ]
   },
   "9": {
-   "takeaway": "Uma régua definida **antes** troca opinião por observação.",
+   "takeaway": "Uma régua definida **antes** troca opiniêo por observaçêo.",
    "shots": [
     {
      "type": "statement",
      "at": "Uma régua transforma",
-     "text": "Régua: ~~opinião~~",
-     "strike_at": "transforma opinião",
+     "text": "Régua: ~~opiniêo~~",
+     "strike_at": "transforma opiniêo",
      "then": {
-      "at": "em observação",
-      "text": "vira ++observação++",
+      "at": "em observaçêo",
+      "text": "vira ++observaçêo++",
       "replace": false
      }
     },
@@ -220,7 +220,7 @@
       {
        "label": "Erros inaceitáveis",
        "value": "valor alterado, prazo inventado",
-       "at": "quais erros são"
+       "at": "quais erros sêo"
       },
       {
        "label": "Uso da saída",
@@ -280,7 +280,7 @@
      "right": {
       "title": "Teste errado",
       "tone": "bad",
-      "at": "não uma demonstração",
+      "at": "nêo uma demonstraçêo",
       "lines": [
        {
         "text": "demo feita para **impressionar**",
@@ -295,9 +295,9 @@
      "layout": "row",
      "items": [
       {
-       "text": "Aceitação",
+       "text": "Aceitaçêo",
        "icon": "check",
-       "at": "Aceitação"
+       "at": "Aceitaçêo"
       },
       {
        "text": "Evidência",
@@ -310,16 +310,16 @@
        "at": "amostra representativa"
       },
       {
-       "text": "Comparação controlada",
+       "text": "Comparaçêo controlada",
        "icon": "target",
-       "at": "comparação controlada"
+       "at": "comparaçêo controlada"
       }
      ]
     }
    ]
   },
   "10": {
-   "takeaway": "Elegância **não compensa** um responsável perdido.",
+   "takeaway": "Elegância **nêo compensa** um responsável perdido.",
    "shots": [
     {
      "type": "fields",
@@ -338,13 +338,13 @@
       },
       {
        "label": "Pendências",
-       "value": "seção própria",
-       "at": "seção de pendências"
+       "value": "seçêo própria",
+       "at": "seçêo de pendências"
       }
      ],
      "stamp": {
       "text": "perdeu nome = reprovou",
-      "at": "não compensa"
+      "at": "nêo compensa"
      }
     },
     {
@@ -371,7 +371,7 @@
         "at": "observado"
        },
        {
-        "text": "passou? ~~não~~",
+        "text": "passou? ~~nêo~~",
         "at": "passou"
        }
       ]
@@ -384,7 +384,7 @@
    ]
   },
   "11": {
-   "takeaway": "Assinatura, API e centrais são **carteiras diferentes**: confira o método ativo.",
+   "takeaway": "Assinatura, API e centrais sêo **carteiras diferentes**: confira o método ativo.",
    "shots": [
     {
      "type": "compare",
@@ -464,7 +464,7 @@
     {
      "type": "fields",
      "at": "Confira o método ativo",
-     "title": "Antes de uma execução longa",
+     "title": "Antes de uma execuçêo longa",
      "fields": [
       {
        "label": "Método ativo",
@@ -472,9 +472,9 @@
        "at": "Confira o método"
       },
       {
-       "label": "Execução",
+       "label": "Execuçêo",
        "value": "longa: confira antes",
-       "at": "execução longa"
+       "at": "execuçêo longa"
       },
       {
        "label": "Conta cobrada",
@@ -507,9 +507,9 @@
        "at": "Assinatura"
       },
       {
-       "text": "Autenticação",
+       "text": "Autenticaçêo",
        "icon": "lock",
-       "at": "autenticação"
+       "at": "autenticaçêo"
       },
       {
        "text": "API",
@@ -598,7 +598,7 @@
       {
        "from": "p",
        "to": "k",
-       "at": "São caminhos distintos",
+       "at": "Sêo caminhos distintos",
        "label": "caminho 2"
       }
      ]
@@ -638,9 +638,9 @@
     {
      "type": "statement",
      "at": "Autonomia é uma",
-     "text": "Autonomia = **autorização com escopo**",
+     "text": "Autonomia = **autorizaçêo com escopo**",
      "then": {
-      "at": "não um convite",
+      "at": "nêo um convite",
       "text": "~~convite para qualquer coisa~~",
       "replace": false
      }
@@ -648,7 +648,7 @@
     {
      "type": "fields",
      "at": "Combine objetivo",
-     "title": "Autorização do agente",
+     "title": "Autorizaçêo do agente",
      "fields": [
       {
        "label": "Objetivo",
@@ -673,7 +673,7 @@
       {
        "label": "Parada",
        "value": "antes de enviar",
-       "at": "condição de parada"
+       "at": "condiçêo de parada"
       },
       {
        "label": "Saída",
@@ -716,8 +716,8 @@
       ]
      },
      "verdict": {
-      "text": "Permissão técnica **+** instrução escrita",
-      "at": "Permissão técnica"
+      "text": "Permissêo técnica **+** instruçêo escrita",
+      "at": "Permissêo técnica"
      }
     },
     {
@@ -731,14 +731,14 @@
        "at": "Escopo"
       },
       {
-       "text": "Aprovação de ações externas",
+       "text": "Aprovaçêo de ações externas",
        "icon": "shield",
-       "at": "aprovação de ações"
+       "at": "aprovaçêo de ações"
       },
       {
-       "text": "Teto de execução",
+       "text": "Teto de execuçêo",
        "icon": "clock",
-       "at": "teto de execução"
+       "at": "teto de execuçêo"
       },
       {
        "text": "Resultado revisável",
@@ -750,7 +750,7 @@
    ]
   },
   "14": {
-   "takeaway": "O botão existir **não é** autorização: pare antes de publicar ou enviar.",
+   "takeaway": "O botêo existir **nêo é** autorizaçêo: pare antes de publicar ou enviar.",
    "shots": [
     {
      "type": "compare",
@@ -771,7 +771,7 @@
       ]
      },
      "right": {
-      "title": "Outra ação",
+      "title": "Outra açêo",
       "tone": "bad",
       "at": "Enviar a proposta",
       "lines": [
@@ -780,20 +780,20 @@
         "at": "a um cliente"
        },
        {
-        "text": "exige **instrução explícita**",
-        "at": "instrução explícita"
+        "text": "exige **instruçêo explícita**",
+        "at": "instruçêo explícita"
        }
       ]
      },
      "verdict": {
-      "text": "Botão existir **≠** autorização",
-      "at": "O botão de envio"
+      "text": "Botêo existir **≠** autorizaçêo",
+      "at": "O botêo de envio"
      }
     },
     {
      "type": "bullets",
      "at": "Agora é sua vez",
-     "title": "SUA AÇÃO",
+     "title": "SUA AÇêO",
      "layout": "row",
      "items": [
       {

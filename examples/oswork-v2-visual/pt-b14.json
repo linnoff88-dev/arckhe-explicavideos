@@ -52,11 +52,11 @@
           "goal": "Da pasta local a um serviço supervisionado",
           "steps": [
             {
-              "title": "VPS Ubuntu, orçamento e console de recuperação",
+              "title": "VPS Ubuntu, orçamento e console de recuperaçêo",
               "at": "Passo 1"
             },
             {
-              "title": "Usuário, SSH em 2ª sessão e só então firewall",
+              "title": "Usuário, SSH em 2ª sessêo e só entêo firewall",
               "at": "Passo 2"
             },
             {
@@ -64,7 +64,7 @@
               "at": "Passo 3"
             },
             {
-              "title": "Unidade systemd, logs e restauração de backup",
+              "title": "Unidade systemd, logs e restauraçêo de backup",
               "at": "Passo 4"
             }
           ]
@@ -97,7 +97,7 @@
             {
               "type": "comment",
               "text": "# restaurar o backup e conferir",
-              "at": "restauração de backup"
+              "at": "restauraçêo de backup"
             }
           ]
         }
@@ -110,7 +110,7 @@
           "type": "quiz",
           "at": "Antes de avançar",
           "question": "Instalar Codex numa VPS garante um agente ativo **24 horas**?",
-          "answer": "Não. Instalar não basta.",
+          "answer": "Nêo. Instalar nêo basta.",
           "answer_at": "A resposta é"
         },
         {
@@ -204,7 +204,7 @@
             {
               "label": "Arquivos",
               "icon": "folder",
-              "at": "organização de arquivos"
+              "at": "organizaçêo de arquivos"
             },
             {
               "label": "Instruções e habilidades",

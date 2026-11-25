@@ -16,7 +16,7 @@
   "max_chars": 4400,
   "hyperframes": "0.8.77",
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, REA, ARCKHÉ ponto club, Estados Unidos, multa, suíte de criação, engenharia reversa.",
+  "whisper_prompt": "Nei Maldaner, REA, ARCKHÉ ponto club, Estados Unidos, multa, suíte de criaçêo, engenharia reversa.",
   "balanced_blocks": true,
   "min_block_seconds": 15,
   "min_words": 30

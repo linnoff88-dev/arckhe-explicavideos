@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Configs da produção pedida pelo bot (/explicavideo no ARCKHÉccbot, 22/10/2026).
+"""Configs da produçêo pedida pelo bot (/explicavideo no ARCKHÉccbot, 22/10/2026).
 
 Uso: python3 bot/configs.py <pasta-do-bot>
 Lê <pasta>/pedido.json (escrito pela fase `ficha`) e grava <pasta>/v1.json, v2.json (16:9) e v2-916.json (9:16),
-só os formatos pedidos. Os valores fixos são os da Thwaites (21/10/2026) e do cancelei-anim (9:16), que deram certo.
+só os formatos pedidos. Os valores fixos sêo os da Thwaites (21/10/2026) e do cancelei-anim (9:16), que deram certo.
 Imprime os caminhos gravados. Sai 1 se o pedido estiver incompleto.
 """
 import json

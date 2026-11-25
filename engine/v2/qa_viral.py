@@ -3,16 +3,16 @@
 
 Uso: qa_viral.py <video.mp4> [--saida=<pasta>] [--relatorio=<build.json>] [--vazio=0.90] [--liso=0.40] [--parado=2.0]
                  [--liso-reprova=0.60] [--teto-liso=0.40] [--reprova-916] [--tremida-max=2]
-- em cada quadro (amostra a cada 0,5 s, reduzido a 192 px de largura), fração de blocos 8×8 lisos (desvio-padrão < 6 em cinza).
+- em cada quadro (amostra a cada 0,5 s, reduzido a 192 px de largura), fraçêo de blocos 8×8 lisos (desvio-padrêo < 6 em cinza).
 - vazio (REPROVA): mais de 90% liso = tela de uma cor só (ex.: carimbo sem keep vira tela preta).
 - liso (AVISO, 15/10/2026): mais de 40% liso. Antes reprovava, mas foto escura boa (rio, céu, fumaça) mede 0,5–0,63 e painel
-  meio vazio mede 0,48–0,52: o pixel não separa os dois. Vira aviso, com a folha dos momentos marcados para olhar.
+  meio vazio mede 0,48–0,52: o pixel nêo separa os dois. Vira aviso, com a folha dos momentos marcados para olhar.
 - parado (REPROVA): diferença média entre amostras vizinhas < 1,2 (0–255) por mais de 2 s seguidos = tela parada.
-- área lisa demais (REPROVA no 16:9, 2.27.11, Nei 13/11/2026 "aplica", PADRAO-VIRAL Retenção item 4): soma o tempo dos
-  quadros com mais de --liso-reprova (0,60) de área lisa; acima de --teto-liso (0,50) da duração = "área lisa em X% do
+- área lisa demais (REPROVA no 16:9, 2.27.11, Nei 13/11/2026 "aplica", PADRAO-VIRAL Retençêo item 4): soma o tempo dos
+  quadros com mais de --liso-reprova (0,60) de área lisa; acima de --teto-liso (0,50) da duraçêo = "área lisa em X% do
   vídeo". Avatar em tela cheia, mapa e vídeo cheio (`vfull`) ficam fora da conta pelo relatório do build (--relatorio=, ou
   achado sozinho em <id>/v2[-916]/verification/build-v2-pt-b01.json). Calibragem (13/11): no nível 0,40 do aviso o vídeo bom
-  (ia-no-bolso) mede 54% e não separa; no nível 0,60 os bons medem 6–39% e os /swarm reprovados 52–57%. No 9:16 o bom mede
+  (ia-no-bolso) mede 54% e nêo separa; no nível 0,60 os bons medem 6–39% e os /swarm reprovados 52–57%. No 9:16 o bom mede
   51% e os ruins 61–63%: lá só avisa (--reprova-916 liga). Gráficos (ranking, linha…) ainda entram na conta.
 - grava a folha de quadros (sheet-viral-<nome>.jpg), a dos momentos marcados (sheet-marcados-<nome>.jpg, com o segundo
   escrito) e o relatório JSON ao lado; cópia em <video>.qa.json, que o enviar_bot_v3.mjs lê para pôr o veredito na mensagem.
@@ -52,9 +52,9 @@ for i, f in enumerate(fr):
     if i:
         dif.append(float(np.abs(f - fr[i - 1]).mean()))
 
-# trechos com o avatar em tela cheia ("rosto") não contam como tela vazia (relatório do build)
+# trechos com o avatar em tela cheia ("rosto") nêo contam como tela vazia (relatório do build)
 VERTICAL = int(probe[1]) > int(probe[0])
-def _achar_relatorio():   # <id>/entrega/<nome>.mp4 → <id>/v2[-916]/verification/build-v2-pt-b01.json, se a duração bate
+def _achar_relatorio():   # <id>/entrega/<nome>.mp4 → <id>/v2[-916]/verification/build-v2-pt-b01.json, se a duraçêo bate
     if '--relatorio' in opt:
         return Path(opt['--relatorio'])
     c = video.resolve().parent.parent / ('v2-916' if VERTICAL else 'v2') / 'verification/build-v2-pt-b01.json'
@@ -65,12 +65,12 @@ def _achar_relatorio():   # <id>/entrega/<nome>.mp4 → <id>/v2[-916]/verificati
         return None
 _arq_rel = _achar_relatorio()
 _rel = json.loads(_arq_rel.read_text()) if _arq_rel and _arq_rel.exists() else {}
-# avatar em tela cheia e mapa: grandes áreas sólidas que são conteúdo, não tela vazia
+# avatar em tela cheia e mapa: grandes áreas sólidas que sêo conteúdo, nêo tela vazia
 rostos = _rel.get('rostos', []) + _rel.get('mapas', [])
 em_rosto = lambda t: any(a - 0.3 <= t <= b + 0.3 for a, b in rostos)
 def marcados(lim):
     ruim = [v > lim and not em_rosto(i * PASSO) for i, v in enumerate(vazios)]
-    # um quadro isolado (o mergulho de 0,3 s entre cenas) não conta: só 2 amostras seguidas (≥ 1 s)
+    # um quadro isolado (o mergulho de 0,3 s entre cenas) nêo conta: só 2 amostras seguidas (≥ 1 s)
     return [(round(i * PASSO, 1), round(vazios[i], 2)) for i in range(len(ruim)) if ruim[i] and ((i and ruim[i - 1]) or (i + 1 < len(ruim) and ruim[i + 1]))]
 
 
@@ -86,7 +86,7 @@ def trechos(qs):   # [(t, v)…] → [[início, fim]…] (amostras a ≤ 1 s vir
 
 ruins_vazio = marcados(LIM_VAZIO)
 lisos = [q for q in marcados(LIM_LISO) if q not in ruins_vazio]
-# 2.27.11: tempo em área lisa forte (fora de rosto/mapa/vfull) sobre a duração; acima do teto reprova (16:9)
+# 2.27.11: tempo em área lisa forte (fora de rosto/mapa/vfull) sobre a duraçêo; acima do teto reprova (16:9)
 fortes = [q for q in marcados(LIM_LISO_REPROVA) if q not in ruins_vazio]
 liso_pct = len(fortes) * PASSO / dur if dur else 0.0
 liso_reprova = liso_pct > TETO_LISO and (not VERTICAL or '--reprova-916' in sys.argv)
@@ -155,11 +155,11 @@ pct_txt = f'área lisa em {liso_pct * 100:.0f}% do vídeo'
 motivo = '; '.join(([f'tela vazia (uma cor só) em {seg(trechos(ruins_vazio))}'] if ruins_vazio else [])
                    + ([f'tela parada em {seg(parados)}'] if parados else [])
                    + ([f'{pct_txt} (teto {TETO_LISO * 100:.0f}%, quadros > {LIM_LISO_REPROVA:g} lisos): olhe a folha dos '
-                       'marcados e refaça o visual (PADRAO-VIRAL Retenção)'] if liso_reprova else [])
+                       'marcados e refaça o visual (PADRAO-VIRAL Retençêo)'] if liso_reprova else [])
                    + ([f'tremida de câmera (aproxima/afasta rápido) {trem_n}× em {trem_s}'] if trem_n > TREM_MAX else []))
 aviso = '; '.join(([f'área lisa (foto escura ou painel vazio?) em {seg(trechos(lisos))}'] if lisos else [])
                   + ([f'{pct_txt} (acima do teto de {TETO_LISO * 100:.0f}%; no 9:16 só avisa)'] if liso_pct > TETO_LISO and not liso_reprova else [])
-                  + ([f'possível tremida (ou troca de cartão) em {trem_s}'] if 0 < trem_n <= TREM_MAX else []))
+                  + ([f'possível tremida (ou troca de cartêo) em {trem_s}'] if 0 < trem_n <= TREM_MAX else []))
 rel = {'video': str(video), 'dur': round(dur, 2), 'ok': ok, 'vazio_max': round(max(vazios), 2), 'vazio_medio': round(float(np.mean(vazios)), 2),
        'liso_pct': round(liso_pct, 3), 'tremidas': trem_n, 'tremidas_em_s': tremidas['em_s'], 'liso_reprova_nivel': LIM_LISO_REPROVA, 'liso_teto': TETO_LISO,
        'relatorio': str(_arq_rel) if _rel else None,

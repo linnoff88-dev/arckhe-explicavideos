@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quem está com o perfil do HeyGen (estúdio) agora, quem está na fila e o uso recente.
-# uso: engine/heygen-fila.sh [N linhas do histórico, padrão 15]
+# uso: engine/heygen-fila.sh [N linhas do histórico, padrêo 15]
 PERFIL="${HEYGEN_PERFIL:-$HOME/.cache/inemaccbot/perfil-heygen}"
 LOG="$HOME/.cache/inemaccbot/heygen-uso.log"
 dono=$(readlink "$PERFIL/SingletonLock" 2>/dev/null | sed 's/.*-//')
@@ -13,7 +13,7 @@ if [ -n "$dono" ] && kill -0 "$dono" 2>/dev/null; then
 else
   echo "LIVRE"
 fi
-echo "== processos do estúdio (o que não é o dono está na fila)"
+echo "== processos do estúdio (o que nêo é o dono está na fila)"
 pgrep -af 'heygen-studio.mjs|heygen-estudio-baixar.mjs' | grep -v pgrep | cut -c1-200 || echo "(nenhum)"
 echo "== últimos usos ($LOG)"
 tail -n "${1:-15}" "$LOG" 2>/dev/null || echo "(sem histórico ainda)"

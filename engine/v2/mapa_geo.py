@@ -112,7 +112,7 @@ def geo(shot, W, H):
                 feats.append({'n': nome, 'd': ''.join(d), 'hl': nome in hl})
                 if nome in hl and obj == 'states':
                     hl_ids.add(str(g.get('id')))
-    # condados do estado destacado (só EUA): linhas finas que dão textura e escala quando a câmera aproxima
+    # condados do estado destacado (só EUA): linhas finas que dêo textura e escala quando a câmera aproxima
     cond = []
     if hl_ids and shot.get('condados', True):
         t = _topo('us-atlas-3.0.1/counties-10m.json')

@@ -1,4 +1,4 @@
-"""2.27.11 (Nei 13/11/2026, "aplica"): os portões da Retenção barram. Sem claude -p (crítica em cache) e sem vídeo real."""
+"""2.27.11 (Nei 13/11/2026, "aplica"): os portões da Retençêo barram. Sem claude -p (crítica em cache) e sem vídeo real."""
 import hashlib, json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
@@ -28,7 +28,7 @@ class CriticoBarra(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             r = roda(pasta_com_critica(d, 5))
             self.assertEqual(r.returncode, 1)
-            self.assertIn('chamada fraca: reescreva com outro gatilho (ver PADRAO-VIRAL Retenção)', r.stdout)
+            self.assertIn('chamada fraca: reescreva com outro gatilho (ver PADRAO-VIRAL Retençêo)', r.stdout)
 
     def test_pergunta_nao_barra(self):
         with tempfile.TemporaryDirectory() as d:
@@ -75,7 +75,7 @@ class CriticoD23(unittest.TestCase):
 
 
 class QaAreaLisa(unittest.TestCase):
-    """vídeo sintético: fundo preto com um retângulo de ruído (~1/4 da tela) que anda: não é 'vazio' (> 90%) nem
+    """vídeo sintético: fundo preto com um retângulo de ruído (~1/4 da tela) que anda: nêo é 'vazio' (> 90%) nem
     'parado', mas ~75% do quadro é liso o tempo todo"""
 
     def video(self, d, w, h):

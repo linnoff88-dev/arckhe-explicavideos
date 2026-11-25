@@ -12,29 +12,29 @@ log(){ echo "$(date +%H:%M:%S) $*"; }
 fim(){ echo "erro: $*"; exit 1; }
 campo(){ python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get(sys.argv[2],''))" "$B/pedido.json" "$1"; }
 
-[ -s "$B/pedido.json" ] && [ -s "$B/v1.json" ] || fim "faltam pedido.json/v1.json em $B (a fase ficha não terminou)"
+[ -s "$B/pedido.json" ] && [ -s "$B/v1.json" ] || fim "faltam pedido.json/v1.json em $B (a fase ficha nêo terminou)"
 ID=$(campo id); REF=$(campo ref); PEDIDO=$(campo pedido)
 O=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['output'])" "$B/v1.json")
 M="$O/blocos/manifest.json"
-[ -s "$M" ] || fim "sem $M (o prepare não rodou)"
+[ -s "$M" ] || fim "sem $M (o prepare nêo rodou)"
 N=$(python3 -c "import json,sys;print(len(json.load(open(sys.argv[1]))))" "$M")
 [ "$N" = 1 ] || fim "o roteiro deu $N blocos; pelo bot vai só 1 bloco (≤ 4.400 caracteres)"
 CH=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))[0]['chars'])" "$M")
 MIN=$(( (CH + 799) / 800 ))
 
-# Portão da CHAMADA (D20, Nei 12/11/2026): dor/desejo em "você" cedo, nome do método, título sem inventário, CTA sem
-# "comenta PALAVRA"/"me pede o link". Só antes do 1º envio (retomada com id já enviado não é barrada).
+# Portêo da CHAMADA (D20, Nei 12/11/2026): dor/desejo em "você" cedo, nome do método, título sem inventário, CTA sem
+# "comenta PALAVRA"/"me pede o link". Só antes do 1º envio (retomada com id já enviado nêo é barrada).
 if [ -z "$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))[0].get('id',''))" "$M")" ] \
    && [ ! -s "$O/verification/submit-pt-01.log" ]; then
   python3 "$EV/engine/v2/checar_chamada.py" "$B" || fim "chamada reprovada (acima); regra ~/projetos/inema-design/regras/chamada.md"
-  # 2.27.11 (Nei 13/11/2026 "aplica"): o crítico da atenção BARRA (nota < 7 = não grava avatar). Mesma pasta = mesmo hash
-  # da fase ficha, então lê chamada-critica.json sem novo claude -p. Escape consciente: CRITICO_SEGUE=1.
+  # 2.27.11 (Nei 13/11/2026 "aplica"): o crítico da atençêo BARRA (nota < 7 = nêo grava avatar). Mesma pasta = mesmo hash
+  # da fase ficha, entêo lê chamada-critica.json sem novo claude -p. Escape consciente: CRITICO_SEGUE=1.
   python3 "$EV/engine/v2/critico_chamada.py" "$B"; rc=$?
-  [ $rc = 0 ] || fim "$([ $rc = 2 ] && echo 'crítico da chamada não respondeu' || echo 'chamada fraca: reescreva com outro gatilho (ver PADRAO-VIRAL Retenção)'); avatar não enviado"
+  [ $rc = 0 ] || fim "$([ $rc = 2 ] && echo 'crítico da chamada nêo respondeu' || echo 'chamada fraca: reescreva com outro gatilho (ver PADRAO-VIRAL Retençêo)'); avatar nêo enviado"
 fi
 
-# O comando do Nei no bot é o OK do avatar desta produção (Nei, 22/10/2026).
-[ -s "$O/APROVADO_HEYGEN" ] || printf '%s Nei pelo /explicavideo no inemaccbot (%s): "%s"; o comando vale como OK do avatar desta produção. 1 bloco PT, %s caracteres, ~%s min. Estúdio gera (assinatura, TEMPLATE-AVATAR16); API HeyGen só status/download.\n' \
+# O comando do Nei no bot é o OK do avatar desta produçêo (Nei, 22/10/2026).
+[ -s "$O/APROVADO_HEYGEN" ] || printf '%s Nei pelo /explicavideo no inemaccbot (%s): "%s"; o comando vale como OK do avatar desta produçêo. 1 bloco PT, %s caracteres, ~%s min. Estúdio gera (assinatura, TEMPLATE-AVATAR16); API HeyGen só status/download.\n' \
   "$(date +%F)" "$REF" "$PEDIDO" "$CH" "$MIN" > "$O/APROVADO_HEYGEN"
 
 # 1. envio (pula se o manifest já tem id: retomada)
@@ -48,7 +48,7 @@ if [ -z "$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))[0].get
      --perfil "$HOME/.cache/inemaccbot/perfil-heygen" --template TEMPLATE-AVATAR16) > "$SUB" 2>&1
   rc=$?
   HID=$(grep -o 'create-v4/[a-f0-9]\{32\}' "$SUB" | head -1 | cut -d/ -f2)
-  [ -n "$HID" ] || fim "envio sem id (rc=$rc, ver $SUB): NÃO reenvio; olhe Projetos no estúdio"
+  [ -n "$HID" ] || fim "envio sem id (rc=$rc, ver $SUB): NêO reenvio; olhe Projetos no estúdio"
   python3 - "$M" "$HID" <<'PY'
 import json,sys
 p=sys.argv[1];d=json.load(open(p));d[0].update(status='submitted',id=sys.argv[2],via='estudio')
@@ -56,7 +56,7 @@ open(p,'w').write(json.dumps(d,ensure_ascii=False,indent=2))
 PY
   log "enviado: id $HID"
   # depois de gravar o id (nada pode perdê-lo): só AVISO, como no submeter.sh da Thwaites; o download confere
-  grep -iq draft "$SUB" && log "AVISO: o log do envio fala em Draft ($SUB); se o download não andar, olhe Projetos no estúdio"
+  grep -iq draft "$SUB" && log "AVISO: o log do envio fala em Draft ($SUB); se o download nêo andar, olhe Projetos no estúdio"
 fi
 
 # 2. download pela API de leitura (baixa_blocos espera até 2 h por bloco)
@@ -65,10 +65,10 @@ for t in 1 2 3 4; do
   "$HOME/projetos/refazvideo/ferramentas/baixa_blocos.sh" "$(dirname "$O")" > "$O/baixa.log" 2>&1 && break
   log "download falhou ($(tail -1 "$O/baixa.log")); tento de novo em 5 min"; sleep 300
 done
-[ -s "$O/assets/nei-pt-b01.mp4" ] || fim "avatar não baixou (ver $O/baixa.log)"
+[ -s "$O/assets/nei-pt-b01.mp4" ] || fim "avatar nêo baixou (ver $O/baixa.log)"
 log "avatar ok $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$O/assets/nei-pt-b01.mp4")s"
 
-# 3. v1: render + montagem (transcrição real) no explica.slice, fora do processo do bot
+# 3. v1: render + montagem (transcriçêo real) no explica.slice, fora do processo do bot
 if [ ! -f "$O/verification/assembled-pt.json" ]; then
   for s in render:produce_blocks.py assemble:wait_assembly.py; do
     systemd-run --user --collect --unit="explica-$ID-${s%%:*}-$(date +%s)" --slice=explica.slice -p MemoryMax=16G -p MemorySwapMax=0 \

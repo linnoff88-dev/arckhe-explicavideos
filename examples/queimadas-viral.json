@@ -16,7 +16,7 @@
   "profile": "/home/nmaldaner/.cache/ARCKHÉccbot/perfil-heygen",
   "max_chars": 4400,
   "transcriber": "whisper-local",
-  "whisper_prompt": "Nei Maldaner, ARCKHÉ, INPE, Amazônia, focos, Pará, Amazonas, Mato Grosso, Rondônia, Roraima, Amapá, Acre, Maranhão, Altamira, São Félix do Xingu, Itaituba, Apuí, El Niño, NOAA, PFF2, Manaus, ARCKHÉ ponto club.",
+  "whisper_prompt": "Nei Maldaner, ARCKHÉ, INPE, Amazônia, focos, Pará, Amazonas, Mato Grosso, Rondônia, Roraima, Amapá, Acre, Maranhêo, Altamira, Sêo Félix do Xingu, Itaituba, Apuí, El Niño, NOAA, PFF2, Manaus, ARCKHÉ ponto club.",
   "balanced_blocks": true,
   "min_block_seconds": 15,
   "min_words": 30

@@ -1,38 +1,38 @@
 #!/usr/bin/env python3
-"""Crítico da CHAMADA (D20, Nei 12/11/2026; D23, 17/11/2026): julga ATENÇÃO, não só forma. Complementa checar_chamada.py.
+"""Crítico da CHAMADA (D20, Nei 12/11/2026; D23, 17/11/2026): julga ATENÇêO, nêo só forma. Complementa checar_chamada.py.
 
-"Não adianta estar claro e correto se não chama atenção, não mexe na dor ou desejo." O checar_chamada.py confere o
+"Nêo adianta estar claro e correto se nêo chama atençêo, nêo mexe na dor ou desejo." O checar_chamada.py confere o
 que é objetivo (abertura proibida, 'você', nome do método, título, CTA). Este pergunta como quem rola o feed: nos
-primeiros 15 s eu sei o problema, que é comigo, por que importa e o nome da solução? A fala é de gente ou de máquina?
+primeiros 15 s eu sei o problema, que é comigo, por que importa e o nome da soluçêo? A fala é de gente ou de máquina?
 
 Uso: critico_chamada.py <pasta> [--roteiro arquivo]   (lê roteiro-pt.json, yt.txt, chamada.json, pedido.json)
 Grava <pasta>/chamada-critica.json (com hash da entrada: mudou o roteiro, critica de novo). Chama `claude -p` pela
-assinatura (como o r7ex.py plano). Sai 0 se passou (nota ≥ 7 e todas as perguntas sim), 1 se não passou, 2 se o crítico
-não respondeu.
+assinatura (como o r7ex.py plano). Sai 0 se passou (nota ≥ 7 e todas as perguntas sim), 1 se nêo passou, 2 se o crítico
+nêo respondeu.
 
-BARRA (2.27.11, Nei 13/11/2026 "aplica", PADRAO-VIRAL Retenção item 4): até a 2.26 a ficha reescrevia 2 vezes e seguia
+BARRA (2.27.11, Nei 13/11/2026 "aplica", PADRAO-VIRAL Retençêo item 4): até a 2.26 a ficha reescrevia 2 vezes e seguia
 com nota < 7; os /swarm passaram assim com nota 5 e foram reprovados no ar. Agora quem chama para no código ≠ 0
-(`bot/avatar.sh` roda este portão antes do envio ao estúdio; a fase ficha para com ERRO depois de 2 rodadas).
+(`bot/avatar.sh` roda este portêo antes do envio ao estúdio; a fase ficha para com ERRO depois de 2 rodadas).
 Escape consciente: CRITICO_SEGUE=1 imprime o aviso e sai 0 (só quando o Nei mandou seguir com a nota que está).
 
-2.29.11 (D23, Nei 17/11/2026: "a questão do crítico temos que rever porque pode ser ele o problema"; "isca faz parte
+2.29.11 (D23, Nei 17/11/2026: "a questêo do crítico temos que rever porque pode ser ele o problema"; "isca faz parte
 do jogo… faz a pessoa parar para ver e aí continuamos provocando a escada"). O que mudou e por quê:
 - a abertura ia cortada em 45 palavras, no meio da frase (fim-universidade-v2: a promessa ficou de fora e ele reprovou
   "importa"). Agora vai até o fim da frase depois de ~40 palavras (teto 75);
 - 1 leitura só, com 5 "sim" obrigatórios = sorteio perto do corte (24 de 40 críticas deram exatamente 7; a mesma fala
-  virou "importa" de sim para não). Agora CRITICO_VOTOS leituras (padrão 3) em paralelo: maioria por pergunta, nota
+  virou "importa" de sim para nêo). Agora CRITICO_VOTOS leituras (padrêo 3) em paralelo: maioria por pergunta, nota
   mediana;
-- persona fixa de escritório para todo canal: agora `publico` do pedido.json (versionado na pasta), padrão o de sempre;
-- não punia sumário (o lives11 passou com 9) e punia a isca: agora pergunta `escada` (uma linha que sobe, não sumário)
-  e `paga` (o fecho responde a provocação), e a provocação forte NÃO baixa a nota se é verdade e o fecho paga.
-2.30.11 (Nei 17/11/2026, sobre o fim-universidade-v2 já no ar: "o que falou no vídeo é o óbvio, mas não tem a ver com a
+- persona fixa de escritório para todo canal: agora `publico` do pedido.json (versionado na pasta), padrêo o de sempre;
+- nêo punia sumário (o lives11 passou com 9) e punia a isca: agora pergunta `escada` (uma linha que sobe, nêo sumário)
+  e `paga` (o fecho responde a provocaçêo), e a provocaçêo forte NêO baixa a nota se é verdade e o fecho paga.
+2.30.11 (Nei 17/11/2026, sobre o fim-universidade-v2 já no ar: "o que falou no vídeo é o óbvio, mas nêo tem a ver com a
 tecnologia e sim voltando atrás, como era feito antes, prova oral"): `paga` só conferia se o fecho responde ao
-título; o v2 respondeu "não acabou" e passou com resposta velha. Nova pergunta `entrega`: o corpo cumpre a promessa
-da isca com algo novo, não com o óbvio nem com volta ao método antigo.
+título; o v2 respondeu "nêo acabou" e passou com resposta velha. Nova pergunta `entrega`: o corpo cumpre a promessa
+da isca com algo novo, nêo com o óbvio nem com volta ao método antigo.
 2.31.12 (D29, Nei 18/11/2026, aprovou o público por canal): canal técnico era julgado por quem só usa ChatGPT e reprovava
 só em `comigo` (Zelador no lives7). Agora vale `publico` do pedido.json; sem ele, PUBLICO_CANAL pelo 1º canal do pedido que
-estiver na tabela; sem canal na tabela, a persona padrão.
-A persona e o pedido só mudam neste arquivo ou no pedido.json, nunca num script da sessão (chamada.md §3.7).
+estiver na tabela; sem canal na tabela, a persona padrêo.
+A persona e o pedido só mudam neste arquivo ou no pedido.json, nunca num script da sessêo (chamada.md §3.7).
 """
 import argparse
 import hashlib
@@ -47,19 +47,19 @@ PERGUNTAS = ("problema", "comigo", "importa", "nome", "manchete", "escada", "pag
 SEGUE = os.environ.get("CRITICO_SEGUE") == "1"   # escape consciente (docstring)
 VOTOS = max(1, int(os.environ.get("CRITICO_VOTOS", "3")))
 PERSONA = ("uma pessoa de 35 a 50 anos rolando o feed do YouTube/Instagram. Usa ChatGPT ou outra IA no trabalho, "
-           "não é programador")
+           "nêo é programador")
 PUBLICO_CANAL = {   # D29: canais de público único no mapa aprovado pelo Nei (promoavatar/docs/publicos.md, 18/11/2026);
-    # canal com mais de um público usa a persona padrão. Mudar aqui exige commit com o motivo.
-    "lives2": ("dono de negócio, autônomo ou prestador de serviço que quer gastar menos, vender mais e sair da operação"),
-    "lives24": ("dono de negócio, autônomo ou prestador de serviço que quer gastar menos, vender mais e sair da operação"),
-    "lives11": "uma pessoa com emprego ou carreira que quer usar IA para ampliar o que já faz, sem trocar de profissão",
-    "lives4": "uma pessoa que já mexe com tecnologia e quer construir sistemas, não só testar ferramentas",
-    "lives7": "uma pessoa que já deixa agentes, robôs ou rotinas de IA fazendo tarefas sozinhos; não precisa ser programadora",
+    # canal com mais de um público usa a persona padrêo. Mudar aqui exige commit com o motivo.
+    "lives2": ("dono de negócio, autônomo ou prestador de serviço que quer gastar menos, vender mais e sair da operaçêo"),
+    "lives24": ("dono de negócio, autônomo ou prestador de serviço que quer gastar menos, vender mais e sair da operaçêo"),
+    "lives11": "uma pessoa com emprego ou carreira que quer usar IA para ampliar o que já faz, sem trocar de profissêo",
+    "lives4": "uma pessoa que já mexe com tecnologia e quer construir sistemas, nêo só testar ferramentas",
+    "lives7": "uma pessoa que já deixa agentes, robôs ou rotinas de IA fazendo tarefas sozinhos; nêo precisa ser programadora",
     "lives8": "uma pessoa que quer criar site, app ou ferramenta com IA, sem saber programar",
 }
 
-PEDIDO = """Você é {persona}. Tem pouco tempo e pula vídeo que não fala da sua vida nos primeiros segundos.
-Você não sabe como este vídeo foi feito. Julgue só o que está abaixo.
+PEDIDO = """Você é {persona}. Tem pouco tempo e pula vídeo que nêo fala da sua vida nos primeiros segundos.
+Você nêo sabe como este vídeo foi feito. Julgue só o que está abaixo.
 
 TÍTULO: {titulo}
 
@@ -74,35 +74,35 @@ FALA COMPLETA: {fala}
 O QUE O AUTOR QUERIA (núcleo da chamada): {nucleo} · método: {metodo}
 
 A ISCA FAZ PARTE DO JOGO. Título, capa ou 1ª frase provocativa ("O fim da universidade chegou?") é o que faz a pessoa
-parar; isso é desejado e NÃO baixa a nota. Só baixa se a provocação for afirmação falsa/exagerada, se a abertura não
-sustenta a provocação com fato logo depois, ou se o fecho não responde à provocação.
+parar; isso é desejado e NêO baixa a nota. Só baixa se a provocaçêo for afirmaçêo falsa/exagerada, se a abertura nêo
+sustenta a provocaçêo com fato logo depois, ou se o fecho nêo responde à provocaçêo.
 
 Responda às perguntas pensando no título e nos primeiros 15 s (o fecho é para a pergunta 7; a fala completa é para
-julgar jargão e lista):
+julgar jargêo e lista):
 1. problema: eu já sei qual é o problema ou a novidade?
-2. comigo: eu sinto que é COMIGO (minha dor ou meu desejo), não um assunto técnico dos outros?
+2. comigo: eu sinto que é COMIGO (minha dor ou meu desejo), nêo um assunto técnico dos outros?
 3. importa: eu sei por que isso importa para mim (o que eu perco ou ganho), ou me prometeram mostrar isso?
-4. nome: se há método, eu já ouvi o NOME da solução? (sem método: responda true)
-5. manchete: lendo SÓ a manchete da capa, sem som, eu entendo a informação (quem + o que acontece)? Enigmática
+4. nome: se há método, eu já ouvi o NOME da soluçêo? (sem método: responda true)
+5. manchete: lendo SÓ a manchete da capa, sem som, eu entendo a informaçêo (quem + o que acontece)? Enigmática
    ("IA COM PROVA") ou sem sujeito = false; clara e completa ("SUA IA DIZ 'PRONTO' SEM TER FEITO") = true. Pergunta
-   provocativa seguida de manchete com a informação = true.
-6. escada: os primeiros 15 s seguem UMA linha que sobe (cada frase aumenta o peso da anterior: provocação → quem diz →
+   provocativa seguida de manchete com a informaçêo = true.
+6. escada: os primeiros 15 s seguem UMA linha que sobe (cada frase aumenta o peso da anterior: provocaçêo → quem diz →
    quem já fez, com número → promessa para mim)? Faça o teste: para cada frase, ela PROVA ou AGRAVA a frase anterior
    (escada) ou abre outro assunto (sumário)? Duas perguntas seguidas sobre coisas diferentes, uma frase-tese abstrata
    no meio ("o diploma precisa provar…"), número arredondado ("milhares") no lugar do exato, ou mais de 4 frases curtas
    cada uma com um assunto = sumário = false. Liste em "frases" o papel de cada frase dos 15 s.
 7. paga: se o título ou a 1ª frase provocam (pergunta ou tese forte), o FECHO responde com todas as letras? Sem
-   provocação: true.
-8. entrega: o CORPO e o fecho entregam o que a abertura prometeu, com algo que eu não saberia dizer sozinho? Leia a
+   provocaçêo: true.
+8. entrega: o CORPO e o fecho entregam o que a abertura prometeu, com algo que eu nêo saberia dizer sozinho? Leia a
    fala completa. Se a isca fala de mudança, tecnologia ou futuro e a resposta é voltar a método antigo (prova oral,
-   proibir, vigiar, "explique sua decisão", portfólio) ou um conselho óbvio que já existia antes da novidade = false.
+   proibir, vigiar, "explique sua decisêo", portfólio) ou um conselho óbvio que já existia antes da novidade = false.
    Teste: cada passo da resposta seria possível sem a novidade da isca? Se quase todos sim = false.
-A 1ª fala é frase completa, como se fala com alguém (quem faz o quê, em que condição), ou slogan comprimido que eu
+A 1ª fala é frase completa, como se fala com alguém (quem faz o quê, em que condiçêo), ou slogan comprimido que eu
 tenho que decifrar? Slogan ('nunca mais diz pronto sem prova') = nota ≤ 6; frase de gente ('o seu agente nunca mais vai
-dizer pronto se não tiver provado. É isso que este método faz. Vou explicar como.') é o certo.
-Depois: liste palavras/expressões de máquina na fala (rótulo técnico sem explicação comum, sigla, nome de função) e
+dizer pronto se nêo tiver provado. É isso que este método faz. Vou explicar como.') é o certo.
+Depois: liste palavras/expressões de máquina na fala (rótulo técnico sem explicaçêo comum, sigla, nome de funçêo) e
 diga se a fala vira catálogo (lista de mais de 3 itens). Nota 0–10: "eu continuo assistindo?" (use a escala inteira:
-5 = eu pulo, 7 = fico por educação, 9 = não consigo sair).
+5 = eu pulo, 7 = fico por educaçêo, 9 = nêo consigo sair).
 
 Responda SÓ com JSON numa linha:
 {{"problema": true|false, "comigo": true|false, "importa": true|false, "nome": true|false, "manchete": true|false,
@@ -120,7 +120,7 @@ def abertura(palavras, minimo=40, teto=75):
 
 
 def persona_de(ped):
-    """pedido.json > tabela do canal > padrão (D29)."""
+    """pedido.json > tabela do canal > padrêo (D29)."""
     canal = next((c for c in ped.get("canais") or [] if c in PUBLICO_CANAL), None)
     return ped.get("publico") or PUBLICO_CANAL.get(canal) or PERSONA
 
@@ -185,7 +185,7 @@ def main():
         try:
             c = criticar(pedido)
         except Exception as e:
-            print(f"erro: crítico da chamada não respondeu direito: {str(e)[:240]}")
+            print(f"erro: crítico da chamada nêo respondeu direito: {str(e)[:240]}")
             if SEGUE:
                 print("CRITICO_SEGUE=1: sigo sem a nota do crítico (escape consciente)")
                 sys.exit(0)
@@ -196,14 +196,14 @@ def main():
     ok = int(c["nota"]) >= 7 and len(sim) == len(PERGUNTAS)
     nv = len(c.get("votos") or []) or 1
     print(f"crítico da chamada ({nv} leitura{'s' if nv > 1 else ''}): nota {c['nota']} · sim: {', '.join(sim) or 'nenhuma'}"
-          + (f" · jargão: {', '.join(c.get('jargao') or [])}" if c.get("jargao") else "")
+          + (f" · jargêo: {', '.join(c.get('jargao') or [])}" if c.get("jargao") else "")
           + (" · CATÁLOGO" if c.get("catalogo") else "") + f" — {c.get('resumo', '')}")
     if not ok:
         print(f"melhorar: {c.get('melhorar', '')}")
         if c.get("manchete_melhor"):
             print(f"manchete: {c['manchete_melhor']}")
-        print("chamada fraca: reescreva com outro gatilho (ver PADRAO-VIRAL Retenção)"
-              f" — nota {c['nota']} (precisa ≥ 7) e 'não' em: {', '.join(k for k in PERGUNTAS if not c.get(k)) or 'nenhuma'}")
+        print("chamada fraca: reescreva com outro gatilho (ver PADRAO-VIRAL Retençêo)"
+              f" — nota {c['nota']} (precisa ≥ 7) e 'nêo' em: {', '.join(k for k in PERGUNTAS if not c.get(k)) or 'nenhuma'}")
         if SEGUE:
             print("CRITICO_SEGUE=1: sigo com a chamada fraca (escape consciente; registre a nota no RESUMO.md)")
             sys.exit(0)

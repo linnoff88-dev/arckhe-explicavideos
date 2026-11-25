@@ -22,12 +22,12 @@
       {
        "type": "cmd",
        "text": "sudo apt upgrade",
-       "at": "revise a atualização"
+       "at": "revise a atualizaçêo"
       },
       {
        "type": "comment",
        "text": "# leia o que vai mudar antes do Y",
-       "at": "atualização proposta"
+       "at": "atualizaçêo proposta"
       }
      ]
     },
@@ -42,7 +42,7 @@
       },
       {
        "title": "Opcional",
-       "sub": "conforme a aplicação",
+       "sub": "conforme a aplicaçêo",
        "icon": "box"
       }
      ],
@@ -81,8 +81,8 @@
       },
       {
        "lane": 1,
-       "text": "**não** é lista obrigatória",
-       "at": "não uma lista"
+       "text": "**nêo** é lista obrigatória",
+       "at": "nêo uma lista"
       }
      ]
     },
@@ -95,8 +95,8 @@
       "at": "Cada dependência",
       "lines": [
        {
-        "text": "cada dependência = **manutenção**",
-        "at": "acrescenta manutenção"
+        "text": "cada dependência = **manutençêo**",
+        "at": "acrescenta manutençêo"
        }
       ]
      },
@@ -178,8 +178,8 @@
       },
       {
        "type": "comment",
-       "text": "# bot do kit: só biblioteca padrão",
-       "at": "biblioteca padrão"
+       "text": "# bot do kit: só biblioteca padrêo",
+       "at": "biblioteca padrêo"
       },
       {
        "type": "comment",
@@ -198,11 +198,11 @@
        "at": "leia os pacotes"
       },
       {
-       "title": "Versão do **python3**",
+       "title": "Versêo do **python3**",
        "at": "Confira python3"
       },
       {
-       "title": "Versão do **git**",
+       "title": "Versêo do **git**",
        "at": "git version"
       },
       {
@@ -318,7 +318,7 @@
     },
     {
      "type": "lanes",
-     "at": "Se o processo não responde",
+     "at": "Se o processo nêo responde",
      "lanes": [
       {
        "title": "Rede de saída",
@@ -329,7 +329,7 @@
        "icon": "key"
       },
       {
-       "title": "Execução",
+       "title": "Execuçêo",
        "icon": "play"
       }
      ],
@@ -347,7 +347,7 @@
       {
        "lane": 2,
        "text": "processo **rodando**?",
-       "at": "e execução"
+       "at": "e execuçêo"
       }
      ]
     },
@@ -381,7 +381,7 @@
    ]
   },
   "115": {
-   "takeaway": "A porta do exemplo **não é universal**: confira a sua.",
+   "takeaway": "A porta do exemplo **nêo é universal**: confira a sua.",
    "shots": [
     {
      "type": "terminal",
@@ -405,13 +405,13 @@
       },
       {
        "type": "comment",
-       "text": "# teste a configuração e a recuperação...",
+       "text": "# teste a configuraçêo e a recuperaçêo...",
        "at": "após testar"
       },
       {
        "type": "cmd",
        "text": "sudo ufw enable",
-       "at": "acesso de recuperação"
+       "at": "acesso de recuperaçêo"
       }
      ]
     },
@@ -419,7 +419,7 @@
      "type": "bullets",
      "at": "Agora é sua vez",
      "layout": "row",
-     "title": "SUA AÇÃO",
+     "title": "SUA AÇêO",
      "items": [
       {
        "text": "Liste as portas **necessárias**",
@@ -432,7 +432,7 @@
        "at": "variam por provedor"
       },
       {
-       "text": "Porta 22 **não é universal**",
+       "text": "Porta 22 **nêo é universal**",
        "icon": "warn",
        "at": "nunca trate"
       }
@@ -441,7 +441,7 @@
    ]
   },
   "116": {
-   "takeaway": "Supervisão **reinicia e centraliza logs**, mas não acha a causa.",
+   "takeaway": "Supervisêo **reinicia e centraliza logs**, mas nêo acha a causa.",
    "shots": [
     {
      "type": "keyword",
@@ -487,8 +487,8 @@
      "at": "reinicia após uma falha",
      "text": "Reinicia após uma ++falha++",
      "then": {
-      "at": "mas não corrige",
-      "text": "mas **não corrige** um erro persistente",
+      "at": "mas nêo corrige",
+      "text": "mas **nêo corrige** um erro persistente",
       "replace": false
      }
     },
@@ -496,20 +496,20 @@
      "type": "compare",
      "at": "Por que isso importa",
      "left": {
-      "title": "Bot na sessão SSH",
+      "title": "Bot na sessêo SSH",
       "tone": "bad",
       "at": "Executar o bot",
       "lines": [
        {
-        "text": "fechou a conexão, **parou**",
-        "at": "ao fechar a conexão"
+        "text": "fechou a conexêo, **parou**",
+        "at": "ao fechar a conexêo"
        }
       ]
      },
      "right": {
       "title": "Sob systemd",
       "tone": "good",
-      "at": "Supervisão permite",
+      "at": "Supervisêo permite",
       "lines": [
        {
         "text": "reinicia com a **máquina**",
@@ -522,8 +522,8 @@
       ]
      },
      "verdict": {
-      "text": "Não substitui **alertas, limites e análise**",
-      "at": "não substitui"
+      "text": "Nêo substitui **alertas, limites e análise**",
+      "at": "nêo substitui"
      }
     },
     {
@@ -627,26 +627,26 @@
    ]
   },
   "118": {
-   "takeaway": "A promessa é uma **rotina recuperável**, não uma máquina infalível.",
+   "takeaway": "A promessa é uma **rotina recuperável**, nêo uma máquina infalível.",
    "shots": [
     {
      "type": "hub",
      "at": "Disponibilidade exige",
      "center": {
-      "label": "Operação contínua",
+      "label": "Operaçêo contínua",
       "icon": "refresh",
-      "at": "Operação contínua"
+      "at": "Operaçêo contínua"
      },
      "nodes": [
       {
-       "label": "Supervisão",
+       "label": "Supervisêo",
        "icon": "eye",
-       "at": "supervisão"
+       "at": "supervisêo"
       },
       {
-       "label": "Atualização",
+       "label": "Atualizaçêo",
        "icon": "download",
-       "at": "atualização"
+       "at": "atualizaçêo"
       },
       {
        "label": "Monitoramento",
@@ -659,9 +659,9 @@
        "at": "backups"
       },
       {
-       "label": "Restauração testada",
+       "label": "Restauraçêo testada",
        "icon": "check",
-       "at": "restauração testada"
+       "at": "restauraçêo testada"
       }
      ]
     },
@@ -707,7 +707,7 @@
        "from": "v",
        "to": "b",
        "at": "fora da máquina",
-       "label": "com retenção"
+       "label": "com retençêo"
       },
       {
        "from": "b",
@@ -736,7 +736,7 @@
       ]
      },
      "right": {
-      "title": "Sem teste de restauração",
+      "title": "Sem teste de restauraçêo",
       "tone": "bad",
       "at": "Sem teste",
       "lines": [
@@ -752,8 +752,8 @@
      "at": "A promessa real",
      "text": "Uma rotina ++recuperável++",
      "then": {
-      "at": "não uma máquina",
-      "text": "não uma ~~máquina infalível~~",
+      "at": "nêo uma máquina",
+      "text": "nêo uma ~~máquina infalível~~",
       "replace": false
      }
     },
@@ -778,9 +778,9 @@
        "at": "backup fora"
       },
       {
-       "text": "**Restauração**",
+       "text": "**Restauraçêo**",
        "icon": "download",
-       "at": "restauração"
+       "at": "restauraçêo"
       },
       {
        "text": "Limite de **gasto**",
@@ -792,7 +792,7 @@
    ]
   },
   "119": {
-   "takeaway": "Cinco evidências fecham o projeto; **declare** o que não executou.",
+   "takeaway": "Cinco evidências fecham o projeto; **declare** o que nêo executou.",
    "shots": [
     {
      "type": "lanes",
@@ -800,12 +800,12 @@
      "lanes": [
       {
        "title": "Todo dia",
-       "sub": "verificação",
+       "sub": "verificaçêo",
        "icon": "calendar"
       },
       {
        "title": "Todo mês",
-       "sub": "teste de restauração",
+       "sub": "teste de restauraçêo",
        "icon": "refresh"
       }
      ],
@@ -869,9 +869,9 @@
        "at": "log sem token"
       },
       {
-       "text": "**Restauração** conferida",
+       "text": "**Restauraçêo** conferida",
        "icon": "download",
-       "at": "restauração conferida"
+       "at": "restauraçêo conferida"
       }
      ]
     },
@@ -879,7 +879,7 @@
      "type": "keyword",
      "at": "Declare",
      "text": "**DECLARE**",
-     "sub": "qualquer etapa não executada"
+     "sub": "qualquer etapa nêo executada"
     }
    ]
   }

@@ -42,7 +42,7 @@ def oswork():
  def add(title,chapter,speech,labels,source,svg=None):
   speech=re.sub(r'\s+',' ',speech).strip()
   scenes.append(dict(title=title,chapter=chapter,speech=speech,labels=labels,source=source,svg=svg,kind='diagram' if svg else 'steps',takeaway=title if any('\n' in x for x in labels) else (labels[-1] if labels else title)))
- add('Organize seu sistema de trabalho','OSWORK · CURSO COMPLETO','Bem-vindo ao OSWork completo. Eu sou Nei Maldaner. Vamos percorrer os oito módulos, com os quarenta e oito tópicos, exemplos e exercícios. O objetivo é organizar um sistema de trabalho com inteligência artificial, do primeiro pedido até a operação contínua. Pause quando chegar aos exercícios e faça os testes na sua pasta de treino. Este vídeo acompanha a edição do curso de setembro de dois mil e vinte e seis; nomes, acessos e preços podem mudar.', ['Modelo e interface','Arquivos e instruções','Versionamento e operação'],'index.html')
+ add('Organize seu sistema de trabalho','OSWORK · CURSO COMPLETO','Bem-vindo ao OSWork completo. Eu sou Nei Maldaner. Vamos percorrer os oito módulos, com os quarenta e oito tópicos, exemplos e exercícios. O objetivo é organizar um sistema de trabalho com inteligência artificial, do primeiro pedido até a operaçêo contínua. Pause quando chegar aos exercícios e faça os testes na sua pasta de treino. Este vídeo acompanha a ediçêo do curso de setembro de dois mil e vinte e seis; nomes, acessos e preços podem mudar.', ['Modelo e interface','Arquivos e instruções','Versionamento e operaçêo'],'index.html')
  for mi,m in enumerate(data['MODULES']):
   source=f'curso/trilha{mi//2+1}/modulo-{mi//2+1}-{mi%2+1}.html';chapter=f"MÓDULO {mi+1:02d} · {m['title']}"
   soup=BeautifulSoup((REPO/source).read_text(),'html.parser');figs=iter(soup.select('figure.module-figure svg'))
@@ -53,14 +53,14 @@ def oswork():
     el=next(figs);svg=str(el).replace('viewbox=','viewBox=')
    labels=[x.strip().rstrip('.') for x in t['keys'].split(';')]
    # Semantic labels stay separate from full narration, avoiding walls of text.
-   if len(labels)==1:labels=[t['title'],'Por que importa','Aplicação no trabalho']
+   if len(labels)==1:labels=[t['title'],'Por que importa','Aplicaçêo no trabalho']
    add(t['title'],chapter,f"{t['title']}. {t['what']} Por que isso importa? {t['why']} Pontos para lembrar: {t['keys']}",labels,source,svg)
-   add('Na prática: '+t['title'],chapter,f"Vamos a um exemplo. {t['example']} Agora é sua vez. {t['action']}",['Exemplo\n'+excerpt(t['example']), 'Sua ação\n'+excerpt(t['action'])],source)
+   add('Na prática: '+t['title'],chapter,f"Vamos a um exemplo. {t['example']} Agora é sua vez. {t['action']}",['Exemplo\n'+excerpt(t['example']), 'Sua açêo\n'+excerpt(t['action'])],source)
    coverage.append({'module':mi+1,'topic':ti,'title':t['title'],'scenes':[len(scenes)-1,len(scenes)],'fields':['what','why','keys','example','action']})
   add(m['lab'],chapter,'Vamos ao laboratório. '+m['lab']+'. '+' '.join(f"Passo {i+1}. {x}" for i,x in enumerate(m['steps'])),['Prepare a entrada','Execute na pasta de treino','Compare com os critérios'],source)
   scenes[-1]['code']=snippets[mi][1]
-  add('Confira o que aprendeu',chapter,f"Antes de avançar, pense nesta pergunta. {m['check']} A resposta é: {m['answer']} Se você consegue explicar isso com suas palavras e mostrar o resultado do exercício, pode seguir para a próxima etapa.",['Pergunta de revisão','Evidência do exercício','Explique com suas palavras'],source)
- add('Seu sistema, funcionando','OSWORK · PRÓXIMOS PASSOS','Concluímos os oito módulos. Você percorreu modelos, interfaces, terminal, organização de arquivos, instruções, habilidades, memória, Git, GitHub, Telegram e operação em servidor. O próximo passo é escolher uma tarefa pequena, definir entrada e saída, executar, conferir e registrar o que aprendeu. Volte aos módulos e aos materiais sempre que precisar. O sistema melhora quando você registra as decisões e corrige o ponto certo.', ['Uma tarefa pequena','Uma saída verificável','Um registro para retomar'],'index.html')
+  add('Confira o que aprendeu',chapter,f"Antes de avançar, pense nesta pergunta. {m['check']} A resposta é: {m['answer']} Se você consegue explicar isso com suas palavras e mostrar o resultado do exercício, pode seguir para a próxima etapa.",['Pergunta de revisêo','Evidência do exercício','Explique com suas palavras'],source)
+ add('Seu sistema, funcionando','OSWORK · PRÓXIMOS PASSOS','Concluímos os oito módulos. Você percorreu modelos, interfaces, terminal, organizaçêo de arquivos, instruções, habilidades, memória, Git, GitHub, Telegram e operaçêo em servidor. O próximo passo é escolher uma tarefa pequena, definir entrada e saída, executar, conferir e registrar o que aprendeu. Volte aos módulos e aos materiais sempre que precisar. O sistema melhora quando você registra as decisões e corrige o ponto certo.', ['Uma tarefa pequena','Uma saída verificável','Um registro para retomar'],'index.html')
  assert len(coverage)==48
  return scenes,coverage
 
@@ -82,6 +82,6 @@ def prepare():
   assert ' '.join((ROOT/f'blocos/{lang}-b{b["part"]:02d}.txt').read_text() for b in jobs if b['language']==lang)==' '.join(s['speech'] for s in scenes)
  for f in (PROJECT/'assets').iterdir():shutil.copy2(f,ROOT/('assets/'+f.name if f.suffix not in ['.json'] else f.name))
  manifest.write_text(json.dumps(jobs,ensure_ascii=False,indent=2))
- (ROOT/'BRIEF.md').write_text('---\nworkflow: general-video\nflow: automation\nstoryboard: no\n---\n# OSWork completo\nReutilizar estilo aprovado Astra e OSWork Quick. Avatar Nei, voz ARCKHÉTIME, HeyGen Avatar III via assinatura, 1080p, legendas reais. Narração sem música para clareza. Fontes e cobertura em docs/. Publicar após verificação e avisar bot v3.\n')
+ (ROOT/'BRIEF.md').write_text('---\nworkflow: general-video\nflow: automation\nstoryboard: no\n---\n# OSWork completo\nReutilizar estilo aprovado Astra e OSWork Quick. Avatar Nei, voz ARCKHÉTIME, HeyGen Avatar III via assinatura, 1080p, legendas reais. Narraçêo sem música para clareza. Fontes e cobertura em docs/. Publicar após verificaçêo e avisar bot v3.\n')
  print(json.dumps({'blocks':len(jobs),'scenes':len(scenes),'topics':len(coverage),'chars':sum(b['chars'] for b in jobs)}))
 if __name__=='__main__':prepare()

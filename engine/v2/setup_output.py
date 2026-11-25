@@ -1,7 +1,7 @@
-"""Prepara o diretório de saída v2 a partir de uma produção v1 concluída (sem nova geração no HeyGen).
+"""Prepara o diretório de saída v2 a partir de uma produçêo v1 concluída (sem nova geraçêo no HeyGen).
 
 Copia manifesto, roteiro, transcrições e tempos de cena; liga (symlink) os vídeos do avatar.
-Nunca sobrescreve o que já existe no destino. Não toca no diretório v1.
+Nunca sobrescreve o que já existe no destino. Nêo toca no diretório v1.
 """
 from pathlib import Path
 import json, os, shutil, sys
@@ -19,7 +19,7 @@ def copy(src, dst):
 
 def main():
     for lang in CFG['languages']:
-        assert (V1 / f'verification/assembled-{lang}.json').exists(), f'produção v1 ({lang}) não está montada'
+        assert (V1 / f'verification/assembled-{lang}.json').exists(), f'produçêo v1 ({lang}) nêo está montada'
     for d in ['assets', 'blocos', 'docs', 'verification', 'final', 'align', 'visual-v2', 'logs']:
         (ROOT / d).mkdir(parents=True, exist_ok=True)
     copy(V1 / 'blocos/manifest.json', ROOT / 'blocos/manifest.json')

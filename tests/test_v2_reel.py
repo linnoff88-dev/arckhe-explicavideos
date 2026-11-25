@@ -1,4 +1,4 @@
-"""Testes do modo reel (2.4.3): perfil, abertura em "start", legenda curta, SRT sem sobreposição, mídia local."""
+"""Testes do modo reel (2.4.3): perfil, abertura em "start", legenda curta, SRT sem sobreposiçêo, mídia local."""
 import json, sys, tempfile, unittest
 from pathlib import Path
 
@@ -17,7 +17,7 @@ class Reel(unittest.TestCase):
         r = B.reel_of({'reel_profile': 'divulgacao'})
         self.assertEqual(r['captions']['max_words'], 3)
         self.assertEqual(r['duration']['max'], 59)
-        self.assertIsNone(B.reel_of({'profile': '/perfil/heygen'}))   # "profile" do HeyGen não liga o reel
+        self.assertIsNone(B.reel_of({'profile': '/perfil/heygen'}))   # "profile" do HeyGen nêo liga o reel
 
     def test_unknown_profile_is_error(self):
         with self.assertRaises(B.BuildError):
@@ -54,7 +54,7 @@ class Reel(unittest.TestCase):
             rel = B.copy_media(str(img), d / 'bloco', 1, 0)
             self.assertTrue(rel.startswith('assets/media/') and rel.endswith('-print.png'))
             self.assertTrue((d / 'bloco' / rel).exists())
-            # mesmo nome em outra pasta não sobrescreve (nome leva hash do conteúdo)
+            # mesmo nome em outra pasta nêo sobrescreve (nome leva hash do conteúdo)
             (d / 'b').mkdir(); img2 = d / 'b/print.png'; img2.write_bytes(b'\x89PNG outro')
             self.assertNotEqual(B.copy_media(str(img2), d / 'bloco', 1, 1), rel)
             mp4 = d / 'clip.mp4'; mp4.write_bytes(b'x')
@@ -64,7 +64,7 @@ class Reel(unittest.TestCase):
                 B.copy_media(str(d / 'nao-existe.png'), d / 'bloco', 1, 0)
 
     def test_start_marker_only_for_hook(self):
-        # "start" em shot que não é hook continua deixa comum (procura a palavra na fala) — fala sem "start" → erro
+        # "start" em shot que nêo é hook continua deixa comum (procura a palavra na fala) — fala sem "start" → erro
         spec = {'shots': [{'type': 'keyword', 'at': 'start', 'text': 'x'}]}
         with self.assertRaises(B.BuildError):
             B.resolve_scene(self.t, 0, 0.0, spec, [], 1, True)
