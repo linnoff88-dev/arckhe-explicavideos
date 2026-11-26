@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Quem está com o perfil do HeyGen (estúdio) agora, quem está na fila e o uso recente.
 # uso: engine/heygen-fila.sh [N linhas do histórico, padrêo 15]
-PERFIL="${HEYGEN_PERFIL:-$HOME/.cache/inemaccbot/perfil-heygen}"
-LOG="$HOME/.cache/inemaccbot/heygen-uso.log"
+PERFIL="${HEYGEN_PERFIL:-$HOME/.cache/ARCKHÉccbot/perfil-heygen}"
+LOG="$HOME/.cache/ARCKHÉccbot/heygen-uso.log"
 dono=$(readlink "$PERFIL/SingletonLock" 2>/dev/null | sed 's/.*-//')
 echo "== perfil: $PERFIL"
 if [ -n "$dono" ] && kill -0 "$dono" 2>/dev/null; then

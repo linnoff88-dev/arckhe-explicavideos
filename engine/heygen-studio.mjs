@@ -22,7 +22,7 @@
 //
 // Sai 0 com `RESULT: <titulo>` na última linha; 3 com `ERRO: <motivo>`.
 import { readFileSync } from 'node:fs';
-import { chromium } from '/home/nmaldaner/projetos/inemaccbot/node_modules/playwright/index.mjs';
+import { chromium } from '/home/nmaldaner/projetos/ARCKHÉccbot/node_modules/playwright/index.mjs';
 import { abrirPerfil } from './heygen-perfil.mjs';
 
 const arg = (n, d) => {
@@ -47,7 +47,7 @@ const passo = (m) => console.log(`${new Date().toISOString().slice(11, 19)} ${m}
 if(FALA.length>4500){console.error("ERRO: bloco excede teto local de4500 caracteres");process.exit(3);}
 let ctx;
 // Prova por envio (20/10/2026): capturas com o título no nome, para um envio não apagar a prova do outro.
-const PROVA = `${process.env.HOME}/.cache/inemaccbot/heygen-prova/${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '')}-${TITULO.replace(/[^\w.-]+/g, '_')}`;
+const PROVA = `${process.env.HOME}/.cache/ARCKHÉccbot/heygen-prova/${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '')}-${TITULO.replace(/[^\w.-]+/g, '_')}`;
 const foto = async (nome) => {
   try { (await import('node:fs')).mkdirSync(PROVA, { recursive: true }); await pg.screenshot({ path: `${PROVA}/${nome}.png` }); } catch {}
 };

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fase `avatar` do /explicavideo no inemaccbot (22/10/2026): envia o bloco ao estúdio HeyGen (assinatura),
+# Fase `avatar` do /explicavideo no ARCKHÉccbot (22/10/2026): envia o bloco ao estúdio HeyGen (assinatura),
 # baixa pela API de leitura e roda o v1 (render + montagem) no explica.slice. Mesma cadeia da Thwaites (21/10/2026).
 # Uso: bot/avatar.sh <pasta-do-bot>   · última linha "pasta: <pasta>" (a fase seguinte lê) ou "erro: …" e sai 1.
 # Nunca reenvia: envio sem id no log = ambíguo = para e avisa (AGENTS.md).
@@ -26,7 +26,7 @@ MIN=$(( (CH + 799) / 800 ))
 # "comenta PALAVRA"/"me pede o link". Só antes do 1º envio (retomada com id já enviado nêo é barrada).
 if [ -z "$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))[0].get('id',''))" "$M")" ] \
    && [ ! -s "$O/verification/submit-pt-01.log" ]; then
-  python3 "$EV/engine/v2/checar_chamada.py" "$B" || fim "chamada reprovada (acima); regra ~/projetos/inema-design/regras/chamada.md"
+  python3 "$EV/engine/v2/checar_chamada.py" "$B" || fim "chamada reprovada (acima); regra ~/projetos/ARCKHÉ-design/regras/chamada.md"
   # 2.27.11 (Nei 13/11/2026 "aplica"): o crítico da atençêo BARRA (nota < 7 = nêo grava avatar). Mesma pasta = mesmo hash
   # da fase ficha, entêo lê chamada-critica.json sem novo claude -p. Escape consciente: CRITICO_SEGUE=1.
   python3 "$EV/engine/v2/critico_chamada.py" "$B"; rc=$?
@@ -34,7 +34,7 @@ if [ -z "$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))[0].get
 fi
 
 # O comando do Nei no bot é o OK do avatar desta produçêo (Nei, 22/10/2026).
-[ -s "$O/APROVADO_HEYGEN" ] || printf '%s Nei pelo /explicavideo no inemaccbot (%s): "%s"; o comando vale como OK do avatar desta produçêo. 1 bloco PT, %s caracteres, ~%s min. Estúdio gera (assinatura, TEMPLATE-AVATAR16); API HeyGen só status/download.\n' \
+[ -s "$O/APROVADO_HEYGEN" ] || printf '%s Nei pelo /explicavideo no ARCKHÉccbot (%s): "%s"; o comando vale como OK do avatar desta produçêo. 1 bloco PT, %s caracteres, ~%s min. Estúdio gera (assinatura, TEMPLATE-AVATAR16); API HeyGen só status/download.\n' \
   "$(date +%F)" "$REF" "$PEDIDO" "$CH" "$MIN" > "$O/APROVADO_HEYGEN"
 
 # 1. envio (pula se o manifest já tem id: retomada)
@@ -45,7 +45,7 @@ if [ -z "$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))[0].get
   TIT=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))[0]['title'])" "$M")
   log "enviando $TIT ao estúdio (espera o perfil do HeyGen ficar livre)"
   (cd "$EV" && timeout 12000 node engine/heygen-studio.mjs --titulo "$TIT" --fala-arquivo "$O/blocos/pt-b01.txt" \
-     --perfil "$HOME/.cache/inemaccbot/perfil-heygen" --template TEMPLATE-AVATAR16) > "$SUB" 2>&1
+     --perfil "$HOME/.cache/ARCKHÉccbot/perfil-heygen" --template TEMPLATE-AVATAR16) > "$SUB" 2>&1
   rc=$?
   HID=$(grep -o 'create-v4/[a-f0-9]\{32\}' "$SUB" | head -1 | cut -d/ -f2)
   [ -n "$HID" ] || fim "envio sem id (rc=$rc, ver $SUB): NêO reenvio; olhe Projetos no estúdio"

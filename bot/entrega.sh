@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Fase `entrega` do /explicavideo no inemaccbot (22/10/2026): render v2 de cada formato pedido → som → QA → publica
-# no(s) canal(is) do pedido (yt-pubx) → link no inemaytbot → arquivo no bot v3 → BOT-FIM.md.
+# Fase `entrega` do /explicavideo no ARCKHÉccbot (22/10/2026): render v2 de cada formato pedido → som → QA → publica
+# no(s) canal(is) do pedido (yt-pubx) → link no ARCKHÉytbot → arquivo no bot v3 → BOT-FIM.md.
 # Mesma cadeia e publicaçêo da Thwaites (cadeia.sh + publica.sh, 21/10/2026).
 # Uso: bot/entrega.sh <pasta-do-bot>   · última linha "fim: <BOT-FIM.md>" ou "erro: …" e sai 1.
 set -uo pipefail
@@ -13,11 +13,11 @@ BOTV3=${BOTV3:-$HOME/projetos/refazvideo/ferramentas/enviar_bot_v3.mjs}
 log(){ echo "$(date +%H:%M:%S) $*"; }
 fim(){ echo "erro: $*"; exit 1; }
 campo(){ python3 -c "import json,sys;v=json.load(open(sys.argv[1])).get(sys.argv[2],'');print(' '.join(v) if isinstance(v,list) else v)" "$B/pedido.json" "$1"; }
-ytbot(){ [ -n "${SEM_ENVIO:-}" ] && { echo "[ensaio] inemaytbot: $1"; return 0; }; python3 - "$1" <<'EOF'
+ytbot(){ [ -n "${SEM_ENVIO:-}" ] && { echo "[ensaio] ARCKHÉytbot: $1"; return 0; }; python3 - "$1" <<'EOF'
 import json, sys, urllib.request, urllib.parse
 from pathlib import Path
 tok = next(l.split("=", 1)[1].strip().strip('"') for l in (Path.home() / "projetos/yt-pub-livesx-master/config/.env").read_text().splitlines() if l.startswith("TELEGRAM_NOTIFY_BOT_TOKEN="))
-chat = (Path.home() / ".config/aventurasinemavideo/telegram_chat").read_text().strip()
+chat = (Path.home() / ".config/aventurasARCKHÉvideo/telegram_chat").read_text().strip()
 d = urllib.parse.urlencode({"chat_id": chat, "text": sys.argv[1], "disable_web_page_preview": "true"}).encode()
 r = json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage", d, timeout=60))
 assert r.get("ok"), r
@@ -105,7 +105,7 @@ done
   if [ ${#FALHAS[@]} -gt 0 ]; then echo "Falhou em parte: explicavideo $TIT"; else echo "Terminei: explicavideo $TIT"; fi
   echo; printf '%s\n' "${LINHAS[@]}" "${FALHAS[@]}"
   echo; echo "Arquivos: $E"
-  echo "Links também no inemaytbot."
+  echo "Links também no ARCKHÉytbot."
 } > "$B/BOT-FIM.md"
 cp "$B/BOT-FIM.md" "$OUT/"
 echo "pasta: $B"
