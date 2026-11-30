@@ -12,7 +12,7 @@
   const plain = (s) => String(s == null ? '' : s).replace(/\*\*|\+\+|~~/g, '');
   const MW = 0.602;                       // largura do caractere da fonte Mono (DejaVu Sans Mono)
   const X0 = 90, AW = 1330, Y0 = 175, AH = 740;   // área útil (o avatar fica à direita)
-  const TONES = ['#FACC15', '#7dd3fc', '#f0abfc', '#86efac', '#fdba74', '#c4b5fd', '#fca5a5', '#e5e7eb'];
+  const TONES = ['#6C67BD', '#7dd3fc', '#f0abfc', '#86efac', '#fdba74', '#c4b5fd', '#fca5a5', '#e5e7eb'];
   const norm = (s) => plain(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]/g, '');
 
   // -------------------------------------------------------------------------------------------------
@@ -92,7 +92,7 @@
     if (te != null && row[win]) {
       const w = row[win];
       row.forEach((r, i) => { if (i !== win) c.tl.to([r.lb, r.tr, r.pc], { opacity: 0.3, duration: 0.3 }, te); });
-      c.tl.to(w.lb, { color: '#FACC15', duration: 0.25 }, te);
+      c.tl.to(w.lb, { color: '#6C67BD', duration: 0.25 }, te);
       // o pedaço escolhido viaja da barra até o fim do texto
       const word = ' ' + plain(w.o.texto), ex = cx0 + ctx.length * MW * CF, ey = cyc + 4;
       const fly = h(box, 'div', 'pb-fly', `left:${ex}px;top:${ey}px;font-size:${CF}px`, esc(word));
@@ -158,7 +158,7 @@
           const d = Math.abs(g.cx - f.cx), hgt = Math.min(330, 70 + d * 0.42);
           const path = document.createElementNS(NS, 'path');
           path.setAttribute('d', `M${f.cx} ${f.top} C${f.cx} ${f.top - hgt} ${g.cx} ${g.top - hgt} ${g.cx} ${g.top}`);
-          path.setAttribute('fill', 'none'); path.setAttribute('stroke', '#FACC15'); path.setAttribute('stroke-linecap', 'round');
+          path.setAttribute('fill', 'none'); path.setAttribute('stroke', '#6C67BD'); path.setAttribute('stroke-linecap', 'round');
           path.setAttribute('stroke-width', (2 + 12 * p).toFixed(1)); path.setAttribute('opacity', (0.25 + 0.75 * p).toFixed(2));
           svg.appendChild(path);
           const L = path.getTotalLength ? path.getTotalLength() : 600;
@@ -166,7 +166,7 @@
           c.tl.fromTo(path, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out' }, ta + 0.25 + j * 0.12);
           curArcs.push(path);
           // a palavra olhada acende na medida do peso
-          c.tl.to(g.el, { color: p > 0.6 ? '#FACC15' : '#e5e7eb', duration: 0.3 }, ta + 0.5 + j * 0.12);
+          c.tl.to(g.el, { color: p > 0.6 ? '#6C67BD' : '#e5e7eb', duration: 0.3 }, ta + 0.5 + j * 0.12);
           c.tl.to(g.el, { color: '#e5e7eb', duration: 0.25 }, def((s.passos[k + 1] || {}).at, c.T1 + 1));
         });
       }
