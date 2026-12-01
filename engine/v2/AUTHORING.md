@@ -219,7 +219,7 @@ de enviar ao HeyGen. `statement` e `keyword` ficam ~25–30% maiores no reel (o 
 {"scenes": {"1": {"shots": [
   {"type": "hook", "at": "@start", "kicker": "AGI-ready", "text": "A IA parou de **esperar ordens**", "src": "agi-ready.png"},
   {"type": "media", "at": "Você diz o destino", "src": "agi-ready.png", "focus": [0.5, 0.3], "zoom": [1, 1.15],
-   "highlights": [{"x": 0.08, "y": 0.35, "w": 0.6, "h": 0.12, "at": "responsabilidade"}], "label": "**eventos.ARCKHÉ.pro**/agi-ready"}
+   "highlights": [{"x": 0.08, "y": 0.35, "w": 0.6, "h": 0.12, "at": "responsabilidade"}], "label": "**eventos.ARCKHÉ AI**/agi-ready"}
 ]}}}
 ```
 
