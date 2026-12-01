@@ -4,7 +4,7 @@
 
 Proceso reproducible para videos explicativos con avatar y voz de Nei, ilustraciones, capítulos y subtítulos. Derivado de las producciones completadas de Astra Básico y OSWork Quick.
 
-[Guía de uso](https://linnoff88-dev.github.io/ · [Fuente OSWork](https://linnoff88-dev.github.io/
+[Guía de uso](https://linnoff88-dev.github.io/arckhe-explicavideos/ · [Fuente OSWork](https://linnoff88-dev.github.io/arckhe-explicavideos/
 
 ## Flujo real
 
@@ -48,7 +48,7 @@ journalctl --user -u explica-oswork-completo-submit -n 20 --no-pager
 
 > 2.10.9: el perfil viral gana la pieza `colunas` (serie temporal con destacados), el sello lateral (`x`) para no tapar gráficos y la base de mapa `brasil-uf` (27 estados de Brasil).
 
-> 2.9.9: **formatos** — 16:9 viral (`"profile_visual": "viral"`), 16:9 clase (predeterminado del v2), 9:16 simple (`"aspect": "9:16"`) y 9:16 reel (`"reel_profile"`), con cuadros de ejemplo y cuándo usar cada uno: [guía, sección Formatos](https://linnoff88-dev.github.io/
+> 2.9.9: **formatos** — 16:9 viral (`"profile_visual": "viral"`), 16:9 clase (predeterminado del v2), 9:16 simple (`"aspect": "9:16"`) y 9:16 reel (`"reel_profile"`), con cuadros de ejemplo y cuándo usar cada uno: [guía, sección Formatos](https://linnoff88-dev.github.io/arckhe-explicavideos/
 
 
 > 2.2.3: Whisper local — los fragmentos omitidos (huecos > 3 s entre palabras) se vuelven a transcribir por separado, con hasta 3 inicios; la comprobación de alineación (v1 y v2) considera acertado el número hablado en dígitos ("83%") frente al guion escrito con todas las letras. LOOP-R PT: 10 bloques reprobados entre 0,79 y 0,88 pasaron a 0,97–0,99.
@@ -120,4 +120,4 @@ python3 -m compileall -q engine
 
 ## Entrega OSWork
 
-[Ver el video completo](https://linnoff88-dev.github.io/ Recibo de publicación en docs/video-publication.json.
+[Ver el video completo](https://linnoff88-dev.github.io/arckhe-explicavideos/ Recibo de publicación en docs/video-publication.json.

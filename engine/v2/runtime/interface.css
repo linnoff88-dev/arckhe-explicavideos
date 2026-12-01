@@ -3,7 +3,7 @@
    cartões cinza-grafite, sem estrelas nem grade. Fonte do texto "de máquina": Mono (DejaVu Sans Mono). */
 
 /* ---------- tema */
-.iface{--amber:#6C67BD;--bg:#0c0c10;--panel:rgba(24,24,30,.94);--line:rgba(255,255,255,.12);--dim:#8b8b96}
+.iface{--amber:#6C67BD;--bg:#0a0a14;--panel:rgba(24,24,30,.94);--line:rgba(255,255,255,.12);--dim:#8b8b96}
 .iface #stars,.iface #bg-grid-wrap{display:none}
 .iface #bg .bg-grad{background:radial-gradient(1500px 900px at 38% 40%,#18181d 0%,#0e0e12 58%,#09090b 100%)}
 .iface #bg .vignette{background:radial-gradient(ellipse at 45% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}

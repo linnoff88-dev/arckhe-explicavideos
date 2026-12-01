@@ -4,7 +4,7 @@
 
 Reproducible process for explainer videos with Nei’s avatar and voice, illustrations, chapters, and captions. Derived from the completed Astra Básico and OSWork Quick productions.
 
-[User Guide](https://linnoff88-dev.github.io/ · [OSWork Source](https://linnoff88-dev.github.io/
+[User Guide](https://linnoff88-dev.github.io/arckhe-explicavideos/ · [OSWork Source](https://linnoff88-dev.github.io/arckhe-explicavideos/
 
 ## Actual Workflow
 
@@ -48,7 +48,7 @@ journalctl --user -u explica-oswork-completo-submit -n 20 --no-pager
 
 > 2.10.9: the viral profile gains the `colunas` piece (time series with highlights), the side stamp (`x`) so charts stay uncovered, and the `brasil-uf` map base (27 Brazilian states).
 
-> 2.9.9: **formats** — 16:9 viral (`"profile_visual": "viral"`), 16:9 lesson (v2 default), simple 9:16 (`"aspect": "9:16"`) and 9:16 reel (`"reel_profile"`), with sample frames and when to use each: [guide, Formats section](https://linnoff88-dev.github.io/
+> 2.9.9: **formats** — 16:9 viral (`"profile_visual": "viral"`), 16:9 lesson (v2 default), simple 9:16 (`"aspect": "9:16"`) and 9:16 reel (`"reel_profile"`), with sample frames and when to use each: [guide, Formats section](https://linnoff88-dev.github.io/arckhe-explicavideos/
 
 
 > 2.2.3: Local Whisper — skipped segments (gaps > 3 s between words) are retranscribed automatically, with up to 3 attempts; the alignment check (v1 and v2) counts a spoken number in digits ("83%") as a match against the spelled-out script. LOOP-R PT: 10 failed blocks scoring between 0,79 and 0,88 passed with scores of 0,97–0,99.
@@ -120,4 +120,4 @@ python3 -m compileall -q engine
 
 ## OSWork Delivery
 
-[Watch the complete video](https://linnoff88-dev.github.io/ Publication receipt in docs/video-publication.json.
+[Watch the complete video](https://linnoff88-dev.github.io/arckhe-explicavideos/ Publication receipt in docs/video-publication.json.

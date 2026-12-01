@@ -150,7 +150,7 @@
       const f = ps.foco != null ? find(ps.foco) : null;
       if (lastFocus && lastFocus !== f) c.tl.to(lastFocus.el, { color: '#e5e7eb', backgroundColor: 'rgba(250,204,21,0)', duration: 0.25 }, ta);
       if (f) {
-        c.tl.to(f.el, { color: '#0c0c10', backgroundColor: 'rgba(250,204,21,1)', duration: 0.3 }, ta);
+        c.tl.to(f.el, { color: '#0a0a14', backgroundColor: 'rgba(250,204,21,1)', duration: 0.3 }, ta);
         lastFocus = f;
         (ps.arcos || []).forEach((a, j) => {
           const g = find(a.para); if (!g || g === f) return;
