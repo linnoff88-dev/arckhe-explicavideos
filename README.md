@@ -1,4 +1,4 @@
-[![arckhe-explicavideos — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-explicavideos/)
+[![arckhe-explicavideos — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-explicavideos/guia/index.html)
 
 # Explicavideos
 
@@ -6,7 +6,7 @@
 
 Processo reproduzível para vídeos explicativos com avatar e voz do Nei, ilustrações, capítulos e legendas. Derivado das produções concluídas do Astra Básico e OSWork Quick.
 
-[Guia de uso](https://linnoff88-dev.github.io/arckhe-explicavideos/guia/) · [Fonte OSWork](https://linnoff88-dev.github.io/arckhe-explicavideos/oswork/)
+[Guia de uso](https://linnoff88-dev.github.io/arckhe-explicavideos/guia/index.html) · [Fonte OSWork](https://linnoff88-dev.github.io/arckhe-explicavideos/oswork/)
 
 ## Fluxo real
 
