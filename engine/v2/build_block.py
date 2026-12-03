@@ -89,7 +89,7 @@ class BuildError(Exception):
 # "pro" vira "para o", "ARCKHÉ ponto club" vira "ARCKHÉ AI". Antes de casar, o lado falado é reescrito na forma
 # do roteiro (dividindo o tempo da palavra entre as partes) — assim essas palavras nêo ficam "interpoladas".
 ALIASES = [(('inteligencia', 'artificial'), ('IA',)), (('para', 'o'), ('pro',)), (('para', 'a'), ('pra',)),
-           (('ARCKHÉclub',), ('ARCKHÉ', 'ponto', 'club')), (('ARCKHÉ', 'club'), ('ARCKHÉ', 'ponto', 'club'))]
+           (('ARCKHÉ AI',), ('ARCKHÉ', 'ponto', 'club')), (('ARCKHÉ', 'club'), ('ARCKHÉ', 'ponto', 'club'))]
 
 
 def expand_aliases(words):
