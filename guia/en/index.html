@@ -1,248 +1,184 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!-- TEMPLATE projetos-landing-guia. Troque campos preenchidos e o conteudo. NAO reescreva o CSS. --><html lang="en"><head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Explicavideos — From content to explainer video</title><meta content="Reusable video production process with Nei: complete script, illustrations, captions, verification, and publishing." name="description"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"/><style>
+:root{
+--bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+--txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; 
+color-scheme:dark;
+}
+body.light{
+--bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+--txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; 
+color-scheme:light;
+}
+body.light .hero .glow{opacity:.5}
+body.light pre{background:#0e0e14;color:#d6d6e0}
+body.light pre .c{color:#8a8a98}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
+a{color:var(--amb);text-decoration:none}
+code,pre{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.mut{color:var(--mut)} .amb{color:var(--amb)}
+.chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
+nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
+nav .brand .emoji{font-size:1.25rem}
+nav .sep{color:var(--mut);opacity:.45}
+nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+nav .ARCKHÉ:hover{filter:brightness(1.15)}
 
-<!-- TEMPLATE projetos-landing-guia. Troque campos preenchidos e o conteudo. NAO reescreva o CSS. -->
-<html lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Explicavideos — From content to explainer video</title>
-<meta content="Reusable video production process with Nei: complete script, illustrations, captions, verification, and publishing." name="description"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
-<style>
-  :root{
-    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
-    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
-    color-scheme:dark;
-  }
-  body.light{
-    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
-    color-scheme:light;
-  }
-  body.light .hero .glow{opacity:.5}
-  body.light pre{background:#0e0e14;color:#d6d6e0}
-  body.light pre .c{color:#8a8a98}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
-  a{color:var(--amb);text-decoration:none}
-  code,pre{font-family:"JetBrains Mono",monospace}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-  .mut{color:var(--mut)} .amb{color:var(--amb)}
-  .chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
-  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
-  nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
-  nav .brand .emoji{font-size:1.25rem}
-  nav .sep{color:var(--mut);opacity:.45}
-  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .ARCKHÉ:hover{filter:brightness(1.15)}
-  nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .pro:hover{filter:brightness(1.15)}
-  nav .clubpro{display:inline-flex;align-items:center;gap:6px}
-  nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}
-  nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
-  .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
-  .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
-  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-  @media(max-width:760px){nav .links a.sec{display:none}}
-  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-  .hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(226,162,59,.22),transparent 70%);pointer-events:none}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}
-  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}
-  .hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}
-  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
-  .hero figure img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
-  @media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}
-  section{padding:62px 0;border-bottom:1px solid var(--line)}
-  section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
-  section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}
-  .grid{display:grid;gap:16px}
-  .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
-  @media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
-  @media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .card h3{font-size:1.05rem;margin-bottom:.4em}
-  .card p{color:var(--mut);font-size:.92rem;margin:0}
-  .num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(226,162,59,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}
-  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-  .flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}
-  .flow .arr{color:var(--amb);border:none;background:none;padding:0 .1em}
-  pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
-  pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
-  .step{display:grid;grid-template-columns:46px 1fr;gap:16px;margin-bottom:26px}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
-  .step h3{font-size:1.12rem;margin-bottom:.3em}
-  .step p{color:var(--mut);margin:.2em 0 .7em}
-  .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:680px){.ex{grid-template-columns:1fr}}
-  .ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-  .ex figure img{width:100%;display:block}
-  .ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
-  .phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-  .phase:last-child{border:none}
-  .phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
-  .phase .d strong{display:block;margin-bottom:.2em}
-  .phase .d span{color:var(--mut);font-size:.92rem}
-  footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
-  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
+
+nav .brandlinks{display:inline-flex;align-items:center;gap:6px}
+nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}
+nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
+.tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
+.tgl:hover{border-color:var(--amb)}
+.btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+@media(max-width:760px){nav .links a.sec{display:none}}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(108,103,189,.22),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}
+.hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+.hero figure img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}
+section{padding:62px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
+section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:1.05rem;margin-bottom:.4em}
+.card p{color:var(--mut);font-size:.92rem;margin:0}
+.num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(108,103,189,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}
+.flow .arr{color:var(--amb);border:none;background:none;padding:0 .1em}
+pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
+pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
+.step{display:grid;grid-template-columns:46px 1fr;gap:16px;margin-bottom:26px}
+.step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:1.12rem;margin-bottom:.3em}
+.step p{color:var(--mut);margin:.2em 0 .7em}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:680px){.ex{grid-template-columns:1fr}}
+.ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.ex figure img{width:100%;display:block}
+.ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
+.phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.phase:last-child{border:none}
+.phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
+.phase .d strong{display:block;margin-bottom:.2em}
+.phase .d span{color:var(--mut);font-size:.92rem}
+footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
 
 .step>div,.card{min-width:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}@media(max-width:600px){nav .wrap{height:auto;min-height:60px;flex-wrap:wrap;gap:10px;padding-top:10px;padding-bottom:10px}nav .links{gap:10px}.hero h1{overflow-wrap:anywhere}}
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-explicavideos/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-explicavideos/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-explicavideos/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="./" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav><div class="wrap">
-<a class="brand" href="#top"><span class="emoji">▶</span> Explicavideos</a>
-<span class="sep">|</span>
-<span class="clubpro">
-<a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-<span class="sep">-</span>
-<a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">PRO</a>
-</span>
-<div class="links">
-<a class="sec" href="#oque">What it is</a>
-<a class="sec" href="#fluxo">How it works</a>
-<a class="sec" href="#guia">User guide</a>
-<a class="sec" href="#formatos">Formats</a>
-<a class="sec" href="#exemplos">Examples</a>
-<a class="sec" href="#roadmap">Roadmap</a>
-<button aria-label="Toggle theme" class="tgl" id="themeToggle" title="Toggle theme">🌙</button>
-<a class="btn" href="https://github.com/linnoff88-dev/arckhe-explicavideos" rel="noopener" target="_blank">GitHub</a>
-</div>
-</div></nav>
-<header class="hero" id="top">
-<div class="glow"></div>
-<div class="wrap">
-<div>
-<span class="chip">Explainer videos · ARCKHÉ</span>
-<h1>Turn content into <span class="amb">explanation</span></h1>
-<p class="lead">The process used for Astra and OSWork Quick, organized to produce new explainers with an avatar, illustrations, and captions.</p>
-<div class="cta">
-<a class="btn" href="#guia">Start the guide</a>
-<a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-explicavideos" rel="noopener" target="_blank">View on GitHub</a>
-</div>
-</div>
-<figure><img alt="Nei Maldaner, avatar from the HeyGen template used in explainer videos" height="720" src="../assets/nei.jpg" width="1280"/></figure>
-</div>
-</header>
-<section id="oque"><div class="wrap">
-<span class="chip">What it is</span>
-<h2>A production you can resume</h2>
-<p class="sub">Scripting, generation, assembly, and delivery each have their own statuses and files.</p>
-<div class="grid g3">
-<div class="card"><h3>▶ Complete content</h3><p>Each topic points to its source and scenes. OSWork covers all 48 topics, examples, and exercises.</p></div>
-<div class="card"><h3>▶ Nei explains</h3><p>The approved HeyGen template preserves the avatar and voice. Illustrations follow the measured speech timings.</p></div>
-<div class="card"><h3>▶ Verifiable delivery</h3><p>Audio, duration, captions, and playback are checked before the MP4, player, and notice in bot v3.</p></div>
-</div>
-</div></section>
-<section id="fluxo"><div class="wrap">
-<span class="chip">How it works</span>
-<h2>From source to player</h2>
-<p class="sub">Scripts handle repetitive steps. Editorial and visual reviews happen before scaling up.</p>
-<div class="flow">
-<span>Source and script</span><span class="arr">→</span>
-<span>Avatar and illustrations</span><span class="arr">→</span>
-<span>Verification and delivery</span>
-<!-- ...quantas etapas o fluxo tiver... -->
-</div>
-</div></section>
-<section id="pre"><div class="wrap">
-<span class="chip">Prerequisites</span>
-<h2>Production environment</h2>
-<p class="sub">This version uses the ARCKHÉ environment. For another machine, adjust the configuration and adapter paths.</p>
-<div class="grid g3">
-<div class="card"><h3>Tools and access</h3><p>Python, Node, FFmpeg, GitHub CLI, systemd, an authenticated HeyGen profile, and runtime-loaded lookup/transcription credentials.</p><pre><span class="c"># command</span>
+/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F7F4EC;--bg2:#EFEAD9;--card:#FFFFFF;--line:#E2DACB;--txt:#23201A;--mut:#6B6459;--amb:#6C67BD;--amb2:#AA85B1;--sky:#697B93}html[data-theme=sepia]{--bg:#F1E9D8;--bg2:#E9DFC8;--card:#FBF6E9;--line:#D9CBAE;--txt:#332A1C;--mut:#7C6A50;--amb:#6C67BD;--amb2:#AA85B1;--sky:#5A6E82}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito]{--read:54ch}html[data-line-width="70"],html[data-line-width=largo]{--read:66ch}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style><link href="https://linnoff88-dev.github.io/arckhe-explicavideos/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-explicavideos/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-explicavideos/" hreflang="es" rel="alternate"/><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="./" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div><nav><div class="wrap"><a class="brand" href="#top"><span class="emoji">▶</span> Explicavideos</a><span class="sep">|</span><span class="brandlinks"><a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></span><div class="links"><a class="sec" href="#oque">What it is</a><a class="sec" href="#fluxo">How it works</a><a class="sec" href="#guia">User guide</a><a class="sec" href="#formatos">Formats</a><a class="sec" href="#exemplos">Examples</a><a class="sec" href="#roadmap">Roadmap</a><button aria-label="Toggle theme" class="tgl" id="themeToggle" title="Toggle theme">🌙</button><a class="btn" href="https://github.com/linnoff88-dev/arckhe-explicavideos" rel="noopener" target="_blank">GitHub</a></div></div></nav><header class="hero" id="top"><div class="glow"></div><div class="wrap"><div><span class="chip">Explainer videos · ARCKHÉ</span><h1>Turn content into <span class="amb">explanation</span></h1><p class="lead">The process used for Astra and OSWork Quick, organized to produce new explainers with an avatar, illustrations, and captions.</p><div class="cta"><a class="btn" href="#guia">Start the guide</a><a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-explicavideos" rel="noopener" target="_blank">View on GitHub</a></div></div><figure><img alt="Nei Maldaner, avatar from the HeyGen template used in explainer videos" height="720" src="../assets/nei.jpg" width="1280"/></figure></div></header><section id="oque"><div class="wrap"><span class="chip">What it is</span><h2>A production you can resume</h2><p class="sub">Scripting, generation, assembly, and delivery each have their own statuses and files.</p><div class="grid g3"><div class="card"><h3>▶ Complete content</h3><p>Each topic points to its source and scenes. OSWork covers all 48 topics, examples, and exercises.</p></div><div class="card"><h3>▶ Nei explains</h3><p>The approved HeyGen template preserves the avatar and voice. Illustrations follow the measured speech timings.</p></div><div class="card"><h3>▶ Verifiable delivery</h3><p>Audio, duration, captions, and playback are checked before the MP4, player, and notice in bot v3.</p></div></div></div></section><section id="fluxo"><div class="wrap"><span class="chip">How it works</span><h2>From source to player</h2><p class="sub">Scripts handle repetitive steps. Editorial and visual reviews happen before scaling up.</p><div class="flow"><span>Source and script</span><span class="arr">→</span><span>Avatar and illustrations</span><span class="arr">→</span><span>Verification and delivery</span><!-- ...quantas etapas o fluxo tiver... --></div></div></section><section id="pre"><div class="wrap"><span class="chip">Prerequisites</span><h2>Production environment</h2><p class="sub">This version uses the ARCKHÉ environment. For another machine, adjust the configuration and adapter paths.</p><div class="grid g3"><div class="card"><h3>Tools and access</h3><p>Python, Node, FFmpeg, GitHub CLI, systemd, an authenticated HeyGen profile, and runtime-loaded lookup/transcription credentials.</p><pre><span class="c"># command</span>
 python3 --version
 node --version
 ffmpeg -version
-gh auth status</pre></div>
-<!-- repita os cards de pre-requisito conforme necessario -->
-</div>
-</div></section>
-<section id="guia"><div class="wrap">
-<span class="chip">User guide · step by step</span>
-<h2>Produce with one setup</h2>
-<p class="sub">The OSWork example is already prepared. If a run has started, check its status instead of generating another manifest.</p>
-<div class="step"><div class="b">1</div><div>
-<h3>Prepare and track</h3>
-<p>Copy the configuration to a new project and review the source, destination, and language. Each step preserves its results.</p>
-<pre><span class="k">python3 explica.py --config examples/oswork.json status</span>  <span class="c"># shows generation, downloads, render, and publishing</span></pre>
-</div></div>
-<div class="step"><div class="b">2</div><div><h3>Prepare</h3><p>Only before starting generation.</p><pre>python3 explica.py --config examples/oswork.json prepare</pre></div></div><div class="step"><div class="b">3</div><div><h3>Review</h3><p>Audio-free preview to review the diagrams.</p><pre>python3 explica.py preview
+gh auth status</pre></div><!-- repita os cards de pre-requisito conforme necessario --></div></div></section><section id="guia"><div class="wrap"><span class="chip">User guide · step by step</span><h2>Produce with one setup</h2><p class="sub">The OSWork example is already prepared. If a run has started, check its status instead of generating another manifest.</p><div class="step"><div class="b">1</div><div><h3>Prepare and track</h3><p>Copy the configuration to a new project and review the source, destination, and language. Each step preserves its results.</p><pre><span class="k">python3 explica.py --config examples/oswork.json status</span><span class="c"># shows generation, downloads, render, and publishing</span></pre></div></div><div class="step"><div class="b">2</div><div><h3>Prepare</h3><p>Only before starting generation.</p><pre>python3 explica.py --config examples/oswork.json prepare</pre></div></div><div class="step"><div class="b">3</div><div><h3>Review</h3><p>Audio-free preview to review the diagrams.</p><pre>python3 explica.py preview
 python3 engine/check_layouts.py</pre></div></div><div class="step"><div class="b">4</div><div><h3>Run</h3><p>Five persistent services continue running after you close the terminal.</p><pre>python3 explica.py start</pre></div></div><div class="step"><div class="b">5</div><div><h3>Follow along</h3><p>States and logs show what actually happened.</p><pre>python3 explica.py status
-journalctl --user -u explica-oswork-completo-submit -n 20 --no-pager</pre></div></div>
-</div></section>
-<section id="v2"><div class="wrap">
-<span class="chip">V2 format · animated explainer</span>
-<h2>The visuals explain what Nei is saying</h2>
-<p class="sub">In v2, each scene has a visual script with spoken cues: when the narration says "input, model, output," the flow appears; when it says "there is no best model," the podium crumbles and the criteria radar identifies the right model. The avatar and audio are reused, with no new generation in HeyGen.</p>
-<div class="grid g3">
-<div class="card"><img alt="V2 scene: OSWork system with components connected to the core" src="../assets/v2-hub.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>21 animated primitives</h3><p>hub, pipeline, workflow, radar, podium, trails, comparison, chat, terminal, folder tree, profile, lab, quiz, timeline, and more, in <code>engine/v2/runtime</code>.</p></div>
-<div class="card"><img alt="V2 scene: models separated by function across tracks" src="../assets/v2-lanes.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>Spoken cues, never seconds</h3><p>The script uses verbatim speech segments; the build resolves each cue against the actual transcript and flags gaps over 10 s. Captions use the spelling from the script.</p></div>
-<div class="card"><h3>v1 preserved</h3><p>The v1 engine (<code>explica.py</code>, <code>engine/*.py</code>) stays the same and remains available for productions and improvements. The previous version of OSWork is in the release <code>video-v1.0.0</code>.</p></div>
-</div>
-<pre><span class="c"># visual script: &lt;output&gt;/visual-v2/pt-bNN.json (see engine/v2/AUTHORING.md)</span>
+journalctl --user -u explica-oswork-completo-submit -n 20 --no-pager</pre></div></div></div></section><section id="v2"><div class="wrap"><span class="chip">V2 format · animated explainer</span><h2>The visuals explain what Nei is saying</h2><p class="sub">In v2, each scene has a visual script with spoken cues: when the narration says "input, model, output," the flow appears; when it says "there is no best model," the podium crumbles and the criteria radar identifies the right model. The avatar and audio are reused, with no new generation in HeyGen.</p><div class="grid g3"><div class="card"><img alt="V2 scene: OSWork system with components connected to the core" src="../assets/v2-hub.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>21 animated primitives</h3><p>hub, pipeline, workflow, radar, podium, trails, comparison, chat, terminal, folder tree, profile, lab, quiz, timeline, and more, in <code>engine/v2/runtime</code>.</p></div><div class="card"><img alt="V2 scene: models separated by function across tracks" src="../assets/v2-lanes.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>Spoken cues, never seconds</h3><p>The script uses verbatim speech segments; the build resolves each cue against the actual transcript and flags gaps over 10 s. Captions use the spelling from the script.</p></div><div class="card"><h3>v1 preserved</h3><p>The v1 engine (<code>explica.py</code>, <code>engine/*.py</code>) stays the same and remains available for productions and improvements. The previous version of OSWork is in the release <code>video-v1.0.0</code>.</p></div></div><pre><span class="c"># visual script: &lt;output&gt;/visual-v2/pt-bNN.json (see engine/v2/AUTHORING.md)</span>
 export EXPLICAVIDEOS_CONFIG=examples/oswork-v2.json
 python3 engine/v2/setup_output.py          <span class="c"># reuses avatar, transcript, and timings from v1</span>
 python3 engine/v2/build_block.py 1 --strict <span class="c"># cues → timings; 0 warnings</span>
 engine/v2/run_lane.sh 1 2 3                 <span class="c"># check + render verified per block</span>
-python3 engine/assemble_languages.py &amp;&amp; python3 engine/publish_finished.py</pre>
-</div></section>
-<section id="formatos"><div class="wrap">
-<span class="chip">Formats · 16:9 and 9:16</span>
-<h2>Four formats, one avatar recording</h2>
-<p class="sub">The same speech from Nei becomes a horizontal or vertical video, in a lesson or viral profile. Pick by subject: lesson for courses and projects; viral for news, numbers, weather and reels. The format comes only from the v2 config.</p>
-<div class="grid g2">
-<div class="card"><img alt="16:9 viral format: full-screen image, big number and avatar in a box at the bottom right" loading="lazy" src="../assets/formato-169-viral.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>16:9 viral</h3><p><strong>When to use:</strong> news, numbers, weather, YouTube videos that need to hook the viewer.</p><p><strong>What it looks like:</strong> frame 0 is the cover, with a striking image and a big title already in the artwork. Then full-screen Codex images changing every 1.5–3 s, a giant number (<code>bignum</code>) and full-screen charts (<code>ranking</code>, <code>barra</code>, <code>mapa</code>). The avatar sits in a box with an amber frame at the bottom right and grows to full screen in <code>rosto</code> shots. Large captions of 1–3 words, with the spoken word in amber.</p><pre>"profile_visual": "viral"</pre><p>Rules and QA (<code>qa_viral.py</code>): <code>engine/v2/PADRAO-VIRAL.md</code>.</p></div>
-<div class="card"><img alt="16:9 lesson format: dark background, cards on the left and a small avatar at the top right" loading="lazy" src="../assets/formato-169-aula.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>16:9 lesson</h3><p><strong>When to use:</strong> courses, projects, step-by-step explanations.</p><p><strong>What it looks like:</strong> dark background, usable area on the left (x 90–1420) with cards and diagrams built from the 21 primitives (flow, radar, terminal, comparison…). The avatar is small at the top right, with <code>CENA n/N</code> and the TAKEAWAY card below. Captions follow the speech.</p><pre><span class="c"># v2 default: no profile_visual</span>
-"engine": "v2"</pre><p>Visual script: <code>engine/v2/AUTHORING.md</code>.</p></div>
-<div class="card"><img alt="Simple 9:16 format: lesson scene on top and avatar in the bottom strip" loading="lazy" src="../assets/formato-916-simples.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>Simple 9:16</h3><p><strong>When to use:</strong> vertical version of a lesson or an informative short (30–40 s).</p><p><strong>What it looks like:</strong> scenes are still drawn at 1920×1080 and scaled to the top. The cropped 16:9 avatar fills the bottom strip. The right column (CENA n/N, TAKEAWAY) does not appear: use <code>"takeaway": false</code>. 46 px captions in 2 lines inside the safe zone.</p><pre>"aspect": "9:16"</pre></div>
-<div class="card"><img alt="9:16 viral reel format: full-screen cover on frame 0, then image on top and avatar on the bottom half" loading="lazy" src="../assets/formato-916-viral.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>9:16 reel</h3><p><strong>When to use:</strong> Reels, Shorts and TikTok.</p><p><strong>What it looks like:</strong> frame 0 is the cover (<code>hook</code> shot at <code>"@start"</code>, visible at t = 0). Captions of up to 3 words at 70 px, no header on top, rendered at 30 fps and −14 LUFS. With the viral profile, the image fills the top half and the avatar the bottom half; <code>rosto</code> takes the whole screen. Publishing requires <code>APROVADO_REEL</code> with the MP4 sha.</p><pre>"aspect": "9:16",
+python3 engine/assemble_languages.py &amp;&amp; python3 engine/publish_finished.py</pre></div></section><section id="formatos"><div class="wrap"><span class="chip">Formats · 16:9 and 9:16</span><h2>Four formats, one avatar recording</h2><p class="sub">The same speech from Nei becomes a horizontal or vertical video, in a lesson or viral profile. Pick by subject: lesson for courses and projects; viral for news, numbers, weather and reels. The format comes only from the v2 config.</p><div class="grid g2"><div class="card"><img alt="16:9 viral format: full-screen image, big number and avatar in a box at the bottom right" loading="lazy" src="../assets/formato-169-viral.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>16:9 viral</h3><p><strong>When to use:</strong> news, numbers, weather, YouTube videos that need to hook the viewer.</p><p><strong>What it looks like:</strong> frame 0 is the cover, with a striking image and a big title already in the artwork. Then full-screen Codex images changing every 1.5–3 s, a giant number (<code>bignum</code>) and full-screen charts (<code>ranking</code>, <code>barra</code>, <code>mapa</code>). The avatar sits in a box with an amber frame at the bottom right and grows to full screen in <code>rosto</code> shots. Large captions of 1–3 words, with the spoken word in amber.</p><pre>"profile_visual": "viral"</pre><p>Rules and QA (<code>qa_viral.py</code>): <code>engine/v2/PADRAO-VIRAL.md</code>.</p></div><div class="card"><img alt="16:9 lesson format: dark background, cards on the left and a small avatar at the top right" loading="lazy" src="../assets/formato-169-aula.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>16:9 lesson</h3><p><strong>When to use:</strong> courses, projects, step-by-step explanations.</p><p><strong>What it looks like:</strong> dark background, usable area on the left (x 90–1420) with cards and diagrams built from the 21 primitives (flow, radar, terminal, comparison…). The avatar is small at the top right, with <code>CENA n/N</code> and the TAKEAWAY card below. Captions follow the speech.</p><pre><span class="c"># v2 default: no profile_visual</span>
+"engine": "v2"</pre><p>Visual script: <code>engine/v2/AUTHORING.md</code>.</p></div><div class="card"><img alt="Simple 9:16 format: lesson scene on top and avatar in the bottom strip" loading="lazy" src="../assets/formato-916-simples.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>Simple 9:16</h3><p><strong>When to use:</strong> vertical version of a lesson or an informative short (30–40 s).</p><p><strong>What it looks like:</strong> scenes are still drawn at 1920×1080 and scaled to the top. The cropped 16:9 avatar fills the bottom strip. The right column (CENA n/N, TAKEAWAY) does not appear: use <code>"takeaway": false</code>. 46 px captions in 2 lines inside the safe zone.</p><pre>"aspect": "9:16"</pre></div><div class="card"><img alt="9:16 viral reel format: full-screen cover on frame 0, then image on top and avatar on the bottom half" loading="lazy" src="../assets/formato-916-viral.jpg" style="width:100%;height:auto;border-radius:10px"/><h3>9:16 reel</h3><p><strong>When to use:</strong> Reels, Shorts and TikTok.</p><p><strong>What it looks like:</strong> frame 0 is the cover (<code>hook</code> shot at <code>"@start"</code>, visible at t = 0). Captions of up to 3 words at 70 px, no header on top, rendered at 30 fps and −14 LUFS. With the viral profile, the image fills the top half and the avatar the bottom half; <code>rosto</code> takes the whole screen. Publishing requires <code>APROVADO_REEL</code> with the MP4 sha.</p><pre>"aspect": "9:16",
 "reel_profile": "divulgacao" | "tutorial" | "mini-aula",
-"profile_visual": "viral"   <span class="c"># optional</span></pre></div>
-</div>
-</div></section>
-<section id="exemplos"><div class="wrap">
-<span class="chip">Examples</span>
-<h2>The origin of the method</h2>
-<p class="sub">Everything Explicavideos has produced so far: 8 productions and over 90 assembled videos, with Nei's avatar and voice, chapters, and captions.</p>
-<div class="grid g3"><div class="card"><h3>LOOP-R</h3><p>5 tracks in PT, EN, and ES, ~17 min each, explanatory animation (v2).</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" class="card"><h3>OSWork v6.2</h3><p>8 modules in PT, EN, and ES, ~16 min each, in v1 and v2.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" class="card"><h3>Full OSWork</h3><p>The whole course in one 66-min video, with chapters.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" class="card"><h3>OSWork Quick</h3><p>Quick version in PT, EN, and ES, ~30 min each.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" class="card"><h3>Astra Básico</h3><p>Complete videos in three languages, ~17 min each.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" Astra</a></div><div class="card"><h3>IA Cultivada</h3><p>10-min video in Portuguese, in v1 and v2.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" class="card"><h3>Codex × Claude</h3><p>6-min comparison in Portuguese, in v1 and v2.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" class="card"><h3>Event shorts</h3><p>9 vertical 9:16 shorts of 30–40 s: AGI Ready, JEV, RSI, WebMCP, and more.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" 
-</div></section>
-<section id="roadmap"><div class="wrap">
-<span class="chip">Roadmap</span>
-<h2>Production in progress</h2>
-<p class="sub">Status on 2026-10-05. Each video is published as soon as it passes the checks.</p>
-<div class="phase"><div class="tag">Done</div><div class="d"><strong>Complete LOOP-R</strong><span>15 videos published: 5 tracks in Portuguese, English, and Spanish, about 4h13 in total.</span></div></div>
-<div class="phase"><div class="tag">Now</div><div class="d"><strong>OSWork v6.2</strong><span>21 of 24 videos ready; modules 3 and 6 in Portuguese and 6 in English remain.</span></div></div>
-<div class="phase"><div class="tag">Done</div><div class="d"><strong>Full OSWork, Quick, Astra, IA Cultivada, Codex × Claude, and shorts</strong><span>Generated, synchronized, verified, and published, with MP4 and SRT captions.</span></div></div>
-<!-- repita .phase por fase -->
-</div></section>
-<footer>
-<div class="wrap">
-<div class="pill">HeyGen Studio</div><div class="pill">HyperFrames</div><div class="pill">Python + FFmpeg</div>
-<p style="margin-top:18px">Explicavideos · Documented process · v2.10.9 ·
-      <a href="https://github.com/linnoff88-dev/arckhe-explicavideos">linnoff88-dev/explicavideos</a> ·
-      <a href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-  (function(){
-    var KEY='explicavideos-theme'; // troque explicavideos pelo nome do projeto
-    var b=document.body, t=document.getElementById('themeToggle');
-    if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
-    t.addEventListener('click',function(){
-      var light=b.classList.toggle('light');
-      t.textContent=light?'☀️':'🌙';
-      localStorage.setItem(KEY, light?'light':'dark');
+"profile_visual": "viral"   <span class="c"># optional</span></pre></div></div></div></section><section id="exemplos"><div class="wrap"><span class="chip">Examples</span><h2>The origin of the method</h2><p class="sub">Everything Explicavideos has produced so far: 8 productions and over 90 assembled videos, with Nei's avatar and voice, chapters, and captions.</p><div class="grid g3"><div class="card"><h3>LOOP-R</h3><p>5 tracks in PT, EN, and ES, ~17 min each, explanatory animation (v2).</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" class="card"><h3>OSWork v6.2</h3><p>8 modules in PT, EN, and ES, ~16 min each, in v1 and v2.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" class="card"><h3>Full OSWork</h3><p>The whole course in one 66-min video, with chapters.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" class="card"><h3>OSWork Quick</h3><p>Quick version in PT, EN, and ES, ~30 min each.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" class="card"><h3>Astra Básico</h3><p>Complete videos in three languages, ~17 min each.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" Astra</a></div><div class="card"><h3>IA Cultivada</h3><p>10-min video in Portuguese, in v1 and v2.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" class="card"><h3>Codex × Claude</h3><p>6-min comparison in Portuguese, in v1 and v2.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" class="card"><h3>Event shorts</h3><p>9 vertical 9:16 shorts of 30–40 s: AGI Ready, JEV, RSI, WebMCP, and more.</p><a href="https://linnoff88-dev.github.io/arckhe-explicavideos/" 
+</div></section><section id="roadmap"><div class="wrap"><span class="chip">Roadmap</span><h2>Production in progress</h2><p class="sub">Status on 2026-10-05. Each video is published as soon as it passes the checks.</p><div class="phase"><div class="tag">Done</div><div class="d"><strong>Complete LOOP-R</strong><span>15 videos published: 5 tracks in Portuguese, English, and Spanish, about 4h13 in total.</span></div></div><div class="phase"><div class="tag">Now</div><div class="d"><strong>OSWork v6.2</strong><span>21 of 24 videos ready; modules 3 and 6 in Portuguese and 6 in English remain.</span></div></div><div class="phase"><div class="tag">Done</div><div class="d"><strong>Full OSWork, Quick, Astra, IA Cultivada, Codex × Claude, and shorts</strong><span>Generated, synchronized, verified, and published, with MP4 and SRT captions.</span></div></div><!-- repita .phase por fase --></div></section><footer><div class="wrap"><div class="pill">HeyGen Studio</div><div class="pill">HyperFrames</div><div class="pill">Python + FFmpeg</div><p style="margin-top:18px">Explicavideos · Documented process · v2.10.9 ·
+<a href="https://github.com/linnoff88-dev/arckhe-explicavideos">linnoff88-dev/explicavideos</a> ·
+<a href="https://linnoff88-dev.github.io/arckhe-ai/">Arckhé</a></p></div></footer><script>
+(function(){
+var KEY='explicavideos-theme'; // troque explicavideos pelo nome do projeto
+var b=document.body, t=document.getElementById('themeToggle');
+if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
+t.addEventListener('click',function(){
+var light=b.classList.toggle('light');
+t.textContent=light?'☀️':'🌙';
+localStorage.setItem(KEY, light?'light':'dark');
+});
+})();
+</script><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  })();
-</script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html>

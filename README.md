@@ -6,7 +6,7 @@
 
 Processo reproduzível para vídeos explicativos com avatar e voz do Nei, ilustrações, capítulos e legendas. Derivado das produções concluídas do Astra Básico e OSWork Quick.
 
-[Guia de uso](https://linnoff88-dev.github.io/arckhe-explicavideos/guia/index.html) · [Fonte OSWork](https://linnoff88-dev.github.io/arckhe-explicavideos/oswork/)
+[Guia de uso](https://linnoff88-dev.github.io/arckhe-explicavideos/guia/index.html) · [Fonte OSWork](https://linnoff88-dev.github.io/arckhe-explicavideos/)
 
 ## Fluxo real
 
@@ -147,7 +147,7 @@ Geração do avatar usa a sessão da assinatura HeyGen no navegador. A API HeyGe
 
 A chave usada na leitura é a `HEYGEN_API_KEY` de `~/projetos/openpcbotv2/.env`. Cada produção registra essa permissão no `APROVADO_HEYGEN` ("API HeyGen só status/download").
 
-**Opção em estudo — estúdio de ponta a ponta (ainda NÃO implementada).** Mesma rota `| estudio` do [promoavatar3](https://github.com/linnoff88-dev/promoavatar3), levada até o fim: conferir o status e baixar também pelo estúdio, pelo título exato, sem nenhuma chamada de API.
+**Opção em estudo — estúdio de ponta a ponta (ainda NÃO implementada).** Mesma rota `| estudio` do [promoavatar3](https://github.com/linnoff88-dev/arckhe-promoavatar3), levada até o fim: conferir o status e baixar também pelo estúdio, pelo título exato, sem nenhuma chamada de API.
 
 | | modelo atual (API para ler) | estúdio de ponta a ponta |
 |---|---|---|
@@ -177,4 +177,4 @@ python3 -m compileall -q engine
 
 ## Entrega OSWork
 
-[Assistir ao vídeo completo](https://linnoff88-dev.github.io/arckhe-explicavideos/oswork/videos/). Recibo de publicação em docs/video-publication.json.
+[Assistir ao vídeo completo](https://linnoff88-dev.github.io/arckhe-explicavideos/videos/). Recibo de publicação em docs/video-publication.json.
