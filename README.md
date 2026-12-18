@@ -6,7 +6,7 @@
 
 Processo reproduzível para vídeos explicativos com avatar e voz do Nei, ilustrações, capítulos e legendas. Derivado das produções concluídas do Astra Básico e OSWork Quick.
 
-[Guia de uso](https://linnoff88-dev.github.io/arckhe-explicavideos/guia/index.html) · [Fonte OSWork](https://linnoff88-dev.github.io/arckhe-explicavideos/)
+[Guia de uso](https://linnoff88-dev.github.io/arckhe-explicavideos/guia/index.html) · [Fonte OSWork](https://linnoff88-dev.github.io/arckhe-explicavideos/guia/)
 
 ## Fluxo real
 
@@ -81,13 +81,13 @@ journalctl --user -u explica-oswork-completo-submit -n 20 --no-pager
 
 > 2.6.6: 16:9 também precisa de gancho — `build_block --strict` reprova o bloco 1 que não abre com shot `hook` em `"@start"` (o 1º shot em 0 s ainda entra animado e o frame 0 sai vazio); `"cold_open": true` na config quando a abertura com thumb + imagem + frase de impacto é montada depois (receita em `engine/v2/AUTHORING.md`), `"allow_cold_start": true` só de propósito.
 
-> 2.5.6: reel — topo nunca vazio (1º shot ≤ 0,5 s da 2ª cena em diante), palavras interpoladas rastreáveis no relatório (`interpolated`) com equivalências do ASR (IA ↔ inteligência artificial, https://linnoff88-dev.github.io/arckhe-explicavideos/ ↔ arckhe ponto club…), avatar copiado no pacote, bullets em coluna ~1,6× maiores e margem de 6%, e `publish_finished.py` exigindo `APROVADO_REEL` com o sha do MP4 montado.
+> 2.5.6: reel — topo nunca vazio (1º shot ≤ 0,5 s da 2ª cena em diante), palavras interpoladas rastreáveis no relatório (`interpolated`) com equivalências do ASR (IA ↔ inteligência artificial, https://linnoff88-dev.github.io/arckhe-explicavideos/guia/ ↔ arckhe ponto club…), avatar copiado no pacote, bullets em coluna ~1,6× maiores e margem de 6%, e `publish_finished.py` exigindo `APROVADO_REEL` com o sha do MP4 montado.
 >
 > 2.4.6: correções da auditoria Astra (01/10): marcador `@start` só no `hook` ("start" volta a ser deixa comum nos outros shots); composições só trocadas depois de todas as cenas validarem; SRT sem cue de duração zero quando dois grupos começam juntos; mídia gravada como `<hash>-nome` (sem colisão) e zoom que nunca deixa faixa vazia; `punch_at`/`strike_at` não contam como mudança de conteúdo; `reel_profile` exige `aspect 9:16`; `header: true` chega ao runtime; pisos do v1 inclusivos; fps e perfis lidos do mesmo contrato que o QA. Fora do reel, `--strict` com fallback volta a só avisar.
 >
 > 2.4.3: **reel** — `"reel_profile"` (divulgacao | tutorial | mini-aula, contrato do makeshorts) liga: shot `hook` visível no frame 0, shot `media` (print real com zoom e destaques), legenda de até 3 palavras em 70 px, sem cabeçalho no topo, aviso de trecho parado > 4 s (e `--strict` reprovando no reel), render 30 fps, −14 LUFS e QA do makeshorts com folha de quadros. Fora do reel, nada muda. Detalhes em `engine/v2/AUTHORING.md`.
 >
-> 2.3.3: modo vertical 9:16 no v2 — `"aspect": "9:16"` na config v2 gera 1080×1920 (Reels/Shorts): as cenas continuam desenhadas em 1920×1080 com todos os primitivos, a área útil é escalada para o topo, a legenda (46 px, 2 linhas) fica na zona segura e o avatar 16:9 recortado ocupa a faixa de baixo; coluna direita (CENA n/N, PARA LEVAR) não aparece. Sem `aspect`, tudo igual (16:9). Para blocos curtos, a config v1 aceita `min_block_seconds` (padrão 60) e `min_words` (padrão 100), os pisos do download e da transcrição. Primeiro uso: 9 shorts das áreas do eventos.https://linnoff88-dev.github.io/arckhe-explicavideos/ (`examples/eventos-shorts-*.json` e `*-v2.json`).
+> 2.3.3: modo vertical 9:16 no v2 — `"aspect": "9:16"` na config v2 gera 1080×1920 (Reels/Shorts): as cenas continuam desenhadas em 1920×1080 com todos os primitivos, a área útil é escalada para o topo, a legenda (46 px, 2 linhas) fica na zona segura e o avatar 16:9 recortado ocupa a faixa de baixo; coluna direita (CENA n/N, PARA LEVAR) não aparece. Sem `aspect`, tudo igual (16:9). Para blocos curtos, a config v1 aceita `min_block_seconds` (padrão 60) e `min_words` (padrão 100), os pisos do download e da transcrição. Primeiro uso: 9 shorts das áreas do eventos.https://linnoff88-dev.github.io/arckhe-explicavideos/guia/ (`examples/eventos-shorts-*.json` e `*-v2.json`).
 >
 > 2.2.3: Whisper local — trechos pulados (buracos > 3 s entre palavras) são retranscritos sozinhos, com até 3 inícios; a checagem de alinhamento (v1 e v2) conta como acerto número falado em dígitos ("83%") contra o roteiro por extenso. LOOP-R PT: 10 blocos reprovados entre 0,79 e 0,88 passaram para 0,97–0,99.
 >
