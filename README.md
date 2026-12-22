@@ -178,3 +178,11 @@ python3 -m compileall -q engine
 ## Entrega OSWork
 
 [Assistir ao vídeo completo](https://linnoff88-dev.github.io/arckhe-explicavideos/videos/). Recibo de publicação em docs/video-publication.json.
+
+## Na mesma família (N5)
+
+Outros projetos do núcleo **N5** — Explicavideos — vídeos explicativos com avatar e voz:
+
+- [claude-estudio-video](https://linnoff88-dev.github.io/arckhe-claude-estudio-video/guia/)
+- [r7exp](https://linnoff88-dev.github.io/arckhe-r7exp/)
+- [refazvideo](https://linnoff88-dev.github.io/arckhe-refazvideo/guia/)
